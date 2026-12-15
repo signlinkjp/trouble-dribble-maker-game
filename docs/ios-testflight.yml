@@ -1,0 +1,304 @@
+# Dribble Maker — iOS archive / signed IPA / TestFlight internal upload
+#
+# Manual only. A push never builds or uploads a store binary.
+# Internal TestFlight distribution only: this workflow does not submit the app
+# for App Store review and does not create external tester groups.
+#
+# HOW TO INSTALL THIS FILE
+#   Copy this file to .github/workflows/ios-testflight.yml in the repository
+#   (Actions → the file has to live there). This copy in docs/ is the source of
+#   truth and stays identical.
+#
+# App:      Dribble Maker (6847665899)
+# Bundle:   jp.signlink.TroubleDribbleMaker   (repository name keeps "trouble")
+# Team:     TGBNH8WJV6
+# Project:  TDM.xcodeproj, scheme TDM (plain WKWebView app, no npm step)
+#
+# Required repository secrets (Settings → Secrets and variables → Actions):
+#   APP_STORE_CONNECT_KEY_ID        A3HP7J8LCK
+#   APP_STORE_CONNECT_ISSUER_ID     a88c4a38-fcf8-44b6-afe8-0719ff0a8b2b
+#   APP_STORE_CONNECT_PRIVATE_KEY   the whole AuthKey_XXX.p8 file, paste as-is
+#   IOS_TEAM_ID                     TGBNH8WJV6
+# Needed only for signing=manual:
+#   IOS_DIST_CERT_P12_BASE64        base64 -w0 distribution.p12 (Apple Distribution)
+#   IOS_DIST_CERT_PASSWORD          password of that .p12
+#   IOS_PROVISIONING_PROFILE_NAME   the App Store profile's name for the bundle ID
+#   IOS_PROVISIONING_PROFILE_BASE64 optional: base64 -w0 <name>.mobileprovision
+#
+# Signing
+#   automatic   default: Xcode creates/refreshes the distribution certificate and
+#               the App Store profile with the App Store Connect key. Needs only
+#               the four secrets above.
+#   manual      the distribution certificate + password from the secrets, plus the
+#               named App Store profile. Use when the team is at a certificate
+#               limit or a fixed profile is preferred.
+#   none        unsigned archive only (build verification, no secrets needed).
+#
+# Build number: ${{ github.run_number }} + 100 unless given. Marketing version
+# stays 0.9.0 (from the Xcode project) unless given.
+#
+# The free run gets a warning from GitHub. Keep the repository free of billing.
+
+name: Dribble Maker iOS TestFlight (internal)
+
+on:
+  workflow_dispatch:
+    inputs:
+      signing:
+        description: Signing style
+        type: choice
+        options: [automatic, manual, none]
+        default: automatic
+      bundle_id:
+        description: Bundle ID (empty = value in the Xcode project)
+        required: false
+      marketing_version:
+        description: Marketing version (empty = value in the Xcode project)
+        required: false
+      build_number:
+        description: Build number (empty = run number + 100)
+        required: false
+      upload:
+        description: Upload to TestFlight (internal testers)
+        type: choice
+        options: ["yes", "no"]
+        default: "yes"
+
+permissions:
+  contents: read
+concurrency:
+  group: ios-testflight-dribble-maker
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      PROJECT: TDM.xcodeproj
+      SCHEME: TDM
+      DEFAULT_BUNDLE_ID: jp.signlink.TroubleDribbleMaker
+      APP_NAME: Dribble Maker
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show the Xcode project
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -list -project "$PROJECT"
+          test -f TDM/Web/index.html
+          test -f TDM/App.swift
+          test -f TDM/Assets.xcassets/AppIcon.appiconset/AppIcon.png
+          grep -q 'Dribble Maker' TDM/Info.plist
+          echo "web page: $(wc -c < TDM/Web/index.html) bytes"
+
+      - name: Resolve version and bundle ID
+        run: |
+          set -euo pipefail
+          BID="${{ inputs.bundle_id }}"
+          if [ -z "$BID" ]; then BID="$DEFAULT_BUNDLE_ID"; fi
+          MV="${{ inputs.marketing_version }}"
+          if [ -z "$MV" ]; then
+            MV="$(xcodebuild -project "$PROJECT" -showBuildSettings 2>/dev/null | awk -F' = ' '/ MARKETING_VERSION = /{print $2; exit}')"
+          fi
+          if [ -z "$MV" ]; then MV=0.9.0; fi
+          BN="${{ inputs.build_number }}"
+          if [ -z "$BN" ]; then BN=$((100 + GITHUB_RUN_NUMBER)); fi
+          echo "BUNDLE_ID=$BID" >> "$GITHUB_ENV"
+          echo "MARKETING_VERSION=$MV" >> "$GITHUB_ENV"
+          echo "BUILD_NUMBER=$BN" >> "$GITHUB_ENV"
+          echo "bundle=$BID version=$MV build=$BN signing=${{ inputs.signing }}"
+
+      - name: Write the App Store Connect key
+        if: inputs.signing != 'none'
+        env:
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APP_STORE_CONNECT_PRIVATE_KEY:-}" ]; then
+            echo "APP_STORE_CONNECT_PRIVATE_KEY is not set." >&2; exit 1
+          fi
+          KEY_DIR="$HOME/.appstoreconnect/private_keys"
+          mkdir -p "$KEY_DIR"
+          printf '%s\n' "$APP_STORE_CONNECT_PRIVATE_KEY" > "$KEY_DIR/AuthKey_${{ secrets.APP_STORE_CONNECT_KEY_ID }}.p8"
+          chmod 600 "$KEY_DIR/AuthKey_${{ secrets.APP_STORE_CONNECT_KEY_ID }}.p8"
+          echo "ASC_KEY_PATH=$KEY_DIR/AuthKey_${{ secrets.APP_STORE_CONNECT_KEY_ID }}.p8" >> "$GITHUB_ENV"
+
+      - name: Install the distribution certificate
+        if: inputs.signing == 'manual'
+        env:
+          IOS_DIST_CERT_P12_BASE64: ${{ secrets.IOS_DIST_CERT_P12_BASE64 }}
+          IOS_DIST_CERT_PASSWORD: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${IOS_DIST_CERT_P12_BASE64:-}" ] || [ -z "${IOS_DIST_CERT_PASSWORD:-}" ]; then
+            echo "IOS_DIST_CERT_P12_BASE64 / IOS_DIST_CERT_PASSWORD are not set (needed for signing=manual)." >&2
+            exit 1
+          fi
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(uuidgen)"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          echo "$IOS_DIST_CERT_P12_BASE64" | base64 -d > "$RUNNER_TEMP/distribution.p12"
+          security import "$RUNNER_TEMP/distribution.p12" -k "$KEYCHAIN" -P "$IOS_DIST_CERT_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          echo "SIGNING_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+
+      - name: Install the provisioning profile
+        if: inputs.signing == 'manual'
+        env:
+          IOS_PROVISIONING_PROFILE_BASE64: ${{ secrets.IOS_PROVISIONING_PROFILE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${IOS_PROVISIONING_PROFILE_BASE64:-}" ]; then
+            echo "IOS_PROVISIONING_PROFILE_BASE64 is not set — Xcode will fetch the named profile with the App Store Connect key."
+            exit 0
+          fi
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          echo "$IOS_PROVISIONING_PROFILE_BASE64" | base64 -d > "$RUNNER_TEMP/profile.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          UUID=$(/usr/libexec/PlistBuddy -c 'Print UUID' "$RUNNER_TEMP/profile.plist")
+          cp "$RUNNER_TEMP/profile.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          echo "PROFILE_UUID=$UUID" >> "$GITHUB_ENV"
+
+      - name: Archive
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          IOS_TEAM_ID: ${{ secrets.IOS_TEAM_ID }}
+          IOS_PROVISIONING_PROFILE_NAME: ${{ secrets.IOS_PROVISIONING_PROFILE_NAME }}
+        run: |
+          set -euo pipefail
+          SIGNING="${{ inputs.signing }}"
+          COMMON=(-project "$PROJECT" -scheme "$SCHEME" -configuration Release
+                  -destination 'generic/platform=iOS'
+                  -archivePath "$RUNNER_TEMP/DribbleMaker.xcarchive"
+                  PRODUCT_BUNDLE_IDENTIFIER="$BUNDLE_ID"
+                  MARKETING_VERSION="$MARKETING_VERSION"
+                  CURRENT_PROJECT_VERSION="$BUILD_NUMBER")
+          if [ "$SIGNING" = "none" ]; then
+            xcodebuild "${COMMON[@]}" CODE_SIGNING_ALLOWED=NO archive
+          elif [ "$SIGNING" = "manual" ]; then
+            xcodebuild "${COMMON[@]}" DEVELOPMENT_TEAM="$IOS_TEAM_ID" \
+              CODE_SIGN_STYLE=Manual \
+              CODE_SIGN_IDENTITY="Apple Distribution" \
+              PROVISIONING_PROFILE_SPECIFIER="$IOS_PROVISIONING_PROFILE_NAME" \
+              OTHER_CODE_SIGN_FLAGS="${SIGNING_KEYCHAIN:+--keychain $SIGNING_KEYCHAIN}" \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$ASC_KEY_PATH" \
+              -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+              -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" archive
+          else
+            xcodebuild "${COMMON[@]}" DEVELOPMENT_TEAM="$IOS_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+              -allowProvisioningUpdates \
+              -authenticationKeyPath "$ASC_KEY_PATH" \
+              -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+              -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID" archive
+          fi
+
+      - name: Verify the archive
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/DribbleMaker.xcarchive/Products/Applications/TDM.app"
+          test -f "$APP/TDM"
+          test -f "$APP/Web/index.html"
+          test "$(find "$APP" -maxdepth 1 -name 'AppIcon*.png' | wc -l | tr -d ' ')" -ge 2
+          BID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+          DISP=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$APP/Info.plist")
+          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          BLD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP/Info.plist")
+          ENC=$(/usr/libexec/PlistBuddy -c 'Print :ITSAppUsesNonExemptEncryption' "$APP/Info.plist")
+          test "$BID" = "$BUNDLE_ID"
+          test "$DISP" = "$APP_NAME"
+          test "$VER" = "$MARKETING_VERSION"
+          test "$BLD" = "$BUILD_NUMBER"
+          test "$ENC" = "false"
+          grep -q '<title>Dribble Maker</title>' "$APP/Web/index.html"
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "bundle_id=$BID"
+            echo "display_name=$DISP"
+            echo "marketing_version=$VER"
+            echo "build_number=$BLD"
+            echo "ITSAppUsesNonExemptEncryption=$ENC"
+            echo "signing=${{ inputs.signing }}"
+            echo "web_bytes=$(wc -c < "$APP/Web/index.html")"
+          } | tee "$RUNNER_TEMP/verification.txt"
+          mkdir -p "$RUNNER_TEMP/artifacts"
+          cp "$RUNNER_TEMP/verification.txt" "$RUNNER_TEMP/artifacts/"
+          # the shipped page must still carry the unchanged local-storage prefix
+          grep -q "KEY='tdm-v1-'" "$APP/Web/index.html"
+
+      - name: Export options
+        if: inputs.signing != 'none'
+        run: |
+          set -euo pipefail
+          STYLE="manual"
+          if [ "${{ inputs.signing }}" = "automatic" ]; then STYLE="automatic"; fi
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>$STYLE</string>
+            <key>teamID</key><string>${{ secrets.IOS_TEAM_ID }}</string>
+            <key>uploadSymbols</key><true/>
+            <key>destination</key><string>export</string>
+          </dict>
+          </plist>
+          PLIST
+
+      - name: Export the IPA
+        if: inputs.signing != 'none'
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ipa"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/DribbleMaker.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/ipa" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$APP_STORE_CONNECT_KEY_ID" \
+            -authenticationKeyIssuerID "$APP_STORE_CONNECT_ISSUER_ID"
+          ls -lh "$RUNNER_TEMP/ipa"
+          cp "$RUNNER_TEMP"/ipa/*.ipa "$RUNNER_TEMP/artifacts/"
+
+      - name: Upload to TestFlight (internal only)
+        if: inputs.upload == 'yes' && inputs.signing != 'none'
+        env:
+          APP_STORE_CONNECT_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          IPA=$(ls "$RUNNER_TEMP"/ipa/*.ipa | head -1)
+          echo "uploading $IPA to Dribble Maker (6847665899)"
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$APP_STORE_CONNECT_KEY_ID" \
+            --apiIssuer "$APP_STORE_CONNECT_ISSUER_ID" \
+            --verbose | tee "$RUNNER_TEMP/upload.txt"
+          cp "$RUNNER_TEMP/upload.txt" "$RUNNER_TEMP/artifacts/"
+
+      - name: Keep the build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dribble-maker-ios
+          path: ${{ runner.temp }}/artifacts/
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Clean up the keychain
+        if: always()
+        run: |
+          if [ -n "${SIGNING_KEYCHAIN:-}" ]; then
+            security delete-keychain "$SIGNING_KEYCHAIN" || true
+          fi

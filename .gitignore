@@ -1,0 +1,7 @@
+output/
+*.xcarchive
+DerivedData/
+build/
+shots/
+*.ipa
+.DS_Store

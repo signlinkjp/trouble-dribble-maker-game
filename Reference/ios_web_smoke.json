@@ -1,0 +1,13 @@
+{
+  "moves": 50,
+  "finite": 50,
+  "misses": 0,
+  "clips": 21,
+  "fileBridge": {
+    "name": "dribble.json",
+    "format": "TDM-1",
+    "steps": 1
+  },
+  "textBridge": true,
+  "errors": []
+}

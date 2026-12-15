@@ -1,0 +1,389 @@
+{
+  "report": [
+    {
+      "id": "body",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "scissors",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "double",
+      "finite": true,
+      "ground": 0.0709388419996152,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "elastico",
+      "finite": true,
+      "ground": 0.07084241031596927,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "roulette",
+      "finite": true,
+      "ground": 0.07115170677710542,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "inside",
+      "finite": true,
+      "ground": 0.07080232165912576,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "outside",
+      "finite": true,
+      "ground": 0.07080232165912576,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "sole",
+      "finite": true,
+      "ground": 0.07102154006548211,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "pull",
+      "finite": true,
+      "ground": 0.07103546218477508,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "v",
+      "finite": true,
+      "ground": 0.0711301902190955,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "l",
+      "finite": true,
+      "ground": 0.07144886096860403,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "cruyff",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "stop",
+      "finite": true,
+      "ground": 0.07118468066303296,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "burst",
+      "finite": true,
+      "ground": 0.0707228417258422,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "fake",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "drag",
+      "finite": true,
+      "ground": 0.07100991074006474,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "toe",
+      "finite": true,
+      "ground": 0.07074121920103216,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "cut",
+      "finite": true,
+      "ground": 0.07102564624380509,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "doubleScissors",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "reverseScissors",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "reverseElastico",
+      "finite": true,
+      "ground": 0.0709388419996152,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "insideCut",
+      "finite": true,
+      "ground": 0.07095875372734439,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "outsideCut",
+      "finite": true,
+      "ground": 0.07095875372734439,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "soleAcross",
+      "finite": true,
+      "ground": 0.0710638010320031,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "pullPush",
+      "finite": true,
+      "ground": 0.07108647820245423,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "reverseV",
+      "finite": true,
+      "ground": 0.0711301902190955,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "reverseL",
+      "finite": true,
+      "ground": 0.07144886096860403,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "halfTurn",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "insideHook",
+      "finite": true,
+      "ground": 0.07108854719116714,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "outsideHook",
+      "finite": true,
+      "ground": 0.07108854719116714,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "shoulderDrop",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "slowFast",
+      "finite": true,
+      "ground": 0.07127943564331296,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "hesitation",
+      "finite": true,
+      "ground": 0.07127472459126483,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "soleStop",
+      "finite": true,
+      "ground": 0.07119538512961465,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "pushRun",
+      "finite": true,
+      "ground": 0.07088746618426972,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "diagonalTouch",
+      "finite": true,
+      "ground": 0.07092328719219393,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "tripleScissors",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "insideFeint",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "outsideFeint",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "soleV",
+      "finite": true,
+      "ground": 0.07116183334895759,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "soleL",
+      "finite": true,
+      "ground": 0.07141883367563356,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "pullInside",
+      "finite": true,
+      "ground": 0.07100991074006474,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "pullOutside",
+      "finite": true,
+      "ground": 0.07100991074006474,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "shortDouble",
+      "finite": true,
+      "ground": 0.07098079250459405,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "wideDouble",
+      "finite": true,
+      "ground": 0.07113055321643857,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "quarterTurn",
+      "finite": true,
+      "ground": 0.07128568182232403,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "soleTurn",
+      "finite": true,
+      "ground": 0.07111573730860382,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "stopCut",
+      "finite": true,
+      "ground": 0.07117355339736303,
+      "contacts": 2,
+      "misses": 0
+    },
+    {
+      "id": "toePush",
+      "finite": true,
+      "ground": 0.07089289847658942,
+      "contacts": 1,
+      "misses": 0
+    },
+    {
+      "id": "insideRun",
+      "finite": true,
+      "ground": 0.07126426965433652,
+      "contacts": 1,
+      "misses": 0
+    }
+  ],
+  "gl": null,
+  "clipCount": 21,
+  "defFinite": true,
+  "defDifferent": true,
+  "sim": {
+    "attempts": 4,
+    "contacts": 4,
+    "misses": 0,
+    "collisions": 2,
+    "maxSpeed": 3.6889838828896515,
+    "maxDistance": 0.7913438783678122,
+    "maxRootSpeed": 3.641497236490799,
+    "maxRootAcceleration": 12.000000000002984,
+    "impulseMax": 1.9375261555149614,
+    "supportMaxError": 1.5265566588595902e-16,
+    "surfaceMaxError": 1.5265566588595902e-16,
+    "reachMissMax": 0,
+    "recoveryFrames": 95,
+    "recoveredContacts": 1,
+    "defenderMaxSpeed": 0.9610605969430815
+  },
+  "renderer": "CANVAS / SKINNED GLB MESH",
+  "uiEditorVisible": true,
+  "uiClock": "0.52 / 3.30 s",
+  "pageErrors": [],
+  "multiCases": {
+    "count": 200,
+    "finite": 200,
+    "attempts": 292,
+    "contacts": 290,
+    "misses": 2,
+    "negative": 0
+  },
+  "console": [],
+  "webglContext": false
+}
