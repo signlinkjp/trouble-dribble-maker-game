@@ -106,10 +106,10 @@ const CH=(()=>{
        f.x=sd*rootXA+dx*oc+dz*os;f.z=rz-dx*os+dz*oc;f.yaw+=orb;}
        const dx=sd*(ballXA-rootXA),dz=ballZA-rz;const nx=sd*rootXA+dx*oc+dz*os,nz=rz-dx*os+dz*oc;ballXA=nx*sd;ballZA=nz;}
      const vl=(bxA0-(o.bx?o.bx(cl(uu-.16,0,1)):0))/.16;
-     const leanAuto=cl(vl*.26,-.30,.30);
-     const lean=sd*((o.lean?o.lean(uu,ctx):0)+leanAuto);
-     const spin=sd*(yawA+orb*0);
      const spinV=(o.turn?(o.turn(cl(uu+.02,0,1))-o.turn(cl(uu-.02,0,1))):0)/.04;
+     const leanAuto=cl(vl*.26,-.30,.30)/(1+Math.abs(spinV)*.9);
+     const lean=sd*((o.lean?o.lean(uu,ctx):0)+leanAuto);
+     const spin=sd*yawA;
      const twist=sd*(o.twist?o.twist(uu,ctx):0)*1.25-sd*cl(spinV*.02,-.14,.14);
      const hipDrop=(o.drop?o.drop(uu,ctx):.03+.03*pulse(uu,.05,.95))+(o.dropAdd||0);
      const hipX=sd*(rootXA*.18+(o.hipX?o.hipX(uu,ctx):0));
