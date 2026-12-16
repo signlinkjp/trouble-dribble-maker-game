@@ -1,0 +1,49 @@
+{
+  "page": "TDM/Web/index.html?tdmtest",
+  "renderer": "webgl",
+  "moves": 50,
+  "feet": [
+    "R",
+    "L",
+    "A"
+  ],
+  "dirs": [
+    "forward",
+    "right",
+    "back"
+  ],
+  "poses": 58770,
+  "nonFinite": 0,
+  "worstSurfaceErrorMm": 19.6,
+  "worstMove": "l/L/forward",
+  "problems": [],
+  "mixed": {
+    "frames": 2953,
+    "finite": true,
+    "misses": 0,
+    "attempts": 36
+  },
+  "contacts": 0,
+  "shots": [
+    "shots-motion/scissors-1.png",
+    "shots-motion/scissors-2.png",
+    "shots-motion/scissors-3.png",
+    "shots-motion/elastico-1.png",
+    "shots-motion/elastico-2.png",
+    "shots-motion/elastico-3.png",
+    "shots-motion/roulette-1.png",
+    "shots-motion/roulette-2.png",
+    "shots-motion/roulette-3.png",
+    "shots-motion/cruyff-1.png",
+    "shots-motion/cruyff-2.png",
+    "shots-motion/cruyff-3.png",
+    "shots-motion/pull-1.png",
+    "shots-motion/pull-2.png",
+    "shots-motion/pull-3.png",
+    "shots-motion/burst-1.png",
+    "shots-motion/burst-2.png",
+    "shots-motion/burst-3.png"
+  ],
+  "errors": [],
+  "pass": true
+}
