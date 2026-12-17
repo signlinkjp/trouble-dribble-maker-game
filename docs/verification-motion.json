@@ -1,49 +1,49 @@
 {
-  "page": "file:///workspace/work/trouble-dribble-maker-game/TDM/Web/index.html?tdmtest",
-  "renderer": "webgl",
-  "moves": 50,
-  "feet": [
-    "R",
-    "L",
-    "A"
-  ],
-  "dirs": [
-    "forward",
-    "right",
-    "back"
-  ],
-  "poses": 58770,
-  "nonFinite": 0,
-  "worstSurfaceErrorMm": 20.6,
-  "worstMove": "roulette/R/right",
-  "problems": [],
-  "mixed": {
-    "frames": 2953,
-    "finite": true,
-    "misses": 0,
-    "attempts": 36
-  },
-  "contacts": 0,
-  "shots": [
-    "work/shots-motion/scissors-1.png",
-    "work/shots-motion/scissors-2.png",
-    "work/shots-motion/scissors-3.png",
-    "work/shots-motion/elastico-1.png",
-    "work/shots-motion/elastico-2.png",
-    "work/shots-motion/elastico-3.png",
-    "work/shots-motion/roulette-1.png",
-    "work/shots-motion/roulette-2.png",
-    "work/shots-motion/roulette-3.png",
-    "work/shots-motion/cruyff-1.png",
-    "work/shots-motion/cruyff-2.png",
-    "work/shots-motion/cruyff-3.png",
-    "work/shots-motion/pull-1.png",
-    "work/shots-motion/pull-2.png",
-    "work/shots-motion/pull-3.png",
-    "work/shots-motion/burst-1.png",
-    "work/shots-motion/burst-2.png",
-    "work/shots-motion/burst-3.png"
-  ],
-  "errors": [],
-  "pass": true
+ "page": "file:///workspace/work/trouble-dribble-maker-game/TDM/Web/index.html?tdmtest",
+ "renderer": "webgl",
+ "moves": 50,
+ "feet": [
+  "R",
+  "L",
+  "A"
+ ],
+ "dirs": [
+  "forward",
+  "right",
+  "back"
+ ],
+ "poses": 58770,
+ "nonFinite": 0,
+ "worstSurfaceErrorMm": 20.6,
+ "worstMove": "roulette/R/forward",
+ "problems": [],
+ "mixed": {
+  "frames": 2953,
+  "finite": true,
+  "misses": 0,
+  "attempts": 36
+ },
+ "contacts": 0,
+ "shots": [
+  "/workspace/tmp-dm/motion2/scissors-1.png",
+  "/workspace/tmp-dm/motion2/scissors-2.png",
+  "/workspace/tmp-dm/motion2/scissors-3.png",
+  "/workspace/tmp-dm/motion2/elastico-1.png",
+  "/workspace/tmp-dm/motion2/elastico-2.png",
+  "/workspace/tmp-dm/motion2/elastico-3.png",
+  "/workspace/tmp-dm/motion2/roulette-1.png",
+  "/workspace/tmp-dm/motion2/roulette-2.png",
+  "/workspace/tmp-dm/motion2/roulette-3.png",
+  "/workspace/tmp-dm/motion2/cruyff-1.png",
+  "/workspace/tmp-dm/motion2/cruyff-2.png",
+  "/workspace/tmp-dm/motion2/cruyff-3.png",
+  "/workspace/tmp-dm/motion2/pull-1.png",
+  "/workspace/tmp-dm/motion2/pull-2.png",
+  "/workspace/tmp-dm/motion2/pull-3.png",
+  "/workspace/tmp-dm/motion2/burst-1.png",
+  "/workspace/tmp-dm/motion2/burst-2.png",
+  "/workspace/tmp-dm/motion2/burst-3.png"
+ ],
+ "errors": [],
+ "pass": true
 }
