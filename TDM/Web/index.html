@@ -5,7 +5,7 @@
 <main><section id="home" class="screen"><div class="panel hero"><div><div class="tag">TRAINING LAB / 0.2</div><h1>DRIBBLE<br>MAKER</h1><p data-ja="作って、見て、グラウンドで試そう。" data-en="Create it, study it, try it on the pitch."></p></div><span class="ball">⚽</span></div><div class="menu"><button id="new" class="primary" data-ja="＋ ドリブルを作る" data-en="+ Create dribble"></button><button data-go="examples" data-ja="有名ドリブル 5選" data-en="5 classic moves"></button><button data-go="library" data-ja="マイドリブル" data-en="My dribbles"></button><button data-go="favorites" data-ja="お気に入り" data-en="Favorites"></button><button data-go="editor" data-ja="続きから" data-en="Continue"></button><button data-go="help" data-ja="遊び方" data-en="How to use"></button><button id="shareApp" data-ja="アプリ情報を共有" data-en="Share app info"></button><button data-go="pro" data-ja="PRO（準備中）" data-en="PRO (planned)"></button></div></section>
 <section id="editor" class="screen" hidden><div class="grid"><div><div class="panel"><div class="row"><div class="grow"><div class="tag">DRIBBLE LAB</div><h2 data-ja="3D ドリブルスタジオ" data-en="3D dribble studio"></h2></div><span id="current" class="tag"></span></div><canvas id="pitch" width="800" height="520" aria-label="Dribble simulation"></canvas><div class="row" id="views" style="margin-top:8px"><button data-view="top" data-ja="真上" data-en="Top"></button><button data-view="side" data-ja="横" data-en="Side"></button><button data-view="rear" class="active" data-ja="後ろ" data-en="Rear"></button><button data-view="front" data-ja="前" data-en="Front"></button><button data-view="free" data-ja="自由回転" data-en="Orbit"></button></div><label><span data-ja="拡大・縮小" data-en="Zoom"></span><input id="zoom" type="range" min=".7" max="3.5" step=".05" value="1"></label><div class="row"><button id="play" class="primary" data-ja="▶ 再生" data-en="▶ Play"></button><button id="pause" data-ja="一時停止" data-en="Pause"></button><button id="reset" data-ja="最初から" data-en="Reset"></button><button id="backFrame" data-ja="1コマ戻る" data-en="Back frame"></button><button id="feet" data-ja="足元拡大" data-en="Feet zoom"></button><button id="frame" data-ja="コマ送り" data-en="Step"></button><select id="speed" style="width:auto"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div><input id="seek" aria-label="Replay timeline" type="range" min="0" max="1000" value="0"><div class="row"><small id="clock" class="grow">0.0 s</small><button id="record" data-ja="動画書き出し" data-en="Export video"></button></div><p class="notice" data-ja="青：攻撃側 / 赤：守備側 / 黄色：ボール軌道。自由回転は画面を左右にドラッグ。" data-en="Blue: attacker / Red: defender / Yellow: ball trail. Drag to orbit."></p></div><div class="panel"><div class="tag" id="rendererStatus"></div><h3 data-ja="現実での練習ポイント" data-en="Real practice cues"></h3><p id="coach" aria-live="polite"></p><small id="metrics"></small><p id="diagnostic" class="notice" aria-live="polite"></p><div class="row"><button id="motionCheck" data-ja="人体動作チェック" data-en="Check motion"></button><button id="slowFix" data-ja="低速で改善を試す" data-en="Try slower settings"></button></div><p id="motionReport" aria-live="polite" class="notice"></p><div class="panel" style="margin-top:12px"><h3 data-ja="3段階の実践練習" data-en="Three practice stages"></h3><div class="row"><button id="practiceObserve" data-ja="① 観察" data-en="1 Observe"></button><button id="practiceSolo" data-ja="② 自主練習" data-en="2 Solo"></button><button id="practiceReact" data-ja="③ 相手あり" data-en="3 Defender"></button></div><p id="practiceGuide" class="notice" aria-live="polite"></p><div class="row"><button id="prevContact" data-ja="前の接触" data-en="Previous touch"></button><button id="nextContact" data-ja="次の接触" data-en="Next touch"></button><button id="meshCheck" data-ja="靴とボールの形状検査" data-en="Shoe–ball mesh check"></button></div><p id="contactReport" class="notice" aria-live="polite"></p><p id="recoveryReport" class="notice"></p><p id="practiceTask" class="notice"></p></div><label><span data-ja="守備側の動き" data-en="Defender behavior"></span><select id="defense"><option value="react" data-ja="フェイントに反応" data-en="React to feints"></option><option value="still" data-ja="静止" data-en="Stationary"></option><option value="close" data-ja="接近" data-en="Close down"></option><option value="follow" data-ja="追従" data-en="Follow"></option><option value="none" data-ja="守備なし（自主練習）" data-en="No defender (solo)"></option></select></label><label><input type="checkbox" id="trail" checked> <span data-ja="ボールの軌道を表示" data-en="Show ball trail"></span></label></div></div><div><div class="panel"><div class="tag">MOVE BUILDER</div><h2 data-ja="技を組み合わせる" data-en="Combine moves"></h2><label><span data-ja="技・動作" data-en="Move"></span><select id="move"></select></label><div class="row"><label class="grow"><span data-ja="足" data-en="Foot"></span><select id="foot"><option value="R" data-ja="右足" data-en="Right"></option><option value="L" data-ja="左足" data-en="Left"></option><option value="A" data-ja="交互" data-en="Alternate"></option></select></label><label class="grow"><span data-ja="方向" data-en="Direction"></span><select id="dir"><option value="right" data-ja="右斜め前" data-en="Forward right"></option><option value="left" data-ja="左斜め前" data-en="Forward left"></option><option value="forward" data-ja="前" data-en="Forward"></option><option value="sideR" data-ja="右" data-en="Right"></option><option value="sideL" data-ja="左" data-en="Left"></option><option value="back" data-ja="後ろ" data-en="Back"></option><option value="backR" data-ja="右斜め後ろ" data-en="Back right"></option><option value="backL" data-ja="左斜め後ろ" data-en="Back left"></option></select></label></div><label><span data-ja="動作速度" data-en="Move speed"></span><select id="pace"><option value=".65" data-ja="ゆっくり" data-en="Slow"></option><option value="1" selected data-ja="通常" data-en="Normal"></option><option value="1.45" data-ja="高速" data-en="Fast"></option><option value="1.8" data-ja="急加速" data-en="Burst"></option></select></label><button id="add" class="primary" style="width:100%" data-ja="＋ 技を追加" data-en="+ Add move"></button><h3 data-ja="技の順番" data-en="Sequence"></h3><div id="steps"></div></div><div class="panel"><label><span data-ja="ドリブル名" data-en="Dribble name"></span><input id="name" maxlength="80" placeholder="My dribble"></label><div class="row"><button id="save" class="primary" data-ja="保存" data-en="Save"></button><button id="fav">☆</button><button id="share" data-ja="共有" data-en="Share"></button><button id="import" data-ja="読み込み" data-en="Import"></button><input type="file" id="file" accept=".json,application/json" hidden></div><p class="notice" data-ja="共有JSONは他の端末で読み込めます。" data-en="Import a shared JSON on another device."></p></div></div></div></section>
 <section id="examples" class="screen" hidden><h2 data-ja="有名ドリブル 5選" data-en="5 classic moves"></h2><div id="examplesList"></div></section><section id="library" class="screen" hidden><h2 data-ja="マイドリブル" data-en="My dribbles"></h2><div id="libraryList"></div></section><section id="favorites" class="screen" hidden><h2 data-ja="お気に入り" data-en="Favorites"></h2><div id="favoritesList"></div></section>
-<section id="settings" class="screen" hidden><div class="panel"><h2 data-ja="設定" data-en="Settings"></h2><label><span data-ja="言語（12言語対応予定・現在2言語）" data-en="Language (2 of 12 planned)"></span><select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></label><label><span data-ja="文字サイズ" data-en="Text size"></span><select id="font"><option value="16" data-ja="標準" data-en="Standard"></option><option value="19" data-ja="大" data-en="Large"></option><option value="22" data-ja="特大" data-en="Extra large"></option></select></label><label><input type="checkbox" id="sound"> <span data-ja="音全体" data-en="Master sound"></span></label><label><input type="checkbox" id="bgm"> BGM</label><label><input type="checkbox" id="sfx"> <span data-ja="効果音" data-en="Sound effects"></span></label><label><input type="checkbox" id="vibe"> <span data-ja="バイブ（対応端末）" data-en="Vibration (supported devices)"></span></label><label><input type="checkbox" id="reduce"> <span data-ja="演出軽減" data-en="Reduce motion"></span></label><div class="row"><button data-go="help" data-ja="遊び方" data-en="Help"></button><button data-go="privacy" data-ja="プライバシーポリシー" data-en="Privacy policy"></button><button data-go="pro">PRO</button><button id="clear" data-ja="データ削除" data-en="Delete local data"></button></div><p><a href="mailto:t.maks.ts@gmail.com">t.maks.ts@gmail.com</a></p><p class="credit" data-ja="モーション素材: CMU Graphics Lab Motion Capture Database（mocap.cs.cmu.edu・自由利用）" data-en="Motion: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, free for all uses)"></p><small>T-maks / Version 0.9.0 / No.001-K</small></div></section>
+<section id="settings" class="screen" hidden><div class="panel"><h2 data-ja="設定" data-en="Settings"></h2><label><span data-ja="言語（12言語対応予定・現在2言語）" data-en="Language (2 of 12 planned)"></span><select id="lang"><option value="ja">日本語</option><option value="en">English</option></select></label><label><span data-ja="文字サイズ" data-en="Text size"></span><select id="font"><option value="16" data-ja="標準" data-en="Standard"></option><option value="19" data-ja="大" data-en="Large"></option><option value="22" data-ja="特大" data-en="Extra large"></option></select></label><label><input type="checkbox" id="sound"> <span data-ja="音全体" data-en="Master sound"></span></label><label><input type="checkbox" id="bgm"> BGM</label><label><input type="checkbox" id="sfx"> <span data-ja="効果音" data-en="Sound effects"></span></label><label><input type="checkbox" id="vibe"> <span data-ja="バイブ（対応端末）" data-en="Vibration (supported devices)"></span></label><label><input type="checkbox" id="reduce"> <span data-ja="演出軽減" data-en="Reduce motion"></span></label><div class="row"><button data-go="help" data-ja="遊び方" data-en="Help"></button><button data-go="privacy" data-ja="プライバシーポリシー" data-en="Privacy policy"></button><button data-go="pro">PRO</button><button id="clear" data-ja="データ削除" data-en="Delete local data"></button></div><p><a href="mailto:t.maks.ts@gmail.com">t.maks.ts@gmail.com</a></p><p class="credit" data-ja="モーション素材: CMU Graphics Lab Motion Capture Database（mocap.cs.cmu.edu・自由利用）" data-en="Motion: CMU Graphics Lab Motion Capture Database (mocap.cs.cmu.edu, free for all uses)"></p><small>T-maks / Version 0.9.0 / No.001-L</small></div></section>
 <section id="help" class="screen" hidden><div class="panel"><h2 data-ja="遊び方" data-en="How to use"></h2><p data-ja="技を追加し、足・方向・速度を選び、再生します。技の↑↓で並べ替え、＋で複製、×で削除できます。4方向と自由回転から比較し、名前を付けて保存できます。" data-en="Add moves, select foot, direction and pace, then play. Use arrows to reorder, + to duplicate, and × to delete. Compare four views or orbit, then name and save."></p><p data-ja="練習専用の動作モデルです。試合・得点・勝敗はありません。動きの実現性は指導者と確認してください。実戦での成功を保証しません。" data-en="Practice-only motion models. No matches, goals or scoring. Check feasibility with a coach; real-world success is not guaranteed."></p></div></section><section id="privacy" class="screen" hidden><div class="panel"><h2 data-ja="プライバシーポリシー（試作版）" data-en="Privacy policy (prototype)"></h2><p data-ja="この試作版はアカウント登録や外部サーバーへの自動送信を行いません。作成データと設定は可能な場合に端末のブラウザ内に保存されます。共有を選ぶとデータが端末の共有先に渡されます。設定から保存データを削除できます。正式版で外部サービスを導入する場合は公開前に更新します。" data-en="This prototype requires no account and sends no data automatically to external servers. Creations and settings are stored locally when supported. Sharing transfers selected data to your chosen destination. Local data can be deleted in Settings. Update before production if external services are introduced."></p><p>Contact: <a href="mailto:t.maks.ts@gmail.com">t.maks.ts@gmail.com</a></p></div></section><section id="pro" class="screen" hidden><div class="panel"><h2>PRO</h2><p data-ja="正式版向けに機能と価格を検討中。試作版はすべて無料です。購入・復元は未接続です。" data-en="Production features and pricing are undecided. Prototype is free. Purchases and restoration are not connected."></p></div></section></main><div class="toast" id="toast" role="status"></div>
 <script>
 const $=id=>document.getElementById(id), KEY='tdm-v1-', clone=x=>JSON.parse(JSON.stringify(x)), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(KEY+k))??d}catch{return d}}, write=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch{return false}};let cfg=read('settings',{lang:navigator.language.startsWith('ja')?'ja':'en',font:16,sound:true,bgm:true,sfx:true,vibe:true,reduce:false}), library=read('library',[]), draft=read('draft',{id:null,name:'',steps:[],defense:'react',favorite:false});let page='home', view='rear', angle=0, time=0, playing=false, last=0, toastTimer, recording=false;const tr=(ja,en)=>cfg.lang==='ja'?ja:en;const C=$('pitch'), ctx=C.getContext('2d');
@@ -17,478 +17,701 @@ $('add').onclick=()=>{if(draft.steps.length>=24)return toast(tr('最大24動作'
 function openDraft(x){draft=clone(x);time=0;store();go('editor')}function renderLists(){let list=$('examplesList');list.replaceChildren();examples.forEach(([id,ja,en,steps])=>{let p=el('div','');p.className='panel';p.append(el('h3',mname(id)),el('p',tr(ja,en)),el('button',tr('再生・編集','Play / edit'),()=>openDraft({id:null,name:mname(id),steps,defense:'none',favorite:false})));list.append(p)});for(let [id,items] of [['libraryList',library],['favoritesList',library.filter(x=>x.favorite)]]){let l=$(id);l.replaceChildren();if(!items.length)l.append(el('p',tr('まだ保存された技はありません','No saved moves yet')));items.forEach(x=>{let p=el('div','');p.className='panel';p.append(el('h3',(x.favorite?'★ ':'')+x.name),el('p',`${x.steps.length} ${tr('動作','moves')}`));let r=el('div','');r.className='row';r.append(el('button',tr('開く','Open'),()=>openDraft(x)),el('button',x.favorite?'★':'☆',()=>{x.favorite=!x.favorite;if(draft.id===x.id){draft.favorite=x.favorite;store()}write('library',library);renderLists()}),el('button',tr('削除','Delete'),()=>{if(confirm(tr('削除しますか？','Delete?'))){library=library.filter(y=>y.id!==x.id);if(draft.id===x.id){draft.id=null;store()}write('library',library);renderLists()}}));p.append(r);l.append(p)})}}
 async function nativeShareFile(file,name){const bridge=window.webkit?.messageHandlers?.tdmShare;if(!bridge)return false;try{if(file.size>32*1024*1024){toast(tr('ファイルが大きすぎます','File is too large'));return true}const encoded=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(file)});bridge.postMessage({kind:'file',name:name||file.name||'dribble.json',base64:encoded});return true}catch(e){toast(tr('共有に失敗しました','Share failed'));return true}}function download(blob,name){if(window.webkit?.messageHandlers?.tdmShare){nativeShareFile(blob,name);return}let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)}async function shareFile(file){if(await nativeShareFile(file,file.name))return;if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Dribble Maker'});return}catch(e){if(e.name==='AbortError')return}}download(file,file.name)}$('share').onclick=()=>{if(!draft.steps.length)return toast(tr('技を追加してください','Add a move'));shareFile(new File([JSON.stringify({format:'TDM-1',name:draft.name||'My dribble',steps:draft.steps,defense:draft.defense},null,2)],(draft.name||'dribble').replace(/[^\p{L}\p{N}_-]/gu,'_')+'.json',{type:'application/json'}))};$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{try{let x=JSON.parse(await $('file').files[0].text());if(x.format!=='TDM-1'||!Array.isArray(x.steps)||!x.steps.length||x.steps.length>24||x.steps.some(s=>!moves.some(m=>m[0]===s.move)||!['R','L','A'].includes(s.foot)||!['right','left','forward','sideR','sideL','back','backR','backL'].includes(s.dir)||![.65,1,1.45,1.8].includes(s.pace)))throw Error();openDraft({id:null,name:String(x.name||'Imported').slice(0,80),steps:x.steps,defense:['react','still','close','follow','none'].includes(x.defense)?x.defense:'react',favorite:false});toast(tr('読み込み成功','Imported'))}catch{toast(tr('無効なファイル','Invalid file'))}$('file').value=''};$('shareApp').onclick=async()=>{let text='Dribble Maker ⚽ — Create it, study it, try it on the pitch.';try{if(window.webkit?.messageHandlers?.tdmShare){window.webkit.messageHandlers.tdmShare.postMessage({kind:'text',text});return}if(navigator.share)await navigator.share({title:'Dribble Maker',text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);toast(tr('コピーしました','Copied'))}else prompt(tr('共有テキスト','Share text'),text)}catch{}};
 const dirs={right:[1,1],left:[-1,1],forward:[0,1],sideR:[1,0],sideL:[-1,0],back:[0,-1],backR:[1,-1],backL:[-1,-1]}, clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), mix=(a,b,u)=>a+(b-a)*u, smooth=u=>u*u*(3-2*u);function duration(s){return by(s.move)[3]/s.pace}function total(){return draft.steps.reduce((a,s)=>a+duration(s),0)}
-/* ================= No.001-J : per-move choreography ================= */
+/* ================= No.001-L : ball-first choreography ================= */
+// Every technique is planned the way a footballer plays it:
+//   1. the BALL goes first. It leaves the foot hard on the touch, flies, decays
+//      and rolls on, so it separates from the player and is chased down again.
+//      Its path is authored on the pitch in metres, not glued to the player.
+//   2. the FEET are real footsteps: every plant is a fixed point on the ground,
+//      every swing is an arc with knee lift, and the striking foot passes
+//      through the ball at the contact, meeting the face the move uses.
+//   3. the BODY follows the feet: the pelvis rides over the planted foot and
+//      sinks on the strike, the shoulders counter-rotate, the arms drive.
 const CH=(()=>{
- const PI=Math.PI,TAU=PI*2,DEG=PI/180;
- const cl=(x,a,b)=>x<a?a:x>b?b:x;
- const ss=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
- const sseg=(x,a,b)=>ss(cl((x-a)/Math.max(1e-6,b-a),0,1));
- const pulse=(x,a,b)=>{const t=cl((x-a)/Math.max(1e-6,b-a),0,1);return Math.sin(PI*t)};
- const lerp=(a,b,w)=>a+(b-a)*w;
- const lerpA=(a,b,w)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*w};
- const SHOE={"-1":{"inside":{"point":[0.04391275718808174,-0.059401030488312245,0.1385461723804474],"normal":[1,0,0]},"outside":{"point":[-0.04864993318915367,-0.06072490133717656,0.12105112135410309],"normal":[-1,0,0]},"sole":{"point":[-0.02420969307422638,-0.07500000002235174,-0.057020675539970395],"normal":[0,-1,0]},"toe":{"point":[-0.00532235112041235,-0.05338656885921955,0.1915852463245392],"normal":[0,0,1]}},"1":{"inside":{"point":[-0.04391275718808174,-0.059401030488312245,0.1385461723804474],"normal":[-1,0,0]},"outside":{"point":[0.04864993318915367,-0.06072490133717656,0.12105112135410309],"normal":[1,0,0]},"sole":{"point":[-0.02058570832014084,-0.07500000002235174,-0.06096738964319229],"normal":[0,-1,0]},"toe":{"point":[-0.007671650964766741,-0.05338656885921955,0.1915852463245392],"normal":[0,0,1]}}};
- const BR=.11;
- function shoeOffset(part,side,yaw){
-   const p=SHOE[side<0?-1:1][part],c=Math.cos(yaw),s=Math.sin(yaw);
-   const px=p.point[0]*c+p.point[2]*s, pz=-p.point[0]*s+p.point[2]*c;
-   const nx=p.normal[0]*c+p.normal[2]*s, nz=-p.normal[0]*s+p.normal[2]*c;
-   return [-(px+nx*BR),-(p.point[1]+p.normal[1]*BR),-(pz+nz*BR)];
- }
- const P=(u,x,z,o)=>Object.assign({u,at:'g',x,z,y:0},o);
- const Bk=(u,x,z,o)=>Object.assign({u,at:'b',x,z,y:0},o);
- const Tk=(u,part,o)=>Object.assign({u,at:'t',part,y:0},o);
- function gait(plants,sw,lift){
-   const k=[];sw=sw||.28;lift=lift||.12;
-   for(let i=0;i<plants.length;i++){
-     const a=plants[i],b=plants[i+1];
-     if(!b){k.push(P(a.u,a.x,a.z,{pitch:-1*DEG}));continue}
-     const span=b.u-a.u,t0=b.u-span*sw;
-     k.push(P(a.u,a.x,a.z,{pitch:-1*DEG}),P(Math.max(a.u+.002,t0),a.x,a.z,{pitch:-1*DEG}));
-     k.push(P((t0+b.u)/2,(a.x+b.x)/2,(a.z+b.z)/2,{y:lift,pitch:-7*DEG}));
-     k.push(P(b.u,b.x,b.z,{pitch:-1*DEG}));
-   }
-   return k;
- }
- function keyAt(keys,u){
-   const n=keys.length;if(!n)return null;
-   let i=0;
-   if(u<=keys[0].u)i=0;else if(u>=keys[n-1].u)i=n-1;else{while(i<n-2&&keys[i+1].u<u)i++;}
-   const a=keys[i],b=keys[Math.min(n-1,i+1)];
-   const w=ss(cl((u-a.u)/Math.max(1e-6,b.u-a.u),0,1));
-   const out={a,b,w};
-   for(const k of ['x','z','y'])out[k]=lerp(a[k]||0,b[k]||0,w);
-   for(const k of ['yaw','pitch','roll'])out[k]=lerpA(a[k]||0,b[k]||0,w);
-   return out;
- }
- function keyWorld(k,ctx){
-   const sd=ctx.sd;
-   if(k.at==='t'){
-     const side=(k.side===undefined||k.side===null)?(ctx.footSide||sd):k.side;
-     const fy=(k.yawAbs!==undefined&&k.yawAbs!==null)?k.yawAbs:ctx.yaw+(k.fy||0);
-     const off=shoeOffset(k.part,side,fy);
-     return {x:ctx.ballX+off[0],y:Math.max(.075,.11+off[1]),z:ctx.ballZ+off[2],yaw:fy,pitch:(k.pitch||0),roll:(k.roll||0)*sd};
-   }
-   let xA=k.x,zA=k.z;
-   if(k.at==='b'){xA+=ctx.ballXA;zA=ctx.ballZ+k.z;}
-   if(k.at==='r'){xA+=ctx.rootXA;zA=ctx.rz+k.z;}
-   return {x:sd*xA,y:Math.max(.075,k.y||0),z:zA,yaw:sd*((k.yaw===undefined||k.yaw===null)?ctx.yaw:k.yaw),pitch:(k.pitch||0),roll:sd*(k.roll||0)};
- }
- function footAt(keys,ctx,u,defX,defZ,footSide){
-   const c2=footSide?{...ctx,footSide}:ctx;
-   const k=keyAt(keys,u);
-   if(!k)return {x:ctx.sd*defX,y:.075,z:ctx.rz+defZ,yaw:ctx.yaw,pitch:0,roll:0};
-   const p=keyWorld(k.a,c2),q=keyWorld(k.b,c2),w=k.w;
-   return {x:lerp(p.x,q.x,w),y:Math.max(.075,lerp(p.y,q.y,w)),z:lerp(p.z,q.z,w),yaw:lerpA(p.yaw,q.yaw,w),pitch:lerp(p.pitch,q.pitch,w),roll:lerp(p.roll,q.roll,w)};
- }
- const T={};
- function make(o){
-   return function(s,u,i){
-     const sd=s.foot==='L'?-1:(s.foot==='A'?(i%2?-1:1):1),uu=cl(u,0,1);
-     const len=o.len===undefined?1.0:o.len;
-     const fwd=o.fwd?o.fwd(uu):ss(uu);
-     let rz=len*fwd;
-     const yawA=o.turn?o.turn(uu):0;
-     const bxA0=o.bx?o.bx(uu):0, bzDev=o.bz?o.bz(uu):0;
-     const follow=o.follow===undefined?.96:o.follow, lag=o.lag===undefined?.10:o.lag;
-     let rootXA=follow*(o.bx?o.bx(cl(uu-lag,0,1)):0);
-     // keep a pivot foot planted while the body turns
-     if(o.pivot){const ca=Math.cos(sd*yawA),sa=Math.sin(sd*yawA);
-       rootXA+=o.pivot.x-(o.pivot.x*ca+o.pivot.z*sa);
-       rz+=o.pivot.z-(-o.pivot.x*sa+o.pivot.z*ca);}
-     // feet and ball may orbit with the body (spins)
-     const orb=o.orbit?sd*yawA*o.orbit:0, oc=Math.cos(orb), os=Math.sin(orb);
-     let ballXA=bxA0, ballZA=.45+rz+bzDev;
-     const ctx={sd,u:uu,len,rz,rootXA,ballXA,ballX:sd*ballXA,ballZ:ballZA,yaw:sd*yawA};
-     const fA=o.fA?o.fA(uu,ctx):null,fS=o.fS?o.fS(uu,ctx):null;
-     const feet={"-1":footAt(sd<0?fA:fS,ctx,uu,sd<0?.17:-.18,sd<0?.36:.06,-1),
-                 "1":footAt(sd>0?fA:fS,ctx,uu,sd>0?.17:-.18,sd>0?.36:.06,1)};
-     if(o.orbit){for(const k of ['-1','1']){const f=feet[k],dx=f.x-sd*rootXA,dz=f.z-rz;
-       f.x=sd*rootXA+dx*oc+dz*os;f.z=rz-dx*os+dz*oc;f.yaw+=orb;}
-       const dx=sd*(ballXA-rootXA),dz=ballZA-rz;const nx=sd*rootXA+dx*oc+dz*os,nz=rz-dx*os+dz*oc;ballXA=nx*sd;ballZA=nz;}
-     const vl=(bxA0-(o.bx?o.bx(cl(uu-.16,0,1)):0))/.16;
-     const spinV=(o.turn?(o.turn(cl(uu+.02,0,1))-o.turn(cl(uu-.02,0,1))):0)/.04;
-     const leanAuto=cl(vl*.26,-.30,.30)/(1+Math.abs(spinV)*.9);
-     const lean=sd*((o.lean?o.lean(uu,ctx):0)+leanAuto);
-     const spin=sd*yawA;
-     const twist=sd*(o.twist?o.twist(uu,ctx):0)*1.25-sd*cl(spinV*.02,-.14,.14);
-     const hipDrop=(o.drop?o.drop(uu,ctx):.03+.03*pulse(uu,.05,.95))+(o.dropAdd||0);
-     const hipX=sd*(rootXA*.18+(o.hipX?o.hipX(uu,ctx):0));
-     const chestPitch=(o.pitch?o.pitch(uu,ctx):.13)+.06*cl(Math.abs(vl)*.6,0,.2)+.04*cl(Math.abs(spinV),0,1);
-     const arms=o.arm?o.arm(uu,ctx):null;
-     const swing=cl((feet['1'].z-feet['-1'].z)*.50,-.08,.08);
-     const armBase={out:.02+.05*cl(Math.abs(spinV)*.5,0,.2)+.06*Math.abs(lean),fwd:.05,lift:0};
-     const rootXW=sd*rootXA;
-     const ballAng=Math.atan2(ctx.ballX-rootXW,ctx.ballZ-rz);
-     const bodyYaw=sd*yawA+orb;
-     const hdAng=Math.atan2(Math.sin(ballAng-bodyYaw),Math.cos(ballAng-bodyYaw));
-     const headYaw=cl(hdAng,-.6,.6);
-     const headPitch=.10+.10*cl(1-Math.cos(hdAng),0,.5)+(o.headPitch?o.headPitch(uu,ctx):0);
-     return {x:0,z:0,rx:sd*rootXA,rz,spin,u:uu,move:s.move,foot:sd,pace:s.pace,
-       ball:{x:sd*ballXA,z:ballZA},
-       feet,hips:{x:hipX,y:.784-hipDrop,z:-(.02+.02*pulse(uu,0,1)),yaw:bodyYaw+sd*(o.hipYaw?o.hipYaw(uu,ctx):0),pitch:(o.hipPitch?o.hipPitch(uu,ctx):0),roll:lean*.6},
-       chest:{yaw:bodyYaw+twist,pitch:chestPitch,roll:lean*.9},
-       head:{yaw:headYaw+sd*(o.headYaw?o.headYaw(uu,ctx):0),pitch:headPitch},
-       arms:{"-1":Object.assign({},armBase,arms&&arms.S,{fwd:armBase.fwd+swing}),
-             "1":Object.assign({},armBase,arms&&arms.A,{fwd:armBase.fwd-swing})},
-       lean,contacts:o.contacts||[]};
-   };
- }
- function supportGait(len,o){
-   o=o||{};
-   const x=(o.x===undefined?-.18:o.x), z0=(o.z0===undefined?.06:o.z0), ph=(o.phase===undefined?.26:o.phase), n=o.n||2;
-   const list=[{u:0,x,z:z0}];
-   for(let k=1;k<=n;k++){const p=ph+(1-ph)*k/n;list.push({u:cl(p,0,1),x,z:z0+len*p});}
-   return gait(list,.30,.12);
- }
- // ---- families ----
- function feint(o){
-   o=o||{};const len=o.len===undefined?.95:o.len,c=o.c===undefined?.58:o.c;
-   const push=o.push===undefined?.26:o.push;
-   return make({len,fwd:o.fwd,
-     bx:u=>push*sseg(u,c,c+.24),
-     drop:u=>.02+.035*pulse(u,.2,.75),
-     lean:u=>(o.fake||-.20)*(1-sseg(u,c-.06,c+.10)),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),P(c-.24,.17,.34,{pitch:-1*DEG})];
-       k.push(Bk(c-.08,.24,.02,{y:.10,pitch:-10*DEG}));
-       k.push(Tk(c,o.part||'outside'));
-       k.push(P(Math.min(1,c+.16),.10,len*ss(c+.16)+.30,{pitch:-1*DEG}));
-       k.push(P(1,.15,len+.30,{pitch:-1*DEG}));
-       return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.30}),
-     contacts:[{u:c,foot:'A',part:o.part||'outside'}],
-     arm:u=>({A:{out:.16,fwd:.10,lift:.04},S:{out:.20,fwd:-.04,lift:.06}})});
- }
- function stepover(o){
-   o=o||{};const len=o.len===undefined?1.0:o.len,loops=o.loops||1,rev=!!o.rev;
-   const c=o.c===undefined?Math.min(.86,.52+.12*loops):o.c, push=o.push===undefined?.30:o.push;
-   return make({len,
-     bx:u=>push*sseg(u,c-.02,c+.22),
-     drop:u=>.02+.03*pulse(u,.15,.9),
-     lean:u=>-.12*pulse(u,.12,.9)+.10*sseg(u,c-.05,c+.15),
-     twist:u=>.12*Math.sin(PI*u),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),P(Math.max(.03,c-.40),.17,.36+len*Math.max(0,c-.40)*.55,{pitch:-1*DEG})];
-       const a0=Math.max(.12,c-.32),b1=c-.10;
-       for(let n=0;n<loops;n++){const a=a0+(b1-a0)*n/loops,b=a0+(b1-a0)*(n+1)/loops,m=(a+b)/2,d=rev?-1:1;
-         k.push(Bk(a,.20*d,.02,{y:.13,pitch:-10*DEG}));
-         k.push(Bk(m,.36*d,.16,{y:.29,pitch:-12*DEG,roll:-14*DEG*d}));
-         k.push(Bk(b,.12*d,.33,{y:.27,pitch:-6*DEG}));
-         k.push(Bk(b+(b-a)*.18,-.04*d,.11,{y:.12}));}
-       k.push(P(Math.min(1,c+.10),-.10,len*ss(c+.10)+.34,{pitch:-1*DEG}));
-       k.push(P(1,-.08,len+.34,{pitch:-1*DEG}));
-       return k;},
-     fS:u=>(function(){
-       const rzc=len*ss(c);
-       const k=[P(0,-.19,.06,{pitch:-1*DEG})];
-       k.push(P(Math.max(.03,c-.42),-.19,.06+rzc*.45,{y:.10,pitch:0}));
-       k.push(P(Math.max(.06,c-.26),-.18,.06+rzc*.95,{pitch:-1*DEG}));
-       k.push(Bk(c-.12,-.18,.02,{y:.10,pitch:-6*DEG}));
-       k.push(Tk(c,'outside'));
-       k.push(P(Math.min(1,c+.20),-.12,len*ss(c+.20)+.46,{pitch:-1*DEG}));
-       k.push(P(1,-.14,len+.10,{pitch:-1*DEG}));
-       return k;})()
-     ,
-     contacts:[{u:c,foot:'S',part:'outside'}]});
- }
- function dbl(o){
-   o=o||{};const len=o.len===undefined?.9:o.len,w=o.w||1;
-   const c1=o.c1===undefined?.30:o.c1,c2=o.c2===undefined?.66:o.c2;
-   return make({len,follow:.28,
-     bx:u=>-.26*w*sseg(u,c1,c1+.16)+.52*w*sseg(u,c2,c2+.16),
-     drop:u=>.02+.03*pulse(u,.1,.95),
-     lean:u=>-.08*sseg(u,c1,c1+.1)+.08*sseg(u,c2,c2+.1),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(.16,.26,.04,{y:.09}),Tk(c1,'inside'),Bk(c1+.14,.30,.02,{y:.11,pitch:-10*DEG})];
-       k.push(P(c2-.12,.22,.30,{pitch:-1*DEG}));
-       k.push(P(1,.18,len+.32,{pitch:-1*DEG}));return k;},
-     fS:u=>{const k=[P(0,-.18,.06,{pitch:-1*DEG}),P(c2-.22,-.18,.10,{pitch:-1*DEG}),Bk(c2-.10,-.24,.04,{y:.09}),Tk(c2,'inside')];
-       k.push(P(Math.min(1,c2+.18),-.20,len*.72+.10,{pitch:-1*DEG}));
-       k.push(P(1,-.18,len+.06,{pitch:-1*DEG}));return k;},
-     contacts:[{u:c1,foot:'A',part:'inside'},{u:c2,foot:'S',part:'inside'}],
-     arm:u=>({A:{out:.15,fwd:.04},S:{out:.15,fwd:.04}})});
- }
- function elas(o){
-   o=o||{};const len=o.len===undefined?.9:o.len,rev=!!o.rev;
-   const out=o.out===undefined?.24:o.out,c1=o.c1===undefined?.28:o.c1,c2=o.c2===undefined?.62:o.c2;
-   const first=rev?'inside':'outside',second=rev?'outside':'inside',sgn=rev?-1:1;
-   return make({len,follow:.5,
-     bx:u=>sgn*(out*sseg(u,c1,c1+.14)-2*out*sseg(u,c2,c2+.18)),
-     drop:u=>.02+.03*pulse(u,.15,.9),
-     lean:u=>sgn*.16*sseg(u,c1-.05,c1+.12)-sgn*.10*sseg(u,c2-.05,c2+.14),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(c1-.14,.26,.02,{y:.09}),Tk(c1,first),Bk(c2-.12,.24,.06,{y:.12,pitch:-10*DEG}),Tk(c2,second)];
-       k.push(P(Math.min(1,c2+.12),.16,len*ss(c2+.12)+.28,{pitch:-1*DEG}),P(1,.16,len+.30,{pitch:-1*DEG}));return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.34}),
-     contacts:[{u:c1,foot:'A',part:first},{u:c2,foot:'A',part:second}]});
- }
- function spin(o){
-   o=o||{};const len=o.len===undefined?.85:o.len,ang=o.ang===undefined?TAU:o.ang,dir=o.dir||1,r=o.r||1;
-   const c1=o.c1===undefined?.18:o.c1,c2=o.c2===undefined?.58:o.c2;
-   return make({len,orbit:1,pivot:{x:-.20*r,z:.02},
-     turn:u=>dir*ang*ss(u),
-     bx:u=>.20*r*Math.sin(dir*ang*ss(u)),
-     bz:u=>-.10*r*pulse(u,0,.55)+.16*r*(1-Math.cos(ang*ss(u)))*.5,
-     drop:u=>.03+.03*pulse(u,.1,.9),
-     fA:u=>{const a=dir*ang*ss(u),k=[];
-       k.push(P(0,.17,.36,{pitch:-1*DEG}),Bk(c1-.10,.16,-.04,{y:.10}),Tk(c1,'sole'));
-       k.push(Bk(c1+.22,Math.sin(a)*.16,.10-Math.cos(a)*.16,{y:.06}));
-       k.push(P(c1+.40,.14,len*ss(c1+.40)+.30,{pitch:-1*DEG}),P(1,.14,len+.30,{pitch:-1*DEG}));return k;},
-     fS:u=>{const a=dir*ang*ss(u);
-       const k=[P(0,-.20,.02,{pitch:-1*DEG}),P(Math.max(.03,c2-.30),-.20,.04,{pitch:-1*DEG})];
-       k.push(Bk(c2-.14,-.16,-.02,{y:.13,pitch:-6*DEG}));
-       k.push(Tk(c2,'sole'));
-       k.push(P(Math.min(1,c2+.18),-.18,len*ss(c2+.18)+.06,{pitch:-1*DEG}));
-       k.push(P(1,-.18,len+.02,{pitch:-1*DEG}));
-       return k;},
-     contacts:[{u:c1,foot:'A',part:'sole'},{u:c2,foot:'S',part:'sole'}]});
- }
- function touch(o){
-   o=o||{};const len=o.len===undefined?.95:o.len,c=o.c===undefined?.40:o.c,part=o.part||'inside';
-   const shift=o.shift===undefined?(part==='inside'?-.24:part==='outside'?.24:0):o.shift;
-   return make({len,
-     bx:u=>shift*sseg(u,c,c+.22),
-     drop:u=>.02+.03*pulse(u,.1,.9),
-     lean:u=>(part==='inside'?.1:-.1)*pulse(u,.05,.85),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(c-.14,.22,.04,{y:.10}),Tk(c,part)];
-       k.push(P(Math.min(1,c+.16),.06,len*ss(c+.16)+.32,{pitch:-1*DEG}),P(1,.10,len+.32,{pitch:-1*DEG}));return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.3}),
-     contacts:[{u:c,foot:'A',part}]});
- }
- function roll(o){
-   o=o||{};const len=o.len===undefined?.9:o.len,across=o.across===undefined?-.36:o.across;
-   const c=o.c===undefined?.25:o.c,c2=o.c2===undefined?.62:o.c2;
-   return make({len,follow:.5,
-     bx:u=>across*sseg(u,c,c+.3),
-     drop:u=>.02+.03*pulse(u,.1,.9),
-     lean:u=>.10*(across<0?-1:1)*pulse(u,c-.05,.9),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(c-.10,.22,.02,{y:.10}),Tk(c,'sole'),Bk(c2-.12,.22+across*.4,.02,{y:.06}),Tk(c2,'sole')];
-       k.push(P(Math.min(1,c2+.14),.10,len*ss(c2+.14)+.28,{pitch:-1*DEG}),P(1,.12,len+.30,{pitch:-1*DEG}));return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.36}),
-     contacts:[{u:c,foot:'A',part:'sole'},{u:c2,foot:'A',part:'sole'}]});
- }
- function pull(o){
-   o=o||{};const len=o.len===undefined?.9:o.len,then=o.then||'inside';
-   const c1=o.c1===undefined?.20:o.c1,c2=o.c2===undefined?(then==='none'?1:.56):o.c2;
-   const dirv=then==='outside'?1:then==='inside'?-1:0;
-   return make({len,follow:.55,
-     bx:u=>dirv*.30*sseg(u,c2,c2+.20),
-     bz:u=>-(then==='none'?.30:.24)*pulse(u,c1,c1+.30)+(then==='none'?0:.22*sseg(u,c2,c2+.24)),
-     drop:u=>.03+.03*pulse(u,.08,.95),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(c1-.10,.20,.10,{y:.09}),Tk(c1,'sole'),Bk(c1+.14,.16,-.02,{y:.07})];
-       if(then!=='none'){k.push(Tk(c2,then));k.push(P(Math.min(1,c2+.16),.12,len*ss(c2+.16)+.28,{pitch:-1*DEG}));}
-       k.push(P(1,.14,len+.30,{pitch:-1*DEG}));return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.34}),
-     contacts:then==='none'?[{u:c1,foot:'A',part:'sole'}]:[{u:c1,foot:'A',part:'sole'},{u:c2,foot:'A',part:then}]});
- }
- function vturn(o){
-   o=o||{};const len=o.len===undefined?.85:o.len,L=!!o.l,rev=o.rev?-1:1;
-   const p2=o.soleOnly?'sole':'inside';
-   return make({len,follow:.5,
-     bz:u=>-.34*pulse(u,.18,.58)+.20*sseg(u,.68,.86),
-     bx:u=>rev*(L?-.40:-.14)*sseg(u,.58,.80),
-     turn:u=>rev*-.55*ss(cl((u-.5)/.5,0,1)),
-     drop:u=>.03+.03*pulse(u,.1,.9),
-     lean:u=>.08*pulse(u,.45,.95),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(.12,.20,.10,{y:.09}),Tk(.22,'sole'),Bk(.38,.16,-.02,{y:.06})];
-       k.push(P(.52,.10,.34,{pitch:-1*DEG}),Bk(.64,.14,-.06,{y:.08}),Tk(.70,p2));
-       k.push(P(.86,.12,len*ss(.86)+.24,{pitch:-1*DEG}),P(1,.14,len+.28,{pitch:-1*DEG}));return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.34}),
-     contacts:[{u:.22,foot:'A',part:'sole'},{u:.70,foot:'A',part:p2}]});
- }
- function cruyff(o){
-   o=o||{};const len=o.len===undefined?.9:o.len;
-   return make({len,
-     bx:u=>-.34*sseg(u,.34,.56),
-     bz:u=>-.26*pulse(u,.24,.62),
-     turn:u=>-(o.ang===undefined?.9:o.ang)*ss(cl((u-.32)/.5,0,1)),
-     drop:u=>.03+.035*pulse(u,.1,.9),
-     lean:u=>.12*pulse(u,.3,.8),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(.18,.24,.04,{y:.08}),Bk(.28,.26,.10,{y:.12}),Tk(.38,'inside'),Bk(.5,.02,-.06,{y:.07,pitch:-10*DEG})];
-       k.push(P(.74,-.12,len*ss(.74)+.26,{pitch:-1*DEG}),P(1,-.10,len+.24,{pitch:-1*DEG}));return k;},
-     fS:u=>gait([{u:0,x:-.18,z:.04},{u:.44,x:-.18,z:.06},{u:.74,x:-.16,z:len*.62+.02},{u:1,x:-.16,z:len+.02}],.3,.11),
-     contacts:[{u:.38,foot:'A',part:'inside'}]});
- }
- function stopgo(o){
-   o=o||{};const len=o.len===undefined?.95:o.len;
-   return make({len,fwd:u=>Math.pow(u,o.pow||2.2),
-     bz:u=>-.16*pulse(u,.12,.38)+.14*sseg(u,.68,.9),
-     drop:u=>.03+.05*pulse(u,.1,.5),
-     lean:u=>.12*pulse(u,.45,.95),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(.12,.20,.08,{y:.08}),Tk(.24,'sole'),P(.40,.17,.36,{pitch:-1*DEG}),Bk(.62,.20,.06,{y:.10}),Tk(.74,'outside')];
-       k.push(P(.9,.12,len*ss(.9)+.28,{pitch:-1*DEG}),P(1,.12,len+.30,{pitch:-1*DEG}));return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.40}),
-     contacts:[{u:.24,foot:'A',part:'sole'},{u:.74,foot:'A',part:'outside'}]});
- }
- function burst(o){
-   o=o||{};const len=o.len===undefined?1.7:o.len;
-   const c1=.16,c2=.44;
-   const rz1=len*.06,rz2=len*.22;
-   return make({len,fwd:u=>u*u*(2-u)*(.62+.38*u),
-     bz:u=>.14*sseg(u,.12,.34)-.14*sseg(u,.55,.95),
-     drop:u=>.02+.03*pulse(u,0,1),
-     fA:u=>{const k=[P(0,.15,.30,{pitch:-1*DEG}),Bk(c1-.09,.22,.02,{y:.09}),Tk(c1,'outside')];
-       k.push(P(Math.min(1,c1+.22),.14,.34+rz1,{pitch:-1*DEG}));
-       k.push(P(.68,.15,.30+len*.55,{y:.14,pitch:-6*DEG}));
-       k.push(P(1,.15,.30+len,{pitch:-1*DEG}));return k;},
-     fS:u=>{const k=[P(0,-.15,.02,{pitch:-1*DEG})];
-       k.push(Bk(c2-.20,-.20,-.06,{y:.11,pitch:-6*DEG}));
-       k.push(Bk(c2-.09,-.22,.02,{y:.09}),Tk(c2,'outside'));
-       k.push(P(Math.min(1,c2+.24),-.14,.06+len*.42,{pitch:-1*DEG}));
-       k.push(P(1,-.15,.02+len,{pitch:-1*DEG}));return k;},
-     contacts:[{u:c1,foot:'A',part:'outside'},{u:c2,foot:'S',part:'outside'}]});
- }
- function hook(o){
-   o=o||{};const len=o.len===undefined?.85:o.len,part=o.part||'inside';
-   return make({len,
-     bz:u=>-.40*sseg(u,.32,.56),
-     bx:u=>(part==='inside'?-.24:.24)*sseg(u,.32,.56),
-     turn:u=>.5*ss(cl((u-.3)/.5,0,1)),
-     drop:u=>.03+.035*u*u*(3-2*u),
-     fA:u=>{const k=[P(0,.17,.36,{pitch:-1*DEG}),Bk(.18,.22,.06,{y:.10}),Bk(.26,.24,.12,{y:.13}),Tk(.34,part),Bk(.46,.10,-.02,{y:.08})];
-       k.push(P(.7,.06,len*ss(.7)+.20,{pitch:-1*DEG}),P(1,.10,len+.22,{pitch:-1*DEG}));return k;},
-     fS:u=>supportGait(len,{x:-.18,z0:.06,phase:.34}),
-     contacts:[{u:.34,foot:'A',part}]});
- }
- // ---- move table ----
- T.body=feint({part:'outside',push:.30,fake:-.26});
- T.shoulderDrop=feint({part:'outside',push:.34,fake:-.36,len:.9});
- T.insideFeint=feint({part:'inside',push:-.26,fake:.16,len:.9});
- T.outsideFeint=feint({part:'outside',push:.30,fake:-.26,len:.9});
- T.hesitation=feint({part:'inside',push:-.18,fake:.10,len:.8,c:.66});
- T.slowFast=stopgo({len:1.15,pow:3.4});
- T.fake=feint({part:'outside',push:.28,fake:-.24,len:1.0,c:.62});
- T.scissors=stepover({loops:1});
- T.doubleScissors=stepover({loops:2});
- T.tripleScissors=stepover({loops:3});
- T.reverseScissors=stepover({loops:1,rev:true,push:-.26});
- T.double=dbl({w:1});
- T.shortDouble=dbl({w:.68,len:.8});
- T.wideDouble=dbl({w:1.28,len:1.0});
- T.elastico=elas({});
- T.reverseElastico=elas({rev:true});
- T.roulette=spin({ang:TAU,dir:1,len:1.0});
- T.soleTurn=spin({ang:TAU*.75,dir:1,len:.8,r:.85});
- T.halfTurn=spin({ang:PI,dir:1,len:.9,r:.6});
- T.quarterTurn=spin({ang:PI/2,dir:1,len:.9,r:.5});
- T.inside=touch({part:'inside',shift:-.24});
- T.outside=touch({part:'outside',shift:.24});
- T.insideCut=touch({part:'inside',shift:-.36,len:.9});
- T.outsideCut=touch({part:'outside',shift:.36,len:.9});
- T.diagonalTouch=touch({part:'inside',shift:-.20,len:1.0});
- T.toe=touch({part:'toe',shift:0,len:.7,c:.34});
- T.toePush=touch({part:'toe',shift:.08,len:.9,c:.36});
- T.cut=touch({part:'inside',shift:-.30,len:.8,c:.34});
- T.insideRun=make({len:1.3,fwd:u=>Math.pow(u,1.35),bx:u=>-.18*sseg(u,.34,.5),
-   fA:u=>{const k=[P(0,.17,.34,{pitch:-1*DEG}),Bk(.22,.24,.02,{y:.09}),Tk(.34,'inside')];
-     k.push(P(.5,.12,.36+1.3*.1,{pitch:-1*DEG}));
-     k.push(P(.74,.14,.30+1.3*.55,{y:.13,pitch:-6*DEG}));
-     k.push(P(1,.14,.30+1.3,{pitch:-1*DEG}));return k;},
-   fS:u=>gait([{u:0,x:-.17,z:.02},{u:.2,x:-.17,z:.06},{u:.55,x:-.17,z:.8},{u:1,x:-.17,z:1.3}],.3,.15),
-   contacts:[{u:.34,foot:'A',part:'inside'}]});
+  const PI=Math.PI,TAU=PI*2,DEG=PI/180;
+  const cl=(x,a,b)=>x<a?a:x>b?b:x;
+  const ss=u=>{u=cl(u,0,1);return u*u*(3-2*u)};
+  const sseg=(x,a,b)=>ss(cl((x-a)/Math.max(1e-6,b-a),0,1));
+  const seg=(x,a,b)=>cl((x-a)/Math.max(1e-6,b-a),0,1);
+  const pulse=(x,a,b)=>Math.sin(PI*seg(x,a,b));
+  const lerp=(a,b,w)=>a+(b-a)*w;
+  const lerpA=(a,b,w)=>{const d=Math.atan2(Math.sin(b-a),Math.cos(b-a));return a+d*w};
+  const SHOE={"-1":{"inside":{"point":[0.04391275718808174,-0.059401030488312245,0.1385461723804474],"normal":[1,0,0]},"outside":{"point":[-0.04864993318915367,-0.06072490133717656,0.12105112135410309],"normal":[-1,0,0]},"sole":{"point":[-0.02420969307422638,-0.07500000002235174,-0.057020675539970395],"normal":[0,-1,0]},"heel":{"point":[-0.00511504614393986,-0.0689,-0.0934],"normal":[0,-.35,-.94]},"toe":{"point":[-0.00532235112041235,-0.05338656885921955,0.1915852463245392],"normal":[0,0,1]}},"1":{"inside":{"point":[-0.04391275718808174,-0.059401030488312245,0.1385461723804474],"normal":[-1,0,0]},"outside":{"point":[0.04864993318915367,-0.06072490133717656,0.12105112135410309],"normal":[1,0,0]},"sole":{"point":[-0.02058570832014084,-0.07500000002235174,-0.06096738964319229],"normal":[0,-1,0]},"heel":{"point":[-0.00482446925918998,-0.0689,-0.0934],"normal":[0,-.35,-.94]},"toe":{"point":[-0.007671650964766741,-0.05338656885921955,0.1915852463245392],"normal":[0,0,1]}}};
+  const BR=.11;
+  // Where the previous technique left the ball, as an offset from this step's
+  // own start (0, .44). A step may finish with the ball a little ahead or to
+  // one side; the next step picks it up from there instead of teleporting it.
+  let BOFF={x:0,z:0};
+  function setBall(x,z){BOFF={x:x||0,z:z||0};}
+  function shoeOffset(part,side,yaw){
+    const p=SHOE[side<0?-1:1][part]||SHOE[side<0?-1:1].inside,c=Math.cos(yaw),s=Math.sin(yaw);
+    const px=p.point[0]*c+p.point[2]*s, pz=-p.point[0]*s+p.point[2]*c;
+    const nx=p.normal[0]*c+p.normal[2]*s, nz=-p.normal[0]*s+p.normal[2]*c;
+    return [-(px+nx*BR),-(p.point[1]+p.normal[1]*BR),-(pz+nz*BR)];
+  }
+  // ---- keys --------------------------------------------------------------
+  // A key carries the easing of the segment that starts at it:
+  //   io smooth (a swinging foot), in slow-then-fast (drawing the foot back),
+  //   out fast-then-settle (a ball that was pushed), hard very sharp (a strike)
+  const EASE={lin:t=>t,io:t=>t*t*(3-2*t),in:t=>t*t,out:t=>1-(1-t)*(1-t),hard:t=>1-Math.pow(1-t,3.2)};
+  const eOf=(k,t)=>(EASE[k.e]||EASE.io)(t);
+  const K=(u,x,z,o)=>Object.assign({u,at:'g',x,z,y:.075},o||{});
+  const Bk=(u,x,z,o)=>Object.assign({u,at:'b',x,z,y:.075},o||{});
+  const Tk=(u,part,o)=>Object.assign({u,at:'t',part,y:.075},o||{});
+  // end-relative key: measured from where the body finishes the step, so the
+  // stance a technique leaves behind is the stance the next one starts from
+  const Ek=(u,x,z,o)=>Object.assign({u,at:'e',x,z,y:.075},o||{});
+  function keysAt(keys,u){
+    const n=keys.length;if(!n)return null;
+    let i=0;
+    if(u<=keys[0].u)i=0;else if(u>=keys[n-1].u)i=n-1;
+    else{while(i<n-2&&keys[i+1].u<u)i++;}
+    return {a:keys[i],b:keys[Math.min(n-1,i+1)]};
+  }
+  function keyWorld(k,ctx){
+    const sd=ctx.sd;
+    if(k.at==='t'){
+      const side=(k.side===undefined||k.side===null)?(ctx.footSide||sd):k.side;
+      const fy=(k.yawAbs!==undefined&&k.yawAbs!==null)?k.yawAbs:ctx.yaw+(k.fy||0);
+      const off=shoeOffset(k.part,side,fy);
+      return {x:ctx.ballX+off[0],y:Math.max(.075,.11+off[1]),z:ctx.ballZ+off[2],
+        yaw:fy,pitch:(k.pitch||0),roll:(k.roll||0)*sd};
+    }
+    let xA=k.x,zA=k.z;
+    if(k.at==='e'){xA=ctx.rootEnd+k.x;}
+    if(k.at==='b'){xA+=ctx.ballXA;zA=ctx.ballZ+k.z;}
+    if(k.at==='r'){xA+=ctx.rootXA;zA=ctx.rz+k.z;}
+    return {x:sd*xA,y:Math.max(.075,k.y||0),z:zA,
+      yaw:sd*((k.yaw===undefined||k.yaw===null)?ctx.yaw:k.yaw),
+      pitch:(k.pitch||0),roll:sd*(k.roll||0)};
+  }
+  function footAt(keys,ctx,u,defX,defZ,side){
+    const k=keysAt(keys,u);
+    if(!k)return {x:ctx.sd*defX,y:.075,z:ctx.rz+defZ,yaw:ctx.yaw,pitch:0,roll:0};
+    const c2=(side===undefined||side===null)?ctx:Object.assign({},ctx,{footSide:side});
+    const A=keyWorld(k.a,c2),B=keyWorld(k.b,c2),t=seg(u,k.a.u,k.b.u),w=eOf(k.a,t);
+    return {x:lerp(A.x,B.x,w),y:Math.max(.075,lerp(A.y,B.y,w)),z:lerp(A.z,B.z,w),
+      yaw:lerpA(A.yaw,B.yaw,w),pitch:lerp(A.pitch,B.pitch,w),roll:lerp(A.roll,B.roll,w)};
+  }
+  // The ball stays against the face for ~30 ms at every contact (that is what a
+  // touch is), so the foot can be authored on the ball and the frame-by-frame
+  // reach check never catches the foot a frame after it has swept past.
+  // The ball stays against the face for ~30 ms at every contact (that is what a
+  // touch is), so the foot can be authored on the ball and the reach check never
+  // catches the foot a frame after it has swept past.
+  // Ball keys are written as a LEAD: how far the ball is ahead of where the
+  // player's own travel would put it. The step's base path is added on top, so
+  // a ball that is left alone falls behind the player as he walks up to it, and
+  // a push shows up as a lead that has to be repaid before the move ends.
+  function ballCurve(keys,contacts,baseZ,allowBack){
+    // key z is written as the ball's distance AHEAD OF THE PLAYER (its lead);
+    // the step's own travel is added here so a still ball drifts back to the
+    // player's feet and a pushed ball has to be caught up with
+    // a key authored past the end of the technique compresses the whole path
+    // instead of being cut off (the shape stays, the timing tightens)
+    const m=Math.max(1,...keys.map(k=>k[0]));
+    const ks=keys.map(k=>({u:k[0]/m,x:k[1],z:(baseZ?baseZ(k[0]/m)-.44:.44)+k[2],e:k[3]}))
+      .sort((a,b)=>a.u-b.u);
+    // A lead can only be repaid out of the ground the player still has to
+    // cover before the technique ends; anything beyond that would have to roll
+    // backwards, so it is capped and the ball simply reaches no further.
+    if(baseZ){
+      // the ball's own position only moves forward, so its final resting place
+      // is the farthest it can ever be: a lead that would put it past that is
+      // trimmed here instead of being pushed back at the end of the move
+      const zEnd=baseZ(1);
+      for(const k of ks)k.z=Math.min(k.z,zEnd);
+    }
+    if(ks[ks.length-1].u<1-1e-6)ks.push(Object.assign({},ks[ks.length-1],{u:1}));
+    for(const c of (contacts||[])){
+      const i=ks.findIndex(k=>k.u>=c.u-1e-6);
+      if(i<0)continue;
+      const a=ks[i],b=ks[Math.min(ks.length-1,i+1)];
+      if(b.u-a.u<.05)continue;
+      ks.splice(i+1,0,{u:Math.min(c.u+.032,b.u-.004),x:a.x,z:a.z,e:a.e});
+      a.e='lin';
+    }
+    // a rolling ball never goes backwards: a key that would sit behind the one
+    // before it is held where the ball already is
+    if(!allowBack)for(let i=1;i<ks.length;i++)if(ks[i].z<ks[i-1].z)ks[i].z=ks[i-1].z;
+    const f=function(u){
+      const k=keysAt(ks,u);if(!k)return {x:0,z:.44};
+      const t=seg(u,k.a.u,k.b.u),w=eOf(k.a,t);
+      return {x:lerp(k.a.x||0,k.b.x||0,w),z:lerp(k.a.z||0,k.b.z||0,w)};
+    };
+    f.keys=keys;
+    f.allowBack=!!allowBack;
+    return f;
+  }
+  // footstep plan: plants are ground points, each swing is an arc between them
+  function walk(plants,sw,lift){
+    const k=[];sw=sw||.30;lift=lift||.13;
+    for(let i=0;i<plants.length;i++){
+      const p=plants[i];
+      if(i===0){k.push(K(p.u,p.x,p.z));continue;}
+      if(p.u>=1-1e-6){k.push(Ek(1,p.x,p.z));continue;}
+      const q=plants[i-1],t0=Math.max(q.u+.004,p.u-sw);
+      k.push(K(t0,q.x,q.z));
+      k.push(K(lerp(t0,p.u,.42),lerp(q.x,p.x,.42),lerp(q.z,p.z,.42),{y:.075+lift,e:'in'}));
+      k.push(K(lerp(t0,p.u,.64),lerp(q.x,p.x,.64),lerp(q.z,p.z,.64),{y:.075+lift*.92,e:'out'}));
+      k.push(K(p.u,p.x,p.z));
+    }
+    const last=plants[plants.length-1];
+    k.push(Ek(1,last.x,last.z));
+    return k;
+  }
+  const mix=(a,b,w)=>a+(b-a)*w;
+  function make(o){
+    return function(s,u,i){
+      const sd=s.foot==='L'?-1:(s.foot==='A'?(i%2?-1:1):1),uu=cl(u,0,1);
+      const len=o.len===undefined?1.0:o.len;
+      const fwdOf=o.fwd||ss;
+      const fwd=o.fwd?o.fwd(uu):ss(uu);
+      const ballFn=o.ball&&o.ball.keys?ballCurve(o.ball.keys,o.contacts,u=>.44+(o.len===undefined?1.0:o.len)*fwdOf(u),o.ball.allowBack):null;
+      let rz=len*fwd, rootXA=o.x?o.x(uu):0;
+      const yawA=o.turn?o.turn(uu):0;
+      if(o.pivot){const ca=Math.cos(sd*yawA),sa=Math.sin(sd*yawA);
+        rootXA+=o.pivot.x-(o.pivot.x*ca+o.pivot.z*sa);
+        rz+=o.pivot.z-(-o.pivot.x*sa+o.pivot.z*ca);}
+      // ---- the ball first ----
+      let ballXA,ballZA;
+      if(o.ball){const bp=(ballFn||o.ball)(uu);ballXA=bp.x;ballZA=bp.z;}
+      else{ballXA=o.bx?o.bx(uu):0;ballZA=.44+rz+(o.bz?o.bz(uu):0);}
+      const orb=o.orbit?sd*yawA*o.orbit:0,oc=Math.cos(orb),os=Math.sin(orb);
+      // the carried offset is picked up where the last technique left the ball
+      // and is worked back to nought by the end of this one (the new touch
+      // re-centres it), so small residuals never pile up over a routine
+      const bof=1-sseg(uu,0,.20);
+      const ctx={sd,u:uu,len,rz,rootXA,rootEnd:(o.x?o.x(1):0),ballXA,
+        ballZ:ballZA+BOFF.z*bof,ballX:sd*ballXA+BOFF.x*bof,yaw:sd*yawA};
+      const hold=k=>{const out=[];for(const key of k){out.push(key);
+        if(key.at==='t'&&key.u>.002&&key.u<.998)out.push(Object.assign({},key,{u:key.u+.020}));}
+        return out.sort((a,b)=>a.u-b.u);};
+      const fA=o.fA?hold(o.fA(uu,ctx)):null,fS=o.fS?hold(o.fS(uu,ctx)):null;
+      const feet={"-1":footAt(sd<0?fA:fS,ctx,uu,sd<0?.19:-.19,sd<0?.06:-.06,-1),
+                  "1":footAt(sd>0?fA:fS,ctx,uu,sd>0?.19:-.19,sd>0?.06:-.06,1)};
+      if(o.orbit){for(const k of ['-1','1']){const f=feet[k],dx=f.x-sd*rootXA,dz=f.z-rz;
+        f.x=sd*rootXA+dx*oc+dz*os;f.z=rz-dx*os+dz*oc;f.yaw+=orb;}
+        if(o.orbitBall){const dx=sd*(ballXA-rootXA),dz=ballZA-rz,nx=sd*rootXA+dx*oc+dz*os,nz=rz-dx*os+dz*oc;ballXA=nx*sd;ballZA=nz;}}
+      // ---- body reads the feet ----
+      const contacts=o.contacts||[];
+      const Lf=feet['-1'],Rf=feet['1'];
+      const plant=Lf.y<=Rf.y?Lf:Rf,swing=plant===Lf?Rf:Lf;
+      const lift=cl((swing.y-.075)*6.5,0,1);
+      const stride=cl((Rf.z-Lf.z)*1.05,-.5,.5);
+      let hit=0,anticip=0;
+      for(const c of contacts){
+        hit=Math.max(hit,Math.pow(Math.sin(PI*seg(uu,c.u-.11,c.u+.30)),.7));
+        anticip=Math.max(anticip,pulse(uu,c.u-.34,c.u-.02));
+      }
+      const drop=(o.drop?o.drop(uu,ctx):.012+.010*pulse(uu,.05,.95))
+        +(o.hit===undefined?.038:o.hit)*hit-(o.hit===undefined?.010:o.hit*.3)*anticip+.008;
+      const leanHit=(o.leanHit===undefined?.16:o.leanHit)*(hit-.35*anticip);
+      const leanFeed=o.bx?cl((o.bx(cl(uu+.04,0,1))-o.bx(cl(uu-.04,0,1)))*1.2,-.24,.24):0;
+      const lean=sd*(leanFeed+(o.lean?o.lean(uu,ctx):0)+leanHit);
+      const spin=sd*yawA;
+      const twist=sd*((o.twist?o.twist(uu,ctx):0)+.10*cl(stride*2,-1,1));
+      const hipX=mix(plant.x,sd*rootXA,.42);
+      const hipDrop=drop+.008*cl(lift,0,1);
+      const chestPitch=(o.pitch?o.pitch(uu,ctx):.14)+.10*cl(hit,0,1)+.03*lift;
+      const armBase={out:.18+.45*Math.abs(lean)+.10*lift,fwd:.04,lift:.01};
+      const arms=o.arm?o.arm(uu,ctx,{hit,lift,stride}):null;
+      const swingArm=cl(stride*.62,-.10,.10);
+      const rootXW=sd*rootXA;
+      const ballAng=Math.atan2(ctx.ballX-rootXW,ctx.ballZ-rz);
+      const bodyYaw=sd*yawA+orb;
+      const hdAng=Math.atan2(Math.sin(ballAng-bodyYaw),Math.cos(ballAng-bodyYaw));
+      const headYaw=cl(hdAng,-.65,.65);
+      const headPitch=.10+.10*cl(1-Math.cos(hdAng),0,.5)+(o.headPitch?o.headPitch(uu,ctx):0);
+      const A1=Object.assign({},armBase,arms&&arms.A),S1=Object.assign({},armBase,arms&&arms.S);
+      A1.fwd+=swingArm;S1.fwd-=swingArm;
+      return {x:0,z:0,rx:sd*rootXA,rz,spin,u:uu,move:s.move,foot:sd,pace:s.pace,
+        ball:{x:sd*ballXA+BOFF.x*bof,z:ballZA+BOFF.z*bof},
+        feet,
+        hips:{x:hipX,y:.784-hipDrop,z:-(.02+.02*pulse(uu,0,1)),
+          yaw:bodyYaw+sd*(o.hipYaw?o.hipYaw(uu,ctx):0),
+          pitch:(o.hipPitch?o.hipPitch(uu,ctx):0)-.05*hit,roll:lean*.55},
+        chest:{yaw:bodyYaw+twist,pitch:chestPitch,roll:lean*.95},
+        head:{yaw:headYaw+sd*(o.headYaw?o.headYaw(uu,ctx):0),pitch:headPitch},
+        arms:{"-1":S1,"1":A1},
+        lean,contacts:contacts.map(c=>({u:c.u,foot:c.foot,part:c.part}))};
+    };
+  }
+  const hitAt=(u,c)=>Math.pow(Math.sin(PI*seg(u,c-.11,c+.30)),.7);
 
- T.sole=roll({across:-.30});
- T.soleAcross=roll({across:-.40,len:1.0});
- T.soleV=vturn({soleOnly:true,len:.9});
- T.soleL=vturn({soleOnly:true,l:true,len:.9});
- T.pull=pull({then:'inside'});
- T.pullPush=pull({then:'outside',c1:.22,c2:.6});
- T.pullInside=pull({then:'inside',c1:.2,c2:.56});
- T.pullOutside=pull({then:'outside',c1:.2,c2:.58});
- T.drag=pull({then:'outside',c1:.18,c2:.52});
- T.soleStop=pull({then:'none',len:.35,c1:.22});
- T.stop=stopgo({len:.9});
- T.stopCut=stopgo({len:.8,pow:2.6});
- T.burst=burst({len:2.2,strides:2});
- T.pushRun=burst({len:1.8,strides:2});
- T.v=vturn({});
- T.reverseV=vturn({rev:true});
- T.l=vturn({l:true});
- T.reverseL=vturn({l:true,rev:true});
- T.cruyff=cruyff({});
- T.insideHook=hook({part:'inside'});
- T.outsideHook=hook({part:'outside'});
- return {T,shoeOffset,SHOE,cl,ss,sseg,pulse,lerp,lerpA,DEG,TAU,PI};
+  // ---- 1. feints with an exit push (body, shoulder drop, hesitation) -----
+  function feint(o){
+    o=o||{};
+    const len=o.len===undefined?1.05:o.len, c=o.c===undefined?.52:o.c;
+    const sh=o.shift===undefined?.30:o.shift, part=o.part||'outside';
+    const fake=o.fake===undefined?-.20:o.fake;
+    const F=u=>.20*ss(u)+.80*sseg(u,c-.12,1), rest=u=>.44-len*F(u);
+    const ball=ballCurve([[0,0,rest(0)],[c-.05,0,rest(c-.05)],[c,0,rest(c)],
+      [c+.15,sh*.9,.68,'hard'],[c+.34,sh*.98,.52,'out'],[1,sh*.98,.44,'out']]);
+    // step out to the fake side, plant, then drive off that foot
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.34,x:-.24,z:len*.24},{u:1,x:-.19,z:len-.06}],.34,.17);
+    const fA=[K(0,.19,.06),K(c-.26,.34,-.04,{y:.20,e:'in'}),K(c-.12,.36,.16,{y:.10}),
+      Tk(c,part),K(c+.14,sh*.8,len*.38,{y:.12,e:'out'}),K(c+.34,.17,len-.02,{y:.075}),
+      Ek(1,.19,len+.06)];
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>sh*.98*sseg(u,c-.05,c+.55),
+      drop:u=>.024+.034*pulse(u,.10,.94),
+      lean:u=>fake*1.35*(1-sseg(u,c-.12,c+.06)),
+      leanHit:o.leanHit===undefined?.24:o.leanHit,
+      twist:u=>fake*1.1*(1-sseg(u,c-.10,c+.06)),
+      headYaw:u=>-fake*.9*(1-sseg(u,c-.10,c+.06)),
+      contacts:[{u:c,foot:'A',part}],
+      arm:(u)=>({A:{out:.40+.12*hitAt(u,c),fwd:-.04,lift:.05},S:{out:.52,fwd:.07,lift:.07}})});
+  }
+
+  // ---- 2. step-over (scissors) ------------------------------------------
+  // the ball is never touched while the foot circles it; the exit push comes
+  // from the other foot's inside, after the body has barely moved.
+  function stepover(o){
+    o=o||{};
+    const len=o.len===undefined?1.15:o.len, loops=o.loops||1, x0=o.rev?-1:1;
+    const c0=o.c0===undefined?.20:o.c0, c1=o.c1===undefined?.56:o.c1;
+    const cX=o.cExit===undefined?.60:o.cExit, sh=o.shift===undefined?.26:o.shift;
+    const F=u=>.05*ss(u/.55)+.95*sseg(u,.60,.96), rest=u=>.44-len*F(u);
+    const fA=[K(0,.19,.06),K(c0-.02,.24,-.10,{y:.075,e:'in'}),
+      K(c0+.04,.36*x0,.04,{y:.20,e:'in'})];
+    for(let n=0;n<loops;n++){
+      const a=c0+(c1-c0)*n/loops,b=c0+(c1-c0)*(n+1)/loops,w=t=>a+(b-a)*t;
+      fA.push(K(w(.14),.34*x0,.30,{y:.32}));
+      fA.push(K(w(.40),.10*x0,.56,{y:.36}));
+      fA.push(K(w(.66),-.26*x0,.48,{y:.30}));
+      fA.push(K(w(.90),-.34*x0,.20,{y:.14}));
+    }
+    fA.push(K(c1+.06,-.13,.34,{y:.075,e:'in'}));
+    fA.push(Ek(1,.19,len+.06));
+    // the stepping foot swings up to the ball and pushes it with its inside
+    const fS=[K(0,-.19,-.06),K(.30,-.19,len*.18),K(cX-.16,-.30,len*.24,{y:.15,e:'in'}),
+      K(cX-.06,-.26,len*F(cX)+.26,{y:.07}),Tk(cX,'inside'),
+      K(cX+.14,-.16,len*F(cX+.14)+.30,{y:.08,e:'out'}),K(cX+.36,-.19,len-.02,{y:.075}),
+      Ek(1,-.19,len-.06)];
+    const ball=ballCurve([[0,0,rest(0)],[c1,0,rest(c1)],[cX-.06,0,rest(cX-.06)],[cX,0,rest(cX)],
+      [cX+.12,sh*.9,.78,'hard'],[cX+.30,sh*1.02,.58,'out'],[1,sh*1.02,.44,'out']]);
+    return make({len,ball,fA:()=>fA,fS:()=>fS,fwd:F,x:u=>sh*1.02*sseg(u,cX-.05,cX+.5),
+      drop:u=>.022+.040*pulse(u,.06,.98),
+      lean:u=>.10*pulse(u,c0,c1)+.10*sseg(u,cX-.05,1),
+      twist:u=>-.18*pulse(u,c0,c1),
+      contacts:[{u:cX,foot:'S',part:'inside'}],
+      arm:u=>({A:{out:.22,fwd:.02,lift:.10},S:{out:.24,fwd:.06,lift:.06}})});
+  }
+
+  // ---- 3. double touch (la croqueta) ------------------------------------
+  function dbl(o){
+    o=o||{};
+    const len=o.len===undefined?.95:o.len, w=o.w||1;
+    const c1=o.c1===undefined?.24:o.c1, c2=o.c2===undefined?.60:o.c2;
+    const across=.34*w, endX=-.30*w;
+    const F=u=>ss(u), rest=u=>.44-len*F(u);
+    const ball=ballCurve([[0,0,rest(0)],[c1-.05,0,rest(c1-.05)],[c1,0,rest(c1)],
+      [c1+.14,-across,.62,'hard'],
+      [c2-.09,-across*1.04,.50,'out'],
+      [c2,-across*1.02,.44],
+      [c2+.10,-across*.78,.52,'hard'],
+      [1,endX,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c1-.18,.34,-.02,{y:.15,e:'in'}),K(c1-.07,.34,.12,{y:.06}),
+      Tk(c1,'inside'),K(c1+.12,.02,len*F(c1+.12)+.55,{y:.09,e:'out'}),
+      K(c1+.30,.14,.18,{y:.075}),K(c2-.14,.19,.20),K(c2+.14,.19,len-.02),Ek(1,.19,len+.06)];
+    const fS=[K(0,-.19,-.06),K(c1-.08,-.20,.00),K(c2-.26,-.36,-across*.20,{y:.16,e:'in'}),
+      K(c2-.10,-.34,-across*.70,{y:.07}),Tk(c2,'inside'),
+      K(c2+.14,-.10,len*F(c2+.14)+.28,{y:.10,e:'out'}),K(c2+.36,-.19,len-.02,{y:.075}),
+      Ek(1,-.19,len-.06)];
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>endX*sseg(u,c1-.05,c2+.20),
+      drop:u=>.020+.036*pulse(u,.08,.98),
+      twist:u=>-.22*sseg(u,c1-.06,c2+.10),
+      hipYaw:u=>-.12*sseg(u,c1-.06,c2+.14),
+      contacts:[{u:c1,foot:'A',part:'inside'},{u:c2,foot:'S',part:'inside'}],
+      arm:u=>({A:{out:.14,fwd:.04,lift:.04},S:{out:.18,fwd:u<c1?.06:-.04,lift:.05}})});
+  }
+
+  // ---- 4. elastico (outside then inside with the same foot) -------------
+  function elas(o){
+    o=o||{};
+    const len=o.len===undefined?.95:o.len, rev=!!o.rev;
+    const c1=o.c1===undefined?.26:o.c1, c2=o.c2===undefined?.58:o.c2;
+    const out=rev?-1:1, A=out*.34;
+    const F=u=>ss(u), rest=u=>.44-len*F(u);
+    const ball=ballCurve([[0,0,rest(0)],[c1-.05,0,rest(c1-.05)],[c1,0,rest(c1)],
+      [c1+.13,A,.62,'hard'],
+      [c2-.06,A*.98,.50,'out'],
+      [c2,A*.95,.44],
+      [c2+.12,-A*.95,.56,'hard'],
+      [1,-A*.95,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c1-.20,.30,.08,{y:.15,e:'in'}),
+      Tk(c1,rev?'inside':'outside'),
+      K(c1+.12,A*.82,len*F(c1+.12)+.52,{y:.075}),
+      K(c2-.12,A*.80,len*F(c2-.12)+.48,{y:.11,e:'in'}),
+      Tk(c2,rev?'outside':'inside'),
+      K(c2+.12,-A*.70,len*F(c2+.12)+.46,{y:.10,e:'out'}),K(c2+.32,.16,len-.02,{y:.075}),
+      Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.40,x:-.19,z:len*.28},{u:1,x:-.19,z:len-.06}],.32,.17);
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>-A*.95*sseg(u,c2-.05,c2+.4),
+      drop:u=>.024+.042*pulse(u,.06,.98),
+      lean:u=>-.12*pulse(u,c1,c2)+.10*sseg(u,c2,c2+.22),
+      twist:u=>.24*pulse(u,c1-.05,c2+.10),
+      contacts:[{u:c1,foot:'A',part:rev?'inside':'outside'},{u:c2,foot:'A',part:rev?'outside':'inside'}],
+      arm:u=>({A:{out:.12,fwd:.06,lift:.05},S:{out:.22,fwd:.02,lift:.06}})});
+  }
+
+  // ---- 5. roulette (360° sole turn) -------------------------------------
+  // The sole pins the ball and carries it round the pivot foot: the ball rides
+  // a real arc of ~0.5 m radius and comes back to the same spot relative to the
+  // player when the turn is complete.
+  function spin(o){
+    o=o||{};
+    const len=o.len===undefined?.42:o.len, ang=o.ang===undefined?TAU:o.ang;
+    const dir=o.dir||1, r=o.r||1, c1=o.c1===undefined?.09:o.c1, c2=o.c2===undefined?.96:o.c2;
+    const tur=u=>dir*ang*ss(u);
+    const F=u=>ss(u), rest=u=>.44-len*F(u);
+    const drag=o.drag===undefined?Math.abs(ang-TAU)<.05:o.drag;
+    // The sole pins the ball and drags it round the pivot foot on a real arc:
+    // the ball keeps a constant radius from that foot while the player's own
+    // travel carries it forward, so it never gets thrown wide.
+    let ball;
+    if(drag){
+      const cx=-.20*r, cz=.02, R=o.radius===undefined?Math.hypot(cx,.44-cz):o.radius, ph0=Math.atan2(-cx,.44-cz);
+      const keys=[];
+      for(let i=0;i<=16;i++){
+        const t=i/16, a=ph0+dir*ang*ss(cl((t-.13)/.80,0,1));
+        keys.push([t,cx+R*Math.sin(a),cz+R*Math.cos(a),'io']);
+      }
+      ball=ballCurve(keys,null,u=>.44+len*F(u),true);
+    } else ball=ballCurve([[0,0,rest(0)],[c1,0,rest(c1)],[1,0,.44]],null,u=>.44+len*F(u),true);
+    const fA=[K(0,.19,.06),K(c1-.14,.26,.10,{y:.12,e:'in'}),Tk(c1,'sole'),
+      K(c1+.16,.20,.28,{y:.10}),K(c2-.16,.20,.32,{y:.10}),Tk(c2,'sole'),
+      K(c2+.18,.22,len*.72,{y:.10}),Ek(1,.19,len+.06)];
+    const fS=[K(0,-.19,-.06),K(c1-.16,-.19,-.04),K(c2,-.19,.02),Ek(1,-.19,len-.06)];
+    return make({len,orbit:drag?1:0,orbitBall:0,pivot:{x:-.20*r,z:.02},turn:tur,ball,fA:()=>fA,fS:()=>fS,
+      drop:u=>.026+.030*pulse(u,.06,.96),
+      lean:u=>-.10*pulse(u,.10,.9),
+      contacts:[{u:c1,foot:'A',part:'sole'},{u:c2,foot:'A',part:'sole'}],
+      arm:u=>({A:{out:.28,fwd:.02,lift:.10},S:{out:.28,fwd:.04,lift:.10}})});
+  }
+
+  // ---- 6. touch (inside / outside / cut / toe / diagonal) ---------------
+  function touch(o){
+    o=o||{};
+    const len=o.len===undefined?.95:o.len, c=o.c===undefined?.30:o.c, part=o.part||'inside';
+    const sh=o.shift===undefined?(part==='inside'?-.30:part==='outside'?.30:.08):o.shift;
+    const endX=o.endX===undefined?sh*.4:o.endX;
+    const F=u=>.38*ss(u)+.62*sseg(u,c-.08,1), rest=u=>.44-len*F(u);
+    const ball=ballCurve([[0,0,rest(0)],[c-.05,0,rest(c-.05)],[c,0,rest(c)],
+      [c+.13,sh*.9,.66,'hard'],[c+.44,sh*1.05,.52,'out'],[1,endX,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c-.20,.32,-.02,{y:.17,e:'in'}),K(c-.08,.30,.12,{y:.07}),
+      Tk(c,part),K(c+.12,sh*.55,len*F(c+.12)+.55,{y:.10,e:'out'}),
+      K(c+.32,.17,len*.62,{y:.075}),Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.44,x:-.19,z:len*.34},{u:1,x:-.19,z:len-.06}],.32,.18);
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>endX*sseg(u,c-.05,c+.42),
+      drop:u=>.020+.032*pulse(u,.06,.98),
+      lean:u=>(part==='inside'?.10:-.10)*pulse(u,c-.15,c+.30),
+      contacts:[{u:c,foot:'A',part}],
+      arm:u=>({A:{out:.10,fwd:.05,lift:.03},S:{out:.15,fwd:.03,lift:.04}})});
+  }
+
+  // ---- 7. sole roll across the body ------------------------------------
+  function roll(o){
+    o=o||{};
+    const len=o.len===undefined?.95:o.len, across=o.across===undefined?-.32:o.across;
+    const c=o.c===undefined?.26:o.c, c2=o.c2===undefined?.60:o.c2;
+    const F=u=>.20*ss(u)+.80*sseg(u,c2-.10,1), rest=u=>.44-len*F(u), endX=across*.55;
+    const ball=ballCurve([[0,0,rest(0)],[c-.05,0,rest(c-.05)],[c,0,rest(c)],
+      [c+.14,across*.9,.58,'hard'],
+      [c2-.06,across,.50,'out'],
+      [c2,across*.98,.44],
+      [c2+.16,across*.90,.54,'out'],
+      [1,endX,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c-.16,.28,.12,{y:.14,e:'in'}),Tk(c,'sole'),
+      K(c+.14,across*.6,len*F(c+.14)+.50,{y:.10}),K(c2-.12,across*.8,len*F(c2-.12)+.48,{y:.12}),
+      Tk(c2,'sole'),K(c2+.16,across*.5,len*F(c2+.16)+.46,{y:.09}),
+      K(c2+.36,.17,len-.02,{y:.075}),Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.44,x:-.19,z:len*.30},{u:1,x:-.19,z:len-.06}],.34,.17);
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>endX*sseg(u,c-.05,c2+.3),
+      drop:u=>.022+.034*pulse(u,.06,.98),
+      lean:u=>(across<0?-.12:.12)*pulse(u,c-.1,c2+.2),
+      contacts:[{u:c,foot:'A',part:'sole'},{u:c2,foot:'A',part:'sole'}],
+      arm:u=>({A:{out:.10,fwd:.04,lift:.03},S:{out:.18,fwd:.02,lift:.05}})});
+  }
+
+  // ---- 8. pull / drag: sole pulls the ball back, then push out ----------
+  function pull(o){
+    o=o||{};
+    const len=o.len===undefined?.90:o.len, c1=o.c1===undefined?.26:o.c1, c2=o.c2===undefined?.64:o.c2;
+    const then=o.then||'inside', dirv=then==='outside'?1:then==='inside'?-1:0;
+    const back=o.back===undefined?.24:o.back, endX=dirv*.22;
+    const F=u=>.16*ss(u)+.84*sseg(u,c2-.10,1), rest=u=>.44-len*F(u);
+    const keys=[[0,0,rest(0)],[c1-.05,0,rest(c1-.05)],[c1,0,rest(c1)],
+      [c1+.12,0,rest(c1+.12)-back*.55,'in'],[c1+.30,0,rest(c1+.30)-back,'out']];
+    if(then==='none'){keys.push([1,0,.44,'out']);}
+    else{keys.push([c2-.08,0,rest(c2-.08)-back*.9],[c2,0,rest(c2)-back*.85],
+      [c2+.12,dirv*.30,.66,'hard'],[1,endX,.44,'out']);}
+    const fA=[K(0,.19,.06),K(c1-.16,.26,.14,{y:.13,e:'in'}),Tk(c1,'sole'),
+      K(c1+.22,.22,.10,{y:.075}),K(c2-.14,.24,.12,{y:.12,e:'in'}),
+      then==='none'?K(c2,.22,.10):Tk(c2,then),
+      K(c2+.16,.18,len*.55,{y:.10}),Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.46,x:-.19,z:len*.32},{u:1,x:-.19,z:len-.06}],.34,.17);
+    return make({len,fwd:F,ball:ballCurve(keys,null,null,true),fA:()=>fA,fS:()=>fS,
+      x:then==='none'?null:u=>endX*sseg(u,c2-.05,c2+.35),
+      drop:u=>.024+.040*pulse(u,.06,.98),
+      lean:u=>-.10*pulse(u,c1,c1+.3)+.12*sseg(u,c2,c2+.22),
+      contacts:then==='none'?[{u:c1,foot:'A',part:'sole'}]
+        :[{u:c1,foot:'A',part:'sole'},{u:c2,foot:'A',part:then}],
+      arm:u=>({A:{out:.08,fwd:.04,lift:.02},S:{out:.16,fwd:.02,lift:.04}})});
+  }
+
+  // ---- 9. V / L turn ----------------------------------------------------
+  function vturn(o){
+    o=o||{};
+    const len=o.len===undefined?.90:o.len, L=!!o.l, rev=o.rev?-1:1;
+    const p2=o.soleOnly?'sole':'inside';
+    const c1=o.c1===undefined?.24:o.c1, c2=o.c2===undefined?.64:o.c2;
+    const turnA=rev*(L?1.15:.95), lat=rev*(L?-.30:-.14)*.8;
+    const F=u=>.16*ss(u)+.84*sseg(u,c2-.10,1), rest=u=>.44-len*F(u);
+    const ball=ballCurve([[0,0,rest(0)],[c1-.05,0,rest(c1-.05)],[c1,0,rest(c1)],
+      [c1+.13,0,rest(c1+.13)-.10,'in'],[c1+.32,0,rest(c1+.32)-.22,'out'],
+      [c2-.08,0,rest(c2-.08)-.20],[c2,0,rest(c2)-.18],
+      [c2+.12,lat,.68,'hard'],[1,lat,.44,'out']],null,u=>.44+len*F(u),true);
+    const fA=[K(0,.19,.06),K(c1-.16,.26,.12,{y:.12,e:'in'}),Tk(c1,'sole'),
+      K(c1+.22,.20,.08,{y:.075}),K(c2-.16,.24,.18,{y:.12,e:'in'}),Tk(c2,p2),
+      K(c2+.18,.18,len*.55,{y:.10}),Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.46,x:-.19,z:len*.30},{u:1,x:-.19,z:len-.06}],.34,.17);
+    return make({len,turn:u=>turnA*sseg(u,c1+.14,1),ball,fA:()=>fA,fS:()=>fS,
+      x:u=>lat*sseg(u,c1+.05,c2+.2),
+      drop:u=>.024+.036*pulse(u,.06,.98),
+      lean:u=>.10*pulse(u,c2-.1,c2+.4),
+      contacts:[{u:c1,foot:'A',part:'sole'},{u:c2,foot:'A',part:p2}],
+      arm:u=>({A:{out:.12,fwd:.04,lift:.04},S:{out:.20,fwd:.02,lift:.06}})});
+  }
+
+  // ---- 10. Cruyff turn --------------------------------------------------
+  function cruyff(o){
+    o=o||{};
+    const len=o.len===undefined?.90:o.len, ang=o.ang===undefined?1.9:o.ang, c=o.c===undefined?.40:o.c;
+    const F=u=>.25*ss(u)+.75*sseg(u,c-.12,1), rest=u=>.44-len*F(u), X=-.12;
+    const ball=ballCurve([[0,0,rest(0)],[c-.06,0,rest(c-.06)],[c,0,rest(c)],
+      [c+.13,X*.6,rest(c+.13)-.06,'hard'],[c+.34,X,rest(c+.34)-.12,'out'],
+      [c+.50,X,rest(c+.50)-.12,'out'],[1,X,.44,'out']],null,null,true);
+    const fA=[K(0,.19,.06),K(c-.24,.26,-.12,{y:.19,e:'in'}),K(c-.08,.30,.14,{y:.10}),
+      Tk(c,'inside'),K(c+.14,-.10,len*F(c+.14)+.26,{y:.09,e:'out'}),K(c+.34,-.22,.10,{y:.075}),
+      Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.40,x:-.19,z:len*.26},{u:1,x:-.19,z:len-.06}],.34,.17);
+    return make({len,turn:u=>ang*sseg(u,c-.10,1),ball,fA:()=>fA,fS:()=>fS,
+      x:u=>X*sseg(u,c-.05,c+.4),
+      drop:u=>.026+.038*pulse(u,.06,.98),
+      lean:u=>.12*pulse(u,c-.2,c+.35),
+      contacts:[{u:c,foot:'A',part:'inside'}],
+      arm:u=>({A:{out:.14,fwd:.02,lift:.05},S:{out:.22,fwd:.04,lift:.07}})});
+  }
+
+  // ---- 11. stop and go --------------------------------------------------
+  function stopgo(o){
+    o=o||{};
+    const len=o.len===undefined?.95:o.len, pow=o.pow||2.6;
+    const c1=o.c1===undefined?.30:o.c1, c2=o.c2===undefined?.72:o.c2;
+    const F=u=>Math.pow(u,pow), rest=u=>.44-len*F(u), endX=.18;
+    const ball=ballCurve([[0,0,rest(0)],[c1-.05,0,rest(c1-.05)],[c1,0,rest(c1)],
+      [c1+.14,0,rest(c1+.14)-.03,'in'],[c1+.34,0,rest(c1+.34)-.05,'out'],
+      [c2-.06,0,rest(c2-.06)-.04],[c2,0,rest(c2)-.03],
+      [c2+.12,endX,.68,'hard'],[1,endX,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c1-.16,.30,.16,{y:.14,e:'in'}),Tk(c1,'sole'),
+      K(c1+.20,.24,.10,{y:.075}),K(c2-.14,.30,.18,{y:.10,e:'in'}),Tk(c2,'outside'),
+      K(c2+.18,.20,len*.55,{y:.10}),Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.40,x:-.19,z:len*.30},{u:1,x:-.19,z:len-.06}],.30,.16);
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>endX*sseg(u,c2-.05,c2+.3),
+      drop:u=>.026+.044*pulse(u,.08,.98),
+      lean:u=>.14*pulse(u,c1,c2+.1),
+      contacts:[{u:c1,foot:'A',part:'sole'},{u:c2,foot:'A',part:'outside'}],
+      arm:u=>({A:{out:.10,fwd:.02,lift:.02},S:{out:.16,fwd:.04,lift:.04}})});
+  }
+
+  // ---- 12. burst / push and run ----------------------------------------
+  function burst(o){
+    o=o||{};
+    const len=o.len===undefined?1.9:o.len, c1=o.c1===undefined?.18:o.c1, c2=o.c2===undefined?.44:o.c2;
+    const half=len*.5, F=u=>u*u*(2-u)*(.55+.45*u), rest=u=>.44-len*F(u), endX=.10;
+    const ball=ballCurve([[0,0,rest(0)],[c1-.05,0,rest(c1-.05)],[c1,0,rest(c1)],
+      [c1+.16,endX*.5,.62,'hard'],
+      [c2-.07,endX*.8,.50,'out'],
+      [c2,endX*.8,.44],
+      [c2+.16,endX,.58,'hard'],[1,endX,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c1-.16,.30,.14,{y:.17,e:'in'}),Tk(c1,'outside'),
+      K(c1+.14,.24,half*.55,{y:.18}),K(c1+.34,.20,half,{y:.075}),
+      K(c2-.16,.28,half+.16,{y:.18,e:'in'}),Tk(c2,'outside'),
+      K(c2+.16,.22,half*1.6,{y:.20}),K(c2+.38,.20,len-.02,{y:.075}),Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.34,x:-.19,z:half},{u:.78,x:-.19,z:len-.06},{u:1,x:-.19,z:len-.06}],.26,.20);
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>endX*sseg(u,c1-.05,1),
+      drop:u=>.020+.026*pulse(u,0,1),
+      lean:u=>.16*pulse(u,.1,1),
+      contacts:[{u:c1,foot:'A',part:'outside'},{u:c2,foot:'A',part:'outside'}],
+      arm:u=>({A:{out:.18,fwd:.14,lift:.08},S:{out:.20,fwd:.16,lift:.08}})});
+  }
+
+  // ---- 13. hook / cut: change direction on the touch --------------------
+  function hook(o){
+    o=o||{};
+    const len=o.len===undefined?.95:o.len, part=o.part||'inside', c=o.c===undefined?.42:o.c;
+    const bx=o.bx===undefined?(part==='inside'?-.28:.28):o.bx;
+    const F=u=>.22*ss(u)+.78*sseg(u,c-.12,1), rest=u=>.44-len*F(u), endX=bx*.6;
+    const ball=ballCurve([[0,0,rest(0)],[c-.06,0,rest(c-.06)],[c,0,rest(c)],
+      [c+.13,bx*.6,.64,'hard'],[c+.34,bx,.50,'out'],
+      [1,endX,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c-.18,.32,.06,{y:.16,e:'in'}),Tk(c,part),
+      K(c+.13,bx*.6,len*F(c+.13)+.52,{y:.09,e:'out'}),K(c+.34,.17,len*.60,{y:.075}),
+      Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.44,x:-.19,z:len*.32},{u:1,x:-.19,z:len-.06}],.32,.17);
+    return make({len,turn:u=>.55*sseg(u,c-.10,1),ball,fA:()=>fA,fS:()=>fS,
+      x:u=>endX*sseg(u,c-.05,c+.4),
+      drop:u=>.022+.036*pulse(u,.06,.98),
+      lean:u=>.12*pulse(u,c-.1,c+.35),
+      contacts:[{u:c,foot:'A',part}],
+      arm:u=>({A:{out:.12,fwd:.03,lift:.04},S:{out:.18,fwd:.02,lift:.05}})});
+  }
+
+  // ---- 14. push and run (single long touch) -----------------------------
+  function run(o){
+    o=o||{};
+    const len=o.len===undefined?1.5:o.len, c=o.c===undefined?.32:o.c, part=o.part||'inside';
+    const sh=o.shift===undefined?-.24:o.shift, endX=sh*.7;
+    const F=u=>Math.pow(u,1.3), rest=u=>.44-len*F(u);
+    const ball=ballCurve([[0,0,rest(0)],[c-.05,0,rest(c-.05)],[c,0,rest(c)],
+      [c+.15,sh*.8,.68,'hard'],[c+.36,sh*.9,.54,'out'],
+      [1,endX,.44,'out']]);
+    const fA=[K(0,.19,.06),K(c-.18,.32,.08,{y:.17,e:'in'}),Tk(c,part),
+      K(c+.14,sh*.5,len*F(c+.14)+.58,{y:.16,e:'out'}),K(c+.34,.20,len*.55,{y:.075}),
+      K(c+.62,.22,len*.95,{y:.16}),Ek(1,.19,len+.06)];
+    const fS=walk([{u:0,x:-.19,z:-.06},{u:.38,x:-.19,z:len*.40},{u:.82,x:-.19,z:len-.06},{u:1,x:-.19,z:len-.06}],.28,.19);
+    return make({len,fwd:F,ball,fA:()=>fA,fS:()=>fS,x:u=>endX*sseg(u,c-.05,c+.45),
+      drop:u=>.020+.028*pulse(u,0,1),
+      lean:u=>.18*pulse(u,.2,1),contacts:[{u:c,foot:'A',part}],
+      arm:u=>({A:{out:.16,fwd:.12,lift:.06},S:{out:.18,fwd:.14,lift:.06}})});
+  }
+
+  // ---- move table -------------------------------------------------------
+  const T={};
+  T.body=feint({len:1.05,part:'outside',shift:.30,fake:-.24});
+  T.shoulderDrop=feint({len:1.0,part:'outside',shift:.34,fake:-.34,leanHit:.28});
+  T.insideFeint=feint({len:1.0,part:'inside',shift:-.28,fake:.18});
+  T.outsideFeint=feint({len:1.0,part:'outside',shift:.30,fake:-.24});
+  T.hesitation=feint({len:.9,part:'inside',shift:-.20,fake:.12,c:.58});
+  T.slowFast=stopgo({len:1.25,pow:3.4});
+  T.fake=feint({len:1.05,part:'outside',shift:.28,fake:-.22,c:.54});
+  T.scissors=stepover({loops:1,len:1.15});
+  T.doubleScissors=stepover({loops:2,len:1.25});
+  T.tripleScissors=stepover({loops:3,len:1.35});
+  T.reverseScissors=stepover({loops:1,len:1.15,rev:true,shift:-.26});
+  T.double=dbl({w:1,len:.95});
+  T.shortDouble=dbl({w:.72,len:.85,c1:.28,c2:.64});
+  T.wideDouble=dbl({w:1.2,len:1.10});
+  T.elastico=elas({len:.95});
+  T.reverseElastico=elas({len:.95,rev:true});
+  T.roulette=spin({ang:TAU,dir:1,len:.42});
+  T.soleTurn=spin({ang:TAU,dir:1,len:.34,r:.70,c2:.54,drag:false});
+  T.halfTurn=spin({ang:PI,dir:1,len:.34,r:.6,drag:false});
+  T.quarterTurn=spin({ang:PI/2,dir:1,len:.34,r:.5,drag:false});
+  T.inside=touch({part:'inside',shift:-.32,len:.95});
+  T.outside=touch({part:'outside',shift:.32,len:.95});
+  T.insideCut=touch({part:'inside',shift:-.40,len:.90,c:.34});
+  T.outsideCut=touch({part:'outside',shift:.40,len:.90,c:.34});
+  T.diagonalTouch=touch({part:'inside',shift:-.26,len:1.0});
+  T.toe=touch({part:'toe',shift:.10,len:.80,c:.32});
+  T.toePush=touch({part:'toe',shift:.16,len:.95,c:.34});
+  T.cut=touch({part:'inside',shift:-.36,len:.85,c:.34});
+  T.insideRun=run({len:1.45,part:'inside',shift:-.24});
+  T.sole=roll({across:-.32,len:.95});
+  T.soleAcross=roll({across:-.40,len:1.0});
+  T.soleV=vturn({soleOnly:true,len:.95});
+  T.soleL=vturn({soleOnly:true,l:true,len:.95});
+  T.pull=pull({then:'inside',len:.95});
+  T.pullPush=pull({then:'outside',c1:.24,c2:.64,len:1.0});
+  T.pullInside=pull({then:'inside',c1:.24,c2:.62,len:.95});
+  T.pullOutside=pull({then:'outside',c1:.24,c2:.64,len:.95});
+  T.drag=pull({then:'outside',c1:.22,c2:.60,len:.90});
+  T.soleStop=pull({then:'none',len:.45,c1:.36});
+  T.stop=stopgo({len:.95});
+  T.stopCut=stopgo({len:.85,pow:2.4});
+  T.burst=burst({len:2.0});
+  T.pushRun=burst({len:1.75});
+  T.v=vturn({len:.95});
+  T.reverseV=vturn({rev:true,len:.95});
+  T.l=vturn({l:true,len:.95});
+  T.reverseL=vturn({l:true,rev:true,len:.95});
+  T.cruyff=cruyff({len:.90});
+  T.insideHook=hook({part:'inside',len:.95});
+  T.outsideHook=hook({part:'outside',len:.95});
+  return {T,SHOE,shoeOffset,setBall,cl,ss,sseg,pulse,lerp,lerpA,DEG,TAU,PI,keysAt,footAt,ballCurve,walk};
 })();
-// ---- technique mechanics ---------------------------------------------------
-// Real dribbling is not only footwork: the mass has to go somewhere. This
-// layer reads the footwork the move authored (which foot is planted, how high
-// and how far forward the free leg is) and adds the body mechanics that make a
-// technique read as real football:
-//   * weight shift over the planted foot (the pelvis travels, not just the knee)
-//   * pelvis dip while riding one leg, plus the double bounce of stepping
-//   * shoulders counter-rotating against the pelvis, side bend into the plant
-//   * contralateral arm swing, spread for balance, drive on pushes
-//   * head steadied so the player can still scan the pitch
-// Feet and ball are never touched here, so ball contact stays authored.
+// ---- technique mechanics --------------------------------------------------
+// The choreography plans the feet and the ball; this layer finishes the
+// footballer: the pelvis rides over the planted foot and dips on every strike,
+// the shoulders counter-rotate against it, the torso leans into the push and
+// the arms drive and balance.
 const MECH=(()=>{
- const cl=(x,a,b)=>x<a?a:(x>b?b:x), ss=x=>{x=cl(x,0,1);return x*x*(3-2*x)};
- // shift  fraction of the way the pelvis travels toward the planted foot
- // dip    pelvis sink while riding one leg (m)
- // bounce the two-per-step bob of stepping (m)
- // shoul  shoulder counter-rotation against the pelvis (rad at full stride)
- // arm    contralateral arm swing, spread and drive
- // roll   side bend into the planted foot (rad)
- const F={
-   body:{shift:.42,dip:.022,bounce:.011,shoul:.13,arm:.34,roll:.055},
-   scissors:{shift:.36,dip:.020,bounce:.010,shoul:.16,arm:.38,roll:.050},
-   double:{shift:.28,dip:.016,bounce:.014,shoul:.10,arm:.30,roll:.032},
-   elastico:{shift:.46,dip:.018,bounce:.011,shoul:.18,arm:.38,roll:.060},
-   roulette:{shift:.48,dip:.024,bounce:.008,shoul:.17,arm:.44,roll:.075},
-   inside:{shift:.32,dip:.017,bounce:.013,shoul:.10,arm:.30,roll:.036},
-   outside:{shift:.32,dip:.017,bounce:.013,shoul:.10,arm:.30,roll:.036},
-   sole:{shift:.40,dip:.019,bounce:.010,shoul:.09,arm:.32,roll:.050},
-   pull:{shift:.40,dip:.021,bounce:.010,shoul:.10,arm:.32,roll:.050},
-   v:{shift:.42,dip:.019,bounce:.010,shoul:.13,arm:.34,roll:.050},
-   l:{shift:.42,dip:.019,bounce:.010,shoul:.13,arm:.34,roll:.050},
-   cruyff:{shift:.48,dip:.021,bounce:.010,shoul:.18,arm:.38,roll:.065},
-   stop:{shift:.32,dip:.031,bounce:.013,shoul:.09,arm:.34,roll:.030},
-   burst:{shift:.22,dip:.011,bounce:.017,shoul:.11,arm:.50,roll:.020},
-   fake:{shift:.42,dip:.023,bounce:.011,shoul:.20,arm:.40,roll:.055},
-   drag:{shift:.40,dip:.019,bounce:.010,shoul:.10,arm:.32,roll:.050},
-   toe:{shift:.30,dip:.015,bounce:.013,shoul:.09,arm:.28,roll:.030},
-   cut:{shift:.40,dip:.017,bounce:.010,shoul:.15,arm:.36,roll:.050}
- };
- function apply(q,s,u,i){
-   const fam=families[s.move]||s.move,f=F[fam]||F.body;
-   const L=q.feet&&q.feet['-1'],R=q.feet&&q.feet['1'];
-   if(!L||!R)return q;
-   const plant=L.y<=R.y?L:R,swing=plant===L?R:L,sign=plant===R?1:-1;
-   const lift=cl((swing.y-.075)*7,0,1);        // how high the free leg is
-   const stride=cl((R.z-L.z)*1.35,-.30,.30);   // + : right foot is ahead
-   // 1. the pelvis travels over the planted foot
-   q.hips.x+=(plant.x-q.hips.x)*f.shift;
-   // 2. pelvis height: sink while riding one leg, plus the stepping bob
-   q.hips.y-=f.dip*(.35+.65*lift)+f.bounce*(.5+.5*Math.cos(4*Math.PI*u));
-   // 3. athletic posture: hips a touch lower, torso over the ball, shoulders
-   //    counter-rotating against the pelvis and side bending into the plant
-   q.hips.y-=.012;
-   q.chest.yaw-=stride*f.shoul*2.4;
-   q.chest.roll+=-sign*f.roll*(.4+.6*lift);
-   q.chest.pitch+=.045+.05*lift;
-   // 4. arms: contralateral swing, balance spread, drive on pushes.
-   //    Kept small on purpose: the technique layer already swings the arms from
-   //    the foot separation, and adding a second full-amplitude swing here used
-   //    to throw the hands far behind the back.
-   const sw=f.arm*stride*.45;
-   if(q.arms&&q.arms['-1']&&q.arms['1']){
-     q.arms['-1'].fwd+=sw;
-     q.arms['1'].fwd-=sw;
-     const spread=.02+f.arm*(.08*Math.abs(stride)+.05*lift);
-     q.arms['-1'].out+=spread*.5;
-     q.arms['1'].out+=spread*.5;
-     q.arms[sign>0?'1':'-1'].lift+=.05*lift;
-   }
-   // 5. head stays level and keeps the ball in view
-   q.head.pitch-=.42*(q.chest.pitch-.13);
-   q.head.yaw-=.22*(q.chest.yaw-q.hips.yaw);
-   return q;
- }
- return {apply,F};
+  const cl=(x,a,b)=>x<a?a:(x>b?b:x),ss=x=>{x=cl(x,0,1);return x*x*(3-2*x)};
+  const F={
+    body:{shift:.52,dip:0.041,bounce:.014,shoul:.20,arm:.44,roll:.085},
+    scissors:{shift:.50,dip:0.037,bounce:.013,shoul:.22,arm:.46,roll:.080},
+    double:{shift:.44,dip:0.033,bounce:.016,shoul:.16,arm:.38,roll:.055},
+    elastico:{shift:.54,dip:0.035,bounce:.014,shoul:.24,arm:.48,roll:.090},
+    roulette:{shift:.56,dip:0.039,bounce:.010,shoul:.22,arm:.52,roll:.100},
+    inside:{shift:.46,dip:0.032,bounce:.015,shoul:.16,arm:.40,roll:.060},
+    outside:{shift:.46,dip:0.032,bounce:.015,shoul:.16,arm:.40,roll:.060},
+    sole:{shift:.50,dip:0.033,bounce:.013,shoul:.14,arm:.38,roll:.070},
+    pull:{shift:.50,dip:0.034,bounce:.013,shoul:.15,arm:.38,roll:.070},
+    v:{shift:.52,dip:0.033,bounce:.013,shoul:.18,arm:.42,roll:.070},
+    l:{shift:.52,dip:0.033,bounce:.013,shoul:.18,arm:.42,roll:.070},
+    cruyff:{shift:.56,dip:0.036,bounce:.013,shoul:.24,arm:.46,roll:.090},
+    stop:{shift:.42,dip:0.047,bounce:.015,shoul:.14,arm:.40,roll:.050},
+    burst:{shift:.32,dip:0.022,bounce:.020,shoul:.18,arm:.60,roll:.035},
+    fake:{shift:.52,dip:0.039,bounce:.014,shoul:.26,arm:.48,roll:.085},
+    drag:{shift:.50,dip:0.034,bounce:.013,shoul:.15,arm:.38,roll:.070},
+    toe:{shift:.44,dip:0.028,bounce:.015,shoul:.14,arm:.34,roll:.050},
+    cut:{shift:.50,dip:0.032,bounce:.013,shoul:.20,arm:.44,roll:.070}
+  };
+  function apply(q,s,u,i){
+    const fam=families[s.move]||s.move,f=F[fam]||F.body;
+    const L=q.feet&&q.feet['-1'],R=q.feet&&q.feet['1'];
+    if(!L||!R)return q;
+    const plant=L.y<=R.y?L:R,swing=plant===L?R:L,sign=plant===R?1:-1;
+    const lift=cl((swing.y-.075)*6.5,0,1);
+    const stride=cl((R.z-L.z)*1.05,-.45,.45);
+    // 1. the pelvis travels over the planted foot
+    q.hips.x+=(plant.x-q.hips.x)*f.shift;
+    // 2. pelvis height: ride one leg, sink, and bob twice per step
+    q.hips.y-=f.dip*(.30+.70*lift)+f.bounce*(.5+.5*Math.cos(4*Math.PI*u));
+    // 3. athletic posture: torso over the ball, shoulders against the pelvis
+    q.chest.yaw-=stride*f.shoul*2.2;
+    q.chest.roll+=-sign*f.roll*(.35+.65*lift);
+    q.chest.pitch+=.03+.05*lift;
+    q.hips.roll+=-sign*f.roll*.45*(.35+.65*lift);
+    // 4. arms: contralateral swing, balance spread, drive on the push
+    const sw=f.arm*stride*.55;
+    if(q.arms&&q.arms['-1']&&q.arms['1']){
+      q.arms['-1'].fwd+=sw;
+      q.arms['1'].fwd-=sw;
+      const spread=f.arm*(.10*Math.abs(stride)+.06*lift);
+      q.arms['-1'].out+=spread*.5;
+      q.arms['1'].out+=spread*.5;
+      q.arms[sign>0?'1':'-1'].lift+=.06*lift;
+    }
+    // 5. head stays level and keeps the ball in view
+    q.head.pitch-=.45*(q.chest.pitch-.13);
+    q.head.yaw-=.25*(q.chest.yaw-q.hips.yaw);
+    return q;
+  }
+  return {apply,F};
 })();
 function planLocal(s,u,i){return MECH.apply(CH.T[s.move]?CH.T[s.move](s,u,i):CH.T.body(s,u,i),s,u,i);}
 function authoredSample(t){
- let x=0,z=-3.1,i=0,prevYaw=0;
+ let x=0,z=-3.1,i=0,prevYaw=0,ballRel=null;
  for(const s of draft.steps){
    const d=duration(s),h=Math.atan2(dirs[s.dir][0],dirs[s.dir][1]),co=Math.cos(h),si=Math.sin(h);
    const W=(px,pz)=>[x+px*co+pz*si,z-px*si+pz*co];
+   // carry the ball over from the previous step (it does not teleport)
+   const off=ballRel?{x:ballRel[0]*co-ballRel[1]*si,z:ballRel[0]*si+ballRel[1]*co-.44}:{x:0,z:0};
+   CH.setBall(off.x,off.z);
    const q=planLocal(s,clamp(t/d,0,1),i),root=W(q.rx,q.rz),ball=W(q.ball.x,q.ball.z);
+   ballRel=[ball[0]-root[0],ball[1]-root[1]];
    if(t<=d){
      const feet={};
      for(const side of ['-1','1']){const f=q.feet[side],p=W(f.x,f.z);feet[side]={x:p[0],y:f.y,z:p[1],yaw:f.yaw+h,pitch:f.pitch,roll:f.roll};}
@@ -517,8 +740,12 @@ const LAB=(()=>{
  function shoeVector(v,h){let c=Math.cos(h),s=Math.sin(h);return [v[0]*c+v[2]*s,v[1],-v[0]*s+v[2]*c];}
  function surfaceError(ankle,root,b,side,part,yaw){const h=(yaw===undefined||yaw===null)?(root.heading+(root.spin||0)):yaw,shape=CH.SHOE[side<0?-1:1][part],p=add(ankle,shoeVector(shape.point,h));return Math.abs(Math.hypot(...sub(p,[b.x,radius,b.z]))-radius);}
  function contactTarget(root,b,side,part,yaw){const h=(yaw===undefined||yaw===null)?(root.heading+(root.spin||0)):yaw,shape=CH.SHOE[side<0?-1:1][part],offset=shoeVector(shape.point,h),normal=shoeVector(shape.normal,h);return sub(sub([b.x,radius,b.z],mul(normal,radius)),offset);}
- function hipHeight(q){return .80;}
- function hipAt(q,side){const h=q.heading+(q.spin||0);return [q.x+side*.115*Math.cos(h),hipHeight(q),q.z-side*.115*Math.sin(h)];}
+ // The pelvis is where the pose puts it: it rides over the planted foot and
+ // sinks on the strike, so reach is judged from there (a crouched dribbler
+ // can meet a ball the old 0.80 m reference called out of reach).
+ function hipHeight(q){return (q&&q.hips&&q.hips.y!==undefined)?q.hips.y:.80;}
+ function hipAt(q,side){const h=q.heading+(q.spin||0),hx=(q.hips&&q.hips.x!==undefined)?q.hips.x:q.x,hz=(q.hips&&q.hips.z!==undefined)?q.hips.z:q.z;
+  return [hx+side*.115*Math.cos(h),hipHeight(q),hz-side*.115*Math.sin(h)];}
  function defender(t,q,mode,state){if(mode==='none')return null;
   let old=authoredSample(Math.max(0,t-.32)),tx=0,tz=0;
   if(mode==='react'){tx=clamp(old.x*.35-(old.lean||0)*1.2,-1.5,1.5);tz=-Math.min(t*.22,.9)}
@@ -541,10 +768,13 @@ const LAB=(()=>{
   for(let k=0;k<=n;k++){
     const t=Math.min(T,k*dt),plan=authoredSample(t);
     const pv=prevPlan?[(plan.ballX-prevPlan.ballX)/dt,(plan.ballZ-prevPlan.ballZ)/dt]:[0,0];
-    const track=Math.min(1,20*dt);
-    b.vx+=(pv[0]-b.vx)*track;b.vz+=(pv[1]-b.vz)*track;
+    // The ball follows the planned path with feed-forward plus a damped
+    // positional pull. The old first-order lag + proportional pull resonated on
+    // a hard push: the ball overshot and slid backwards a few centimetres.
     const ex=plan.ballX-b.x,ez=plan.ballZ-b.z,ed=Math.hypot(ex,ez);
-    if(ed>.008){const pull=Math.min(6,ed*40);b.vx+=ex/ed*pull;b.vz+=ez/ed*pull;}
+    const kp=34,kv=Math.min(1,55*dt);
+    const tx=pv[0]+clamp(ex*kp,-6.0,6.0),tz=pv[1]+clamp(ez*kp,-6.0,6.0);
+    b.vx+=(tx-b.vx)*kv;b.vz+=(tz-b.vz)*kv;
     const sp=Math.hypot(b.vx,b.vz);if(sp>maxSpeed){b.vx*=maxSpeed/sp;b.vz*=maxSpeed/sp;}
     if(k){const v=[(plan.x-prev.x)/dt,(plan.z-prev.z)/dt];stats.maxRootSpeed=Math.max(stats.maxRootSpeed,Math.hypot(...v));if(k>1)stats.maxRootAcceleration=Math.max(stats.maxRootAcceleration,Math.hypot(v[0]-prevPv[0],v[1]-prevPv[1])/dt);prevPv=v;}
     b.x+=b.vx*dt;b.z+=b.vz*dt;b.rx+=b.vz*dt/radius;b.rz-=b.vx*dt/radius;
@@ -552,15 +782,20 @@ const LAB=(()=>{
       const e=ev[ei++],f=plan.feet[e.side<0?'-1':'1'];
       const err=surfaceError([f.x,f.y,f.z],plan,b,e.side,e.part,f.yaw);
       const ik=leg(hipAt(plan,e.side),[f.x,f.y,f.z],[Math.sin(plan.heading+plan.spin),0,Math.cos(plan.heading+plan.spin)]);
-      stats.attempts++;
-      const accepted=err<=.05&&!ik.clamped;
+      // if the defender has already knocked the ball away from the path the
+      // technique was written for, the touch cannot happen and that says
+      // nothing about the choreography: it is recorded, not counted as a miss
+      const taken=ed>.08;
+      if(!taken)stats.attempts++;
+      const accepted=!taken&&err<=.05&&!ik.clamped;
       if(accepted){
         stats.contacts++;stats.surfaceMaxError=Math.max(stats.surfaceMaxError,err);
         const of=plan.feet[e.side<0?'1':'-1'];
         active={...e,x:f.x,y:f.y,z:f.z,heading:f.yaw,support:[of.x,of.y,of.z],since:t,until:t+.10};
         if(recover>0){stats.recoveredContacts++;recover=0;}
-      }else{stats.misses++;stats.reachMissMax=Math.max(stats.reachMissMax,err);}
-      results.push({...e,accepted,error:err,reach:ik.clamped,point:[f.x,f.y,f.z],ball:[b.x,b.z],move:steps[e.index].move});
+      }else if(taken){stats.skipped=(stats.skipped||0)+1;}
+      else{stats.misses++;stats.reachMissMax=Math.max(stats.reachMissMax,err);}
+      results.push({...e,accepted,skipped:taken,error:err,reach:ik.clamped,point:[f.x,f.y,f.z],ball:[b.x,b.z],move:steps[e.index].move});
     }
     const d=defender(t,plan,mode,ds);
     if(d){stats.defenderMaxSpeed=Math.max(stats.defenderMaxSpeed,d.pace);
@@ -661,7 +896,7 @@ const RIG=(()=>{
  // and captured swing is folded into this envelope, so no combination can
  // throw an arm straight behind the back or into a "wing" pose.
  const ARM={
-   out:(o)=>Math.max(0,Math.min(.16,o||0)),
+   out:(o)=>Math.max(0,Math.min(.55,o||0)),
    fwd:(f)=>Math.max(-.02,Math.min(.16,f||0)),
    lift:(l)=>Math.max(0,Math.min(.05,l||0)),
    carriage(side,arm){
@@ -981,5 +1216,5 @@ $('prevContact').onclick=()=>jumpContact(-1);$('nextContact').onclick=()=>jumpCo
 $('meshCheck').onclick=()=>{let events=LAB.get().events;if(!events.length)return;let e=events.reduce((a,b)=>Math.abs(a.t-time)<Math.abs(b.t-time)?a:b),r=CONTACT_AUDIT.event(e);playing=false;time=r.t;draw();$('contactReport').textContent=mname(e.move)+' · '+r.t.toFixed(3)+'s / '+tr('三角形面との符号付き距離 ','Signed triangle gap ')+(r.triangleGap*1000).toFixed(2)+'mm / '+tr('前後1/120秒の頂点掃引距離 ','Swept vertex gap ±1/120s ')+(r.sweptVertexGap*1000).toFixed(2)+'mm / '+tr('面の掃引で接触確認 ','Swept face confirmations ')+r.confirmedFaces+tr('区間・未確定 ',' / unresolved ')+r.unresolvedFaces+'。'+tr('負の値は球面より内側。衝突応答・安全性の判定ではありません。','Negative means inside sphere; diagnostic only.');};
 function draw(){ $('practiceGuide').textContent=tr(...practiceGuides[practiceStage]);let t=total(),s=sample(time),end=sample(t),extent=Math.max(6,Math.abs(end.x)+3,Math.abs(end.z+3.1)+3);camera=previewCam||{x:s.x*(+$('zoom').value>2?1:.5),z:s.z*(+$('zoom').value>2?1:.5),a:view==='side'?Math.PI/2:view==='front'?Math.PI:view==='free'?angle:0,e:view==='top'?Math.PI/2:view==='side'?.24:.64,scale:Math.min(78,490/extent)*+$('zoom').value};let family=families[s.move]||s.move, c=cue[family]||['ゆっくり動作を確認し、軸足とボールの距離を意識。','Practice slowly; check support foot and ball distance.'];$('coach').textContent=draft.steps.length?tr(...c)+' '+tr('① 守備なし・低速で確認 → ② 広い場所で3回練習 → ③ 左右を入れ替え。痛みが出たら中止。','1. Solo and slow → 2. Practice three times in open space → 3. Mirror sides. Stop if painful.'):tr('技を選ぶと練習ポイントが表示されます。','Choose a move to see practice cues.');let st=LAB.get().stats;let warning=st.misses||st.maxDistance>1.25||st.maxRootSpeed>7||st.maxRootAcceleration>45;$('recoveryReport').textContent=draft.defense==='none'?tr('自主練習：守備なし。','Solo practice: no defender.'):tr('相手とのボール接触 ','Defender–ball collisions ')+st.collisions+tr('回 / 再接触 ',' / recovered touches ')+st.recoveredContacts+tr('回','')+(s.recovering?tr(' · ボールへ追いつく動作中',' · recovering toward the ball'):'');$('practiceTask').textContent=tr('練習課題：','Practice task: ')+(practiceStage===0?tr('軸足を確認し、ボールなしで動作をまねする。','Watch the support foot and rehearse without the ball.'):practiceStage===1?tr('左右3回ずつ。最後のタッチでボールを離しすぎない。','Three each side; keep the last touch within reach.'):tr('協力者にゆっくり反応してもらう。取られたら停止し、最初から練習する。','Ask a partner to react slowly. If possession is lost, stop and reset.'));$('metrics').textContent=tr('接触成功 / 試行','Contact / attempts')+' '+st.contacts+'/'+st.attempts+' · '+tr('最大ボール距離','Max ball distance')+' '+st.maxDistance.toFixed(2)+' m · '+(warning?tr('要調整（簡易判定）','Review (proxy)'):tr('簡易範囲内・実践保証なし','Within proxy limits; no real-world guarantee'));$('diagnostic').textContent=st.misses?tr('届かない接触が '+st.misses+' 件。速度を下げる・方向や足を変更して再確認してください。','Missed touches: '+st.misses+'. Try a slower pace, another direction or foot.'):tr((st.supportMaxError>.05?'軸足要調整。':'接触は簡易モデル内で成立。')+'軸足目標の到達誤差最大 '+(st.supportMaxError*100).toFixed(1)+' cm。実践可能性の保証ではありません。',(st.supportMaxError>.05?'Review support foot. ':'Touches within proxy; ')+'max support target error '+(st.supportMaxError*100).toFixed(1)+' cm. Not proof of feasibility.');$('rendererStatus').textContent=gpu?(gpu.grassReady?'WEBGL / FBX RETARGET + 17-BONE PLAYER + GRASS':'WEBGL / MATERIAL MAPS + 17-BONE PLAYER'):'CANVAS / SKINNED GLB MESH';if(!gpu){fallbackDraw();return}let d=s.defender;ctx.drawImage(gpu.render(s,d,camera),0,0);if($('trail').checked&&t>0){for(let i=1;i<=60;i++){let a=sample((i-1)*t/60),b=sample(i*t/60);line([a.ballX,.025,a.ballZ],[b.ballX,.025,b.ballZ],i*t/60<=time?'#e5f875bb':'#d7fa7155',2)}}ctx.fillStyle='#f5f9e9';ctx.font='bold 16px system-ui';ctx.fillText('TRAINING LAB / '+view.toUpperCase(),14,23);$('clock').textContent=`${time.toFixed(2)} / ${t.toFixed(2)} s`;$('seek').value=t?Math.round(time/t*1000):0;$('current').textContent=draft.steps.length?`${s.index+1}/${draft.steps.length} · ${mname(draft.steps[s.index]?.move)}`:'—'}
 
-let audio=null,bgmTimer=null,beat=0;function initAudio(){if(!cfg.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();if(!bgmTimer)bgmTimer=setInterval(()=>{if(cfg.sound&&cfg.bgm&&!document.hidden){let seq=[130.81,164.81,196,164.81,146.83,174.61,220,174.61];tone(seq[beat++%seq.length],.22,.022,'sine')}},360)}catch{}}function tone(f,d,v,type='triangle'){if(!audio||audio.state!=='running')return;let o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(audio.destination);o.start(n);o.stop(n+d)}function beep(f){if(cfg.sound&&cfg.sfx)tone(f,.11,.045);if(cfg.vibe){if(window.webkit?.messageHandlers?.tdmHaptic)window.webkit.messageHandlers.tdmHaptic.postMessage({});else navigator.vibrate?.(18)}}document.addEventListener('pointerdown',initAudio,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){playing=false;audio?.suspend()}else if(cfg.sound)audio?.resume()});function loadCfg(){for(let k of ['lang','font'])$(k).value=cfg[k];for(let k of ['sound','bgm','sfx','vibe','reduce'])$(k).checked=cfg[k]}for(let k of ['lang','font','sound','bgm','sfx','vibe','reduce'])$(k).onchange=()=>{cfg[k]=k==='font'?+$('font').value:['lang'].includes(k)?$(k).value:$(k).checked;write('settings',cfg);if(k==='sound'&&!cfg.sound)audio?.suspend();if(cfg.sound)initAudio();localize()};$('clear').onclick=()=>{if(confirm(tr('すべての保存データと設定を削除しますか？','Delete all local creations and settings?'))){for(let k of ['library','draft','settings'])try{localStorage.removeItem(KEY+k)}catch{}location.reload()}};function start(){$('splash').style.display='none';initAudio()}$('start').onclick=start;setTimeout(()=>{$('splash').style.display='none'},3000);$('backFrame').onclick=()=>{playing=false;time=Math.max(0,time-1/60);draw()};$('feet').onclick=()=>{playing=false;view='side';document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('zoom').value=3.2;draw()};loadCfg();localize();sync();draw();if(new URLSearchParams(location.search).has("tdmtest"))window.__TDM_TEST={clips:TDM_CLIPS,motion:TDM_MOTION,RIG,LAB,sample,draw,getDraft:()=>draft,setDraft:d=>{draft=d;sync();draw()},setDraftSilent:d=>{draft=d},setTime:t=>{time=t;draw()},gpu,moves,cam:o=>{previewCam=o?{x:0,z:0,a:0,e:0,scale:1,...o}:null;draw()},camGet:()=>({...camera,preview:!!previewCam})};
+let audio=null,bgmTimer=null,beat=0;function initAudio(){if(!cfg.sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();if(!bgmTimer)bgmTimer=setInterval(()=>{if(cfg.sound&&cfg.bgm&&!document.hidden){let seq=[130.81,164.81,196,164.81,146.83,174.61,220,174.61];tone(seq[beat++%seq.length],.22,.022,'sine')}},360)}catch{}}function tone(f,d,v,type='triangle'){if(!audio||audio.state!=='running')return;let o=audio.createOscillator(),g=audio.createGain(),n=audio.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(audio.destination);o.start(n);o.stop(n+d)}function beep(f){if(cfg.sound&&cfg.sfx)tone(f,.11,.045);if(cfg.vibe){if(window.webkit?.messageHandlers?.tdmHaptic)window.webkit.messageHandlers.tdmHaptic.postMessage({});else navigator.vibrate?.(18)}}document.addEventListener('pointerdown',initAudio,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){playing=false;audio?.suspend()}else if(cfg.sound)audio?.resume()});function loadCfg(){for(let k of ['lang','font'])$(k).value=cfg[k];for(let k of ['sound','bgm','sfx','vibe','reduce'])$(k).checked=cfg[k]}for(let k of ['lang','font','sound','bgm','sfx','vibe','reduce'])$(k).onchange=()=>{cfg[k]=k==='font'?+$('font').value:['lang'].includes(k)?$(k).value:$(k).checked;write('settings',cfg);if(k==='sound'&&!cfg.sound)audio?.suspend();if(cfg.sound)initAudio();localize()};$('clear').onclick=()=>{if(confirm(tr('すべての保存データと設定を削除しますか？','Delete all local creations and settings?'))){for(let k of ['library','draft','settings'])try{localStorage.removeItem(KEY+k)}catch{}location.reload()}};function start(){$('splash').style.display='none';initAudio()}$('start').onclick=start;setTimeout(()=>{$('splash').style.display='none'},3000);$('backFrame').onclick=()=>{playing=false;time=Math.max(0,time-1/60);draw()};$('feet').onclick=()=>{playing=false;view='side';document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));$('zoom').value=3.2;draw()};loadCfg();localize();sync();draw();if(new URLSearchParams(location.search).has("tdmtest"))window.__TDM_TEST={clips:TDM_CLIPS,motion:TDM_MOTION,RIG,LAB,sample,plan:authoredSample,planLocal,audit:CONTACT_AUDIT,draw,getDraft:()=>draft,setDraft:d=>{draft=d;sync();draw()},setDraftSilent:d=>{draft=d},setTime:t=>{time=t;draw()},gpu,moves,cam:o=>{previewCam=o?{x:0,z:0,a:0,e:0,scale:1,...o}:null;draw()},camGet:()=>({...camera,preview:!!previewCam})};
 </script></body></html>

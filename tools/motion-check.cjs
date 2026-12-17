@@ -49,6 +49,7 @@ const OUT = process.argv[2] || path.join(ROOT, 'shots-motion');
           poses += s.frames.length;
           if (!finite) nonFinite++;
           for (const e of s.events) {
+            if (e.skipped) continue;   // defender took the ball away; not a choreography miss
             if (!e.accepted || e.reach) rows.push({ move, foot, dir, u: +e.u.toFixed(2), part: e.part, reason: e.reach ? 'reach' : 'surface', errorMm: +(e.error * 1000).toFixed(1) });
             if (e.accepted) { const mm = e.error * 1000; if (mm > worstError) { worstError = mm; worstMove = `${move}/${foot}/${dir}`; } }
           }
@@ -62,7 +63,7 @@ const OUT = process.argv[2] || path.join(ROOT, 'shots-motion');
     x.setDraftSilent({ ...orig, steps: seq, defense: 'react' });
     const mixed = x.LAB.get();
     const mixedOk = mixed.frames.every(f => x.RIG.pose(f, true).every(j => j.p.every(Number.isFinite)));
-    const mixedMisses = mixed.events.filter(e => !e.accepted).length;
+    const mixedMisses = mixed.events.filter(e => !e.accepted && !e.skipped).length;
     x.setDraft(orig);
     return {
       moves: x.moves.length, feet, dirs, poses, nonFinite,
