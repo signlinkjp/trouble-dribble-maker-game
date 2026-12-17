@@ -466,7 +466,7 @@ const CH=(()=>{
     const len=o.len===undefined?.90:o.len, L=!!o.l, rev=o.rev?-1:1;
     const p2=o.soleOnly?'sole':'inside';
     const c1=o.c1===undefined?.24:o.c1, c2=o.c2===undefined?.64:o.c2;
-    const turnA=rev*(L?1.15:.95), lat=rev*(L?-.30:-.14)*.8;
+    const turnA=rev*(L?1.15:.95), lat=rev*(L?-.38:-.26);
     const F=u=>.16*ss(u)+.84*sseg(u,c2-.10,1), rest=u=>.44-len*F(u);
     const ball=ballCurve([[0,0,rest(0)],[c1-.05,0,rest(c1-.05)],[c1,0,rest(c1)],
       [c1+.13,0,rest(c1+.13)-.10,'in'],[c1+.32,0,rest(c1+.32)-.22,'out'],
@@ -488,10 +488,10 @@ const CH=(()=>{
   function cruyff(o){
     o=o||{};
     const len=o.len===undefined?.90:o.len, ang=o.ang===undefined?1.9:o.ang, c=o.c===undefined?.40:o.c;
-    const F=u=>.25*ss(u)+.75*sseg(u,c-.12,1), rest=u=>.44-len*F(u), X=-.12;
+    const F=u=>.25*ss(u)+.75*sseg(u,c-.12,1), rest=u=>.44-len*F(u), X=-.30;
     const ball=ballCurve([[0,0,rest(0)],[c-.06,0,rest(c-.06)],[c,0,rest(c)],
-      [c+.13,X*.6,rest(c+.13)-.06,'hard'],[c+.34,X,rest(c+.34)-.12,'out'],
-      [c+.50,X,rest(c+.50)-.12,'out'],[1,X,.44,'out']],null,null,true);
+      [c+.13,X*.6,rest(c+.13)-.10,'hard'],[c+.34,X,rest(c+.34)-.18,'out'],
+      [c+.50,X*.96,rest(c+.50)-.16,'out'],[1,X,.44,'out']],null,null,true);
     const fA=[K(0,.19,.06),K(c-.24,.26,-.12,{y:.19,e:'in'}),K(c-.08,.30,.14,{y:.10}),
       Tk(c,'inside'),K(c+.14,-.10,len*F(c+.14)+.26,{y:.09,e:'out'}),K(c+.34,-.22,.10,{y:.075}),
       Ek(1,.19,len+.06)];
