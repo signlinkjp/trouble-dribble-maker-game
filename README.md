@@ -24,6 +24,11 @@
 - `tools/regression.cjs` — Node.js + Playwright によるブラウザ回帰テスト（下記）
 - `tools/motion-check.cjs` — WebGL 実描画で全50技×3種の足×3方向の動作・接触・姿勢を検査（下記）
 - `tools/smoke_browser.py` — 同じ検証の Python 版（Python + Playwright + Chromium 環境用）
+- `tools/mocap-preview.cjs` — 同じ技を「旧版 / 技術レイヤーのみ / 本物モーション込み」で並べて撮る比較用（下記）
+- `tools/bvh2clip.py` / `tools/bvh2tdm.py` / `tools/build-mocap-clips.sh` — CMU Mocap の BVH を
+  `TDM_MOCAP`（17関節の方向クリップ）へ変換するスクリプトと再生成手順
+- `docs/moves-technique.md` — 50技の実技（足の運び・体重移動・上体・腕）の整理と実装箇所
+- `docs/mocap-credits.md` — モーション素材の出典・ライセンス（アプリ内の設定にも表示）
 - `docs/ios-testflight.yml` — GitHub Actions の TestFlight ワークフロー。`.github/workflows/ios-testflight.yml` へコピーして使う
 - `docs/verification-browser.json` — 2026-12-16 の回帰テスト結果
 - `Reference/` — 素材監査、モーション生成スクリプト、旧検証記録、採用アイコン原画。Xcode のビルドには含めない
@@ -53,6 +58,39 @@ No.001-I の配布 ZIP を参照する。
 
 体の解き方は `RIG.pose` の攻撃側のみ新実装（`poseAttack`）。守備側は従来のモーション
 クリップ駆動（`poseLegacy`）を維持。音声・UI・設定・多言語・保存キー・共有形式は不変。
+
+## No.001-K モーション（2026-12-17）
+
+3Dキャラの動きを二層にした。
+
+1. **技術レイヤー（`MECH`）** — 振付が決めた足の状態から体の使い方を解く。
+   軸足側への重心移動（骨盤が最大 20〜48% 移動）、片脚支持での沈み込みと2歩周期の上下動、
+   肩と腰の逆捻り（最大 ±8°）、踏み込み側への体の横傾き、踏み出す足と反対の腕の振りと
+   バランスの開き、胸の前傾を首で戻す視線の安定。腕は肘を軽く曲げて解く（最大長の 88.5%）。
+   系統ごとの強さは `MECH.F`（重心移動・沈み・上下動・肩・腕・傾き）で決めている。
+2. **本物モーション（`TDM_MOCAP`）** — CMU Mocap の実データ（バスケのドリブル踏み 3種、
+   サッカーのキック）を「平均姿勢からの差分」として重ねる。遊脚の軌道、骨盤の揺れ、
+   脊柱の上下動、腕の振りが本物の揺らぎを持ち、技固有の接地位置・ボール接触は振付のまま
+   固定される。ボール接触の前後 0.3 秒と技の端では重みを 0 にし、継ぎ目で飛ばない。
+
+50技の実技の整理は `docs/moves-technique.md`、素材の出典は `docs/mocap-credits.md`。
+
+- 回帰テスト: 50/50 有限・接触失敗 0（`pass: true`）
+- WebGL モーション検査: 58,770 ポーズすべて有限、接触失敗 0、最大球面誤差 19.6mm
+- 1フレームあたりの足の最大移動量（120fps）は 18技中17技で旧版と同等かそれ以下
+  （`tripleScissors` の 0.36m/フレームは旧版からの既知の高速動作）
+
+### 比較スクリーンショット
+
+```
+NODE_PATH=<playwright-core の node_modules> \
+TDM_BASE_HTML=<旧版 index.html の実体パス> \
+node tools/mocap-preview.cjs <出力先> body,scissors,elastico,roulette 150
+```
+
+`<move>_base_<n>.png` / `<move>_off_<n>.png`（技術レイヤーのみ）/ `<move>_on_<n>.png`
+（本物モーション込み）と、足の最小高さ・1フレーム最大移動量・接触失敗をまとめた
+`preview.json` を出力する。2026-12-17 の比較画像は `downloads/dribble-mocap-preview/`。
 
 ## ブラウザ回帰テスト
 
