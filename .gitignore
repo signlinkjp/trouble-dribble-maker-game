@@ -5,3 +5,7 @@ build/
 shots/
 *.ipa
 .DS_Store
+shots-arm-audit/
+shots-arm/
+shots-mocap/
+shots-motion/

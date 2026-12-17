@@ -115,7 +115,7 @@ const CH=(()=>{
      const hipX=sd*(rootXA*.18+(o.hipX?o.hipX(uu,ctx):0));
      const chestPitch=(o.pitch?o.pitch(uu,ctx):.13)+.06*cl(Math.abs(vl)*.6,0,.2)+.04*cl(Math.abs(spinV),0,1);
      const arms=o.arm?o.arm(uu,ctx):null;
-     const swing=cl((feet['1'].z-feet['-1'].z)*1.05,-.22,.22);
+     const swing=cl((feet['1'].z-feet['-1'].z)*.50,-.08,.08);
      const armBase={out:.02+.05*cl(Math.abs(spinV)*.5,0,.2)+.06*Math.abs(lean),fwd:.05,lift:0};
      const rootXW=sd*rootXA;
      const ballAng=Math.atan2(ctx.ballX-rootXW,ctx.ballZ-rz);
@@ -462,12 +462,15 @@ const MECH=(()=>{
    q.chest.yaw-=stride*f.shoul*2.4;
    q.chest.roll+=-sign*f.roll*(.4+.6*lift);
    q.chest.pitch+=.045+.05*lift;
-   // 4. arms: contralateral swing, balance spread, drive on pushes
-   const sw=f.arm*stride*1.05;
+   // 4. arms: contralateral swing, balance spread, drive on pushes.
+   //    Kept small on purpose: the technique layer already swings the arms from
+   //    the foot separation, and adding a second full-amplitude swing here used
+   //    to throw the hands far behind the back.
+   const sw=f.arm*stride*.45;
    if(q.arms&&q.arms['-1']&&q.arms['1']){
      q.arms['-1'].fwd+=sw;
      q.arms['1'].fwd-=sw;
-     const spread=.055+ f.arm*(.16*Math.abs(stride)+.13*lift);
+     const spread=.02+f.arm*(.08*Math.abs(stride)+.05*lift);
      q.arms['-1'].out+=spread*.5;
      q.arms['1'].out+=spread*.5;
      q.arms[sign>0?'1':'-1'].lift+=.05*lift;
@@ -649,8 +652,28 @@ const RIG=(()=>{
    const u=dist>1e-6?mul(d,1/dist):[0,-1,0],dc=Math.max(.05,Math.min(dist,l1+l2-.004));
    const cosA=Math.max(-1,Math.min(1,(l1*l1+dc*dc-l2*l2)/(2*l1*dc))),ang=Math.acos(cosA);
    let axis=cross(u,hint);if(Math.hypot(...axis)<1e-5)axis=cross(u,[1,0,0]);axis=norm(axis);
-   return add(a,mul(rot(quat(axis,-ang),u),l1));
+   // the hint names where the joint (elbow) should bulge toward, not away
+   return add(a,mul(rot(quat(axis,ang),u),l1));
  }
+ // Natural football arm carriage. The upper arm hangs close to the torso
+ // (about 12-20° out), the elbow is only lightly bent (~30-55° flexion) and
+ // the hand sits beside or slightly in front of the hip. Every per-move style
+ // and captured swing is folded into this envelope, so no combination can
+ // throw an arm straight behind the back or into a "wing" pose.
+ const ARM={
+   out:(o)=>Math.max(0,Math.min(.16,o||0)),
+   fwd:(f)=>Math.max(-.02,Math.min(.16,f||0)),
+   lift:(l)=>Math.max(0,Math.min(.05,l||0)),
+   carriage(side,arm){
+     const a=arm||{};
+     return [side*(.075+.42*ARM.out(a.out)), -.515+.85*ARM.lift(a.lift), .025+.80*ARM.fwd(a.fwd)];
+   },
+   // where the elbow points: a little outward, mostly down and back, so the
+   // upper arm stays close to the ribcage instead of flaring into a wing
+   pole(side){return [side*.26,-.62,-.75]},
+   // the captured swing may only nudge the authored hand this far (metres)
+   swing:[-.05,.05,-.06,.10,-.05,.05]   // lateral, forward, vertical
+ };
  function poseAttack(s){
    const j=Array(17);
    function joint(i,p,q){j[i]={p,q};return j[i]}
@@ -662,6 +685,10 @@ const RIG=(()=>{
    const tw=Math.atan2(Math.sin(ch.yaw-hips.yaw),Math.cos(ch.yaw-hips.yaw));
    const qc=qmul(quat([0,1,0],hips.yaw+tw),qmul(quat([1,0,0],ch.pitch||0),quat([0,0,1],ch.roll||0)));
    const q1=qmul(q0,qmul(quat([1,0,0],(ch.pitch||0)*.5),qmul(quat([0,1,0],tw*.42),quat([0,0,1],(ch.roll||0)*.42))));
+   // arms hang from the shoulder under their own weight: their target frame keeps
+   // the torso's turn and side bend but almost none of the forward lean, so a
+   // dribbler leaning over the ball does not carry both hands behind the hips
+   const qa=qmul(quat([0,1,0],hips.yaw),quat([0,0,1],(ch.roll||0)*.5));
    child(1,q1);child(2,qc);
    child(3,qmul(qc,qmul(quat([1,0,0],(hd.pitch||0)*.4),quat([0,1,0],(hd.yaw||0)*.35))));
    child(4,qmul(qc,qmul(quat([1,0,0],(hd.pitch||0)*.62),quat([0,1,0],(hd.yaw||0)*.65))));
@@ -669,12 +696,10 @@ const RIG=(()=>{
    for(const side of [-1,1]){
      const a=side<0?5:8;
      const sh=add(j[2].p,rot(qc,sub(R[a],R[2])));
-     const arm=(s.arms&&s.arms[String(side)])||{out:.13,fwd:.03,lift:.01};
-     const hand=add(sh,rot(qc,[side*(.055+(arm.out||0)),-.395+(arm.lift||0),.05+(arm.fwd||0)]));
-     const hb=add(sh,mul(sub(hand,sh),.885));
-     const el=twoBone(sh,hb,l1,l2,rot(qc,[side*.75,-.35,-.45]));
-     const kq=aim(a,a+1,sh,el,qc);aim(a+1,a+2,kq,hb,qc);
-     joint(a+2,hb,j[a+1].q);
+     const hand=add(sh,rot(qa,ARM.carriage(side,s.arms&&s.arms[String(side)])));
+     const el=twoBone(sh,hand,l1,l2,rot(qa,ARM.pole(side)));
+     const kq=aim(a,a+1,sh,el,qc);aim(a+1,a+2,kq,hand,qc);
+     joint(a+2,hand,j[a+1].q);
    }
    for(const side of [-1,1]){
      const l=side<0?11:14;
@@ -785,7 +810,8 @@ const RIG=(()=>{
      const cycles=Math.max(1,Math.round(dur/(cfg.step||1)));
      phase=u*cycles+(cfg.offset||0);
    }
-   return {key:cfg.clip,cfg,phase,loop:cfg.from===undefined&&cfg.to===undefined,feet:mocapFootW(s)};
+   return {key:cfg.clip,cfg,phase,loop:cfg.from===undefined&&cfg.to===undefined,feet:mocapFootW(s),
+     fade:Math.min(1,u/.12)*Math.min(1,(1-u)/.12)};
  }
  function mocapJoints(s,sel){
    const c=TDM_MOCAP.clips[sel.key],smp=TDM_MOCAP.sample(sel.key,sel.phase,sel.loop);
@@ -819,20 +845,34 @@ const RIG=(()=>{
    j[0].p=[j[0].p[0]+(m.j[0].p[0]-s.x)*.6*cfg.pelvis,j[0].p[1]+(m.j[0].p[1]-.80)*cfg.pelvis,j[0].p[2]+(m.j[0].p[2]-s.z)*.6*cfg.pelvis];
    // spine chain: captured deviation from the clip's mean pose, applied on top
    // of the authored lean/twist so the dribble silhouette stays intact
+   const chestP=j[2].p.slice(),chestQ=j[2].q.slice();
    for(const [i,k] of [[1,.8],[2,1],[3,.85],[4,.6]]){
      j[i].q=qslerp(j[i].q,qmul(m.delta[i],j[i].q),cfg.spine*k);
      j[i].p=add(j[A.parent[i]].p,rot(j[A.parent[i]].q,sub(R[i],R[A.parent[i]])));
    }
+   // the authored hands ride with the chest the capture just moved, otherwise the
+   // shoulder would travel out from under them and both arms would trail behind
+   const chestMove=qmul(j[2].q,qinv(chestQ));
    const l1=Math.hypot(...sub(R[6],R[5])),l2=Math.hypot(...sub(R[7],R[6]));
+   // arms: the captured swing only nudges the authored hand, along the torso's
+   // own axes and inside ARM.swing, so the hand can never leave the natural
+   // carriage (no arm thrown behind the back, no elbow folded backwards)
+   const armYaw=(s.hips&&s.hips.yaw!==undefined)?s.hips.yaw:(s.heading||0)+(s.spin||0);
+   const armFw=[Math.sin(armYaw),0,Math.cos(armYaw)],armRt=[Math.cos(armYaw),0,-Math.sin(armYaw)];
+   const qArmBase=quat([0,1,0],armYaw);
+   const [latMin,latMax,fwdMin,fwdMax,upMin,upMax]=ARM.swing;
+   const cl1=(x,a,b)=>x<a?a:(x>b?b:x);
    for(const side of [-1,1]){
-     const a=side<0?5:8,wa=cfg.arm,h=m.hand[String(side)];
+     const a=side<0?5:8,wa=cfg.arm*sel.fade,h=m.hand[String(side)];
+     const ob=add(j[2].p,rot(chestMove,sub(j[a+2].p,chestP)));
      const sh=add(j[2].p,rot(j[2].q,sub(R[a],R[2])));
-     const t=add(sh,mul(sub([0,1,2].map(n=>j[a+2].p[n]+h[n]*wa),sh),.885));
-     const el=twoBone(sh,t,l1,l2,rot(j[2].q,[side*.75,-.35,-.45]));
+     const dx=cl1(dot(h,armRt),latMin,latMax)*wa*1.6,dz=cl1(dot(h,armFw),fwdMin,fwdMax)*wa*1.6,dy=cl1(h[1],upMin,upMax)*wa*1.6;
+     const t=[ob[0]+armRt[0]*dx+armFw[0]*dz,ob[1]+dy,ob[2]+armRt[2]*dx+armFw[2]*dz];
+     const el=twoBone(sh,t,l1,l2,rot(qArmBase,ARM.pole(side)));
      const kq=qmul(from(rot(j[2].q,sub(R[a+1],R[a])),sub(el,sh)),j[2].q);
      j[a]={p:sh,q:kq};
      j[a+1]={p:el,q:qmul(from(rot(kq,sub(R[a+2],R[a+1])),sub(t,el)),kq)};
-     j[a+2]={p:t,q:qslerp(j[a+2].q,qmul(m.delta[a+2],j[a+2].q),wa*.5)};
+     j[a+2]={p:t,q:qslerp(j[a+2].q,qmul(m.delta[a+2],j[a+2].q),wa*.35)};
    }
    const fw=[Math.sin(s.heading+(s.spin||0)),0,Math.cos(s.heading+(s.spin||0))];
    for(const side of [-1,1]){
@@ -860,7 +900,13 @@ const RIG=(()=>{
  function poseLegacy(s,attacker=true){let h=s.heading+(s.spin||0),yaw=quat([0,1,0],h),co=Math.cos(h),si=Math.sin(h),hy=attacker?LAB.hipHeight(s):.8,u=s.u||0,phase=attacker?(s._t??0)*2*Math.PI*1.3:(s.phase||0),lean=s.lean||0,side0=s.foot||1,family=attacker?(families[s.move]||s.move):'idle',profile=attacker?(MOTION[s.move]||MOTION.body):[.18,.17,.08,.05,.13], envelope=attacker?Math.sin(Math.PI*u)**2:1, gait=attacker?1:Math.min(1,(s.pace||0)/1.3),P=(a,b,c)=>[s.x+a*co+c*si,b,s.z-a*si+c*co],j=Array(17),motion=TDM_MOTION.sample(s,attacker,family),md=motion.data,mw=motion.weight;
  function joint(i,p,q){j[i]={p,q};return j[i]}function child(i,q){let par=j[A.parent[i]];return joint(i,add(par.p,rot(par.q,sub(R[i],R[A.parent[i]]))),q||par.q)}function aim(i,next,pos,target,base){let local=sub(R[next],R[i]),d=sub(target,pos),q=qmul(from(rot(base,local),d),base);joint(i,pos,q);return add(pos,rot(q,local))}
  let twist=side0*profile[2]*Math.sin(2*Math.PI*u)*envelope;let dip=family==='body'?side0*.22*Math.sin(2*Math.PI*u):lean*.68;let spine=qmul(yaw,qmul(quat([0,0,1],-dip),quat([1,0,0],.12+(profile[1]-.12)*envelope+Math.abs(lean)*.15)));if(md){let target=rot(yaw,[md[24],Math.max(.72,md[25]),Math.max(-.12,Math.min(.4,md[26]))]);spine=qmul(from(rot(spine,[0,1,0]),norm(mix(rot(spine,[0,1,0]),target,.45*mw))),spine);}joint(0,P(0,hy+.025714,0),yaw);child(1,spine);child(2,qmul(spine,quat([0,1,0],twist)));child(3,qmul(yaw,quat([1,0,0],.04)));child(4,j[3].q);
- for(const side of [-1,1]){const a=side<0?5:8,l=side<0?11:14;let sh=add(j[2].p,rot(j[2].q,sub(R[a],R[2]))),armSwing=side*Math.sin(phase)*(.25+(profile[0]-.25)*envelope)*gait,elTarget=add(sh,rot(yaw,[side*(.17+Math.abs(lean)*.11),-.27,-armSwing])),el=aim(a,a+1,sh,md?mix(elTarget,add(sh,mul(rot(yaw,md.slice(side<0?0:6,side<0?3:9)),.30)),.62*mw):elTarget,yaw),handTarget=add(el,rot(yaw,[side*.035,-.12,.22+armSwing*.55]));if(md){let n=side<0?3:9;handTarget=mix(handTarget,add(el,mul(rot(yaw,md.slice(n,n+3)),.26)),.62*mw);}let hand=aim(a+1,a+2,el,handTarget,yaw);joint(a+2,hand,j[a+1].q);
+ for(const side of [-1,1]){const a=side<0?5:8,l=side<0?11:14;let sh=add(j[2].p,rot(j[2].q,sub(R[a],R[2])));
+ // the defender uses the same natural carriage as the attacker: the arm hangs
+ // close to the ribcage and only swings lightly, so no wide "wing" silhouette
+ const swing=Math.sin(phase)*(.16+(profile[0]-.16)*envelope)*gait;
+ const hand=add(sh,rot(yaw,ARM.carriage(side,{out:.05+.05*Math.abs(lean)+.04*Math.abs(Math.sin(phase)),fwd:.05+side*swing,lift:.01})));
+ const el=twoBone(sh,hand,Math.hypot(...sub(R[6],R[5])),Math.hypot(...sub(R[7],R[6])),rot(yaw,ARM.pole(side)));
+ const kq=aim(a,a+1,sh,el,yaw);aim(a+1,a+2,kq,hand,yaw);joint(a+2,hand,j[a+1].q);
  let hip=P(side*.115,hy,0),contactHeading=null,foot=P(side*.15,.075+Math.max(0,side*Math.sin(phase))*(.055+(profile[3]-.055)*envelope)*gait,side*Math.sin(phase)*(.20+(profile[4]-.20)*envelope)*gait);if(md){let n=side<0?12:15,fx=Math.max(-.25,Math.min(.25,md[n])),fz=Math.max(-.27,Math.min(.32,md[n+2])),lift=Math.max(0,Math.min(.11,(md[n+1]+.73)*.40));let blend=(motion.key==='quick'?.72:.45)*mw;foot=mix(foot,P(side*.115+fx,.075+lift,fz),blend);}if(attacker){let now=s._t??0,anchors=anchorsFor(side);
  if(family==='scissors'){let cycles=s.move==='tripleScissors'?3:s.move==='doubleScissors'?2:1,k=ease(Math.min(1,u/.65)),cycle=Math.min(cycles-1,Math.floor(k*cycles)),v=k*cycles-cycle,activeSide=cycle%2?-side0:side0;if(side===activeSide){let envelope=Math.sin(Math.PI*v);foot=mix(foot,P(side*(.10+.26*Math.sin(Math.PI*v)),.075+.15*envelope,.12+(s.move==='reverseScissors'?-.18:.28)*envelope),envelope*envelope);}}
  if(family==='double'&&side===side0)foot[1]+=.035*Math.sin(Math.PI*u);if(family==='elastico'&&side===side0)foot[1]+=.04*Math.sin(Math.PI*u);if(family==='roulette')foot[1]+=.025*envelope*Math.max(0,side*Math.sin(phase));
