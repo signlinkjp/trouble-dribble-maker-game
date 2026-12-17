@@ -7,6 +7,10 @@
 //   NODE_PATH=<playwright-core> node tools/slowmo-capture.cjs <outDir> [moves]
 //
 // Writes <outDir>/<variant>/<move>/<nnn>.png and a manifest.
+//
+// The "before" variant reads work/base_index.html; create it from the commit
+// the comparison is against, e.g.
+//   git show 78b0119:TDM/Web/index.html > work/base_index.html
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
