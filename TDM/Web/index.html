@@ -775,12 +775,18 @@ const LAB=(()=>{
     // The defender buys the feint: his weight follows the attacker's shoulder and
     // lean a beat late, and when the exit goes the other way it is already
     // committed, so he is off balance and beaten a step behind.
-    const bait=clamp((old.lean||0)*2.9,-1,1),cm=state.commit||0;
+    // the shoulder turn sells the feint as much as the lean does, so a
+    // step-over or a double touch baits him just like a body feint
+    const tw=Math.atan2(Math.sin(((old.chest&&old.chest.yaw)||0)-((old.hips&&old.hips.yaw)||0)),
+      Math.cos(((old.chest&&old.chest.yaw)||0)-((old.hips&&old.hips.yaw)||0)));
+    const bait=clamp((old.lean||0)*2.6+tw*4.0,-1,1),cm=state.commit||0;
     state.commit=cm+(bait-cm)*Math.min(1,2.6*dt);
     // the exit is a reversal of the lean he bought: that is what unbalances him
-    const nowLean=q.lean||0,beat=clamp(-(nowLean*(state.commit||0))*9,0,1);
+    const ntw=Math.atan2(Math.sin(((q.chest&&q.chest.yaw)||0)-((q.hips&&q.hips.yaw)||0)),
+      Math.cos(((q.chest&&q.chest.yaw)||0)-((q.hips&&q.hips.yaw)||0)));
+    const nowLean=(q.lean||0)*2.6+ntw*4.0,beat=clamp(-(nowLean*(state.commit||0))*5,0,1);
     state.stumble=Math.max((state.stumble||0)*Math.exp(-dt*1.9),beat);
-    tx=clamp((state.commit||0)*.95+(old.x||0)*.18,-1.6,1.6);
+    tx=clamp((state.commit||0)*1.35+(old.x||0)*.18,-1.7,1.7);
     tz=-Math.min(t*.20,.9)+state.stumble*.08;
   }
   if(mode==='close')tz=-Math.min(t*.65,1.9);
@@ -792,7 +798,7 @@ const LAB=(()=>{
   let v=Math.hypot(state.vx,state.vz),cap=Math.min(1,2.5/(v||1));state.vx*=cap;state.vz*=cap;state.x+=state.vx*dt;state.z+=state.vz*dt;
   let h=Math.atan2(q.x-state.x,q.z-state.z),diff=Math.atan2(Math.sin(h-state.heading),Math.cos(h-state.heading));state.heading+=clamp(diff,-4*dt,4*dt);state.phase+=v*dt*8;
   const stum=state.stumble||0;
-  return {...state,lean:clamp(state.vx*.13+(state.commit||0)*.62*stum,-.52,.52),stumble:stum,pace:v,move:'defense'};}
+  return {...state,lean:clamp(state.vx*.13+(state.commit||0)*.85*stum,-.6,.6),stumble:stum,pace:v,move:'defense'};}
  function build(steps,mode){
   const ev=[];let start=0;
   steps.forEach((s,i)=>{const dur=duration(s),sd=s.foot==='L'?-1:(s.foot==='A'?(i%2?-1:1):1);
@@ -1398,15 +1404,15 @@ const RIG=(()=>{
 
  function poseLegacy(s,attacker=true){const stum=attacker?0:(s.stumble||0);let h=s.heading+(s.spin||0),yaw=quat([0,1,0],h),co=Math.cos(h),si=Math.sin(h),hy=attacker?LAB.hipHeight(s):.8,u=s.u||0,phase=attacker?(s._t??0)*2*Math.PI*1.3:(s.phase||0),lean=s.lean||0,side0=s.foot||1,family=attacker?(families[s.move]||s.move):'idle',profile=attacker?(MOTION[s.move]||MOTION.body):[.18,.17,.08,.05,.13], envelope=attacker?Math.sin(Math.PI*u)**2:1, gait=attacker?1:Math.min(1,(s.pace||0)/1.3),P=(a,b,c)=>[s.x+a*co+c*si,b,s.z-a*si+c*co],j=Array(17),motion=TDM_MOTION.sample(s,attacker,family),md=motion.data,mw=motion.weight;
  function joint(i,p,q){j[i]={p,q};return j[i]}function child(i,q){let par=j[A.parent[i]];return joint(i,add(par.p,rot(par.q,sub(R[i],R[A.parent[i]]))),q||par.q)}function aim(i,next,pos,target,base){let local=sub(R[next],R[i]),d=sub(target,pos),q=qmul(from(rot(base,local),d),base);joint(i,pos,q);return add(pos,rot(q,local))}
- let twist=side0*profile[2]*Math.sin(2*Math.PI*u)*envelope;let dip=family==='body'?side0*.22*Math.sin(2*Math.PI*u):lean*.68;dip+=stum*.34*(lean>=0?1:-1);let spine=qmul(yaw,qmul(quat([0,0,1],-dip),quat([1,0,0],.12+(profile[1]-.12)*envelope+Math.abs(lean)*.15)));if(md){let target=rot(yaw,[md[24],Math.max(.72,md[25]),Math.max(-.12,Math.min(.4,md[26]))]);spine=qmul(from(rot(spine,[0,1,0]),norm(mix(rot(spine,[0,1,0]),target,.45*mw))),spine);}joint(0,P(0,hy+.025714-stum*.07,0),yaw);child(1,spine);child(2,qmul(spine,quat([0,1,0],twist)));child(3,qmul(yaw,quat([1,0,0],.04)));child(4,j[3].q);
+ let twist=side0*profile[2]*Math.sin(2*Math.PI*u)*envelope;let dip=family==='body'?side0*.22*Math.sin(2*Math.PI*u):lean*.68;dip+=stum*.55*(lean>=0?1:-1);let spine=qmul(yaw,qmul(quat([0,0,1],-dip),quat([1,0,0],.12+(profile[1]-.12)*envelope+Math.abs(lean)*.15)));if(md){let target=rot(yaw,[md[24],Math.max(.72,md[25]),Math.max(-.12,Math.min(.4,md[26]))]);spine=qmul(from(rot(spine,[0,1,0]),norm(mix(rot(spine,[0,1,0]),target,.45*mw))),spine);}joint(0,P(0,hy+.025714-stum*.10,0),yaw);child(1,spine);child(2,qmul(spine,quat([0,1,0],twist)));child(3,qmul(yaw,quat([1,0,0],.04)));child(4,j[3].q);
  for(const side of [-1,1]){const a=side<0?5:8,l=side<0?11:14;let sh=add(j[2].p,rot(j[2].q,sub(R[a],R[2])));
  // the defender uses the same natural carriage as the attacker: the arm hangs
  // close to the ribcage and only swings lightly, so no wide "wing" silhouette
  const swing=Math.sin(phase)*(.16+(profile[0]-.16)*envelope)*gait;
- const hand=add(sh,rot(yaw,ARM.carriage(side,{out:.05+.05*Math.abs(lean)+.04*Math.abs(Math.sin(phase))+stum*.24,fwd:.05+side*swing,lift:.01})));
+ const hand=add(sh,rot(yaw,ARM.carriage(side,{out:.05+.05*Math.abs(lean)+.04*Math.abs(Math.sin(phase))+stum*.34,fwd:.05+side*swing,lift:.01})));
  const el=twoBone(sh,hand,Math.hypot(...sub(R[6],R[5])),Math.hypot(...sub(R[7],R[6])),rot(yaw,ARM.pole(side)));
  const kq=aim(a,a+1,sh,el,yaw);aim(a+1,a+2,kq,hand,yaw);joint(a+2,hand,j[a+1].q);
- let hip=P(side*.115,hy,0),contactHeading=null,foot=P(side*.15,.075+Math.max(0,side*Math.sin(phase))*(.055+(profile[3]-.055)*envelope)*gait,side*Math.sin(phase)*(.20+(profile[4]-.20)*envelope)*gait);if(md){let n=side<0?12:15,fx=Math.max(-.25,Math.min(.25,md[n])),fz=Math.max(-.27,Math.min(.32,md[n+2])),lift=Math.max(0,Math.min(.11,(md[n+1]+.73)*.40));let blend=(motion.key==='quick'?.72:.45)*mw;foot=mix(foot,P(side*.115+fx,.075+lift,fz),blend);}const cst=stum*Math.max(0,side*(lean>=0?1:-1));foot[0]+=side*cst*.10;foot[1]+=cst*.03;if(attacker){let now=s._t??0,anchors=anchorsFor(side);
+ let hip=P(side*.115,hy,0),contactHeading=null,foot=P(side*.15,.075+Math.max(0,side*Math.sin(phase))*(.055+(profile[3]-.055)*envelope)*gait,side*Math.sin(phase)*(.20+(profile[4]-.20)*envelope)*gait);if(md){let n=side<0?12:15,fx=Math.max(-.25,Math.min(.25,md[n])),fz=Math.max(-.27,Math.min(.32,md[n+2])),lift=Math.max(0,Math.min(.11,(md[n+1]+.73)*.40));let blend=(motion.key==='quick'?.72:.45)*mw;foot=mix(foot,P(side*.115+fx,.075+lift,fz),blend);}const cst=stum*Math.max(0,side*(lean>=0?1:-1));foot[0]+=side*cst*.16;foot[1]+=cst*.035;if(attacker){let now=s._t??0,anchors=anchorsFor(side);
  if(family==='scissors'){let cycles=s.move==='tripleScissors'?3:s.move==='doubleScissors'?2:1,k=ease(Math.min(1,u/.65)),cycle=Math.min(cycles-1,Math.floor(k*cycles)),v=k*cycles-cycle,activeSide=cycle%2?-side0:side0;if(side===activeSide){let envelope=Math.sin(Math.PI*v);foot=mix(foot,P(side*(.10+.26*Math.sin(Math.PI*v)),.075+.15*envelope,.12+(s.move==='reverseScissors'?-.18:.28)*envelope),envelope*envelope);}}
  if(family==='double'&&side===side0)foot[1]+=.035*Math.sin(Math.PI*u);if(family==='elastico'&&side===side0)foot[1]+=.04*Math.sin(Math.PI*u);if(family==='roulette')foot[1]+=.025*envelope*Math.max(0,side*Math.sin(phase));
  let before=anchors.filter(a=>a.t<=now).at(-1),after=anchors.find(a=>a.t>=now);const angleDiff=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
