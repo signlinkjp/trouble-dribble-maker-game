@@ -1,0 +1,49 @@
+{
+  "page": "file:///workspace/work/trouble-dribble-maker-game/TDM/Web/index.html?tdmtest",
+  "renderer": "webgl",
+  "moves": 50,
+  "feet": [
+    "R",
+    "L",
+    "A"
+  ],
+  "dirs": [
+    "forward",
+    "right",
+    "back"
+  ],
+  "poses": 58770,
+  "nonFinite": 0,
+  "worstSurfaceErrorMm": 20.6,
+  "worstMove": "roulette/R/forward",
+  "problems": [],
+  "mixed": {
+    "frames": 2953,
+    "finite": true,
+    "misses": 0,
+    "attempts": 36
+  },
+  "contacts": 0,
+  "shots": [
+    "/workspace/tmp-dm-v4/motion-final/scissors-1.png",
+    "/workspace/tmp-dm-v4/motion-final/scissors-2.png",
+    "/workspace/tmp-dm-v4/motion-final/scissors-3.png",
+    "/workspace/tmp-dm-v4/motion-final/elastico-1.png",
+    "/workspace/tmp-dm-v4/motion-final/elastico-2.png",
+    "/workspace/tmp-dm-v4/motion-final/elastico-3.png",
+    "/workspace/tmp-dm-v4/motion-final/roulette-1.png",
+    "/workspace/tmp-dm-v4/motion-final/roulette-2.png",
+    "/workspace/tmp-dm-v4/motion-final/roulette-3.png",
+    "/workspace/tmp-dm-v4/motion-final/cruyff-1.png",
+    "/workspace/tmp-dm-v4/motion-final/cruyff-2.png",
+    "/workspace/tmp-dm-v4/motion-final/cruyff-3.png",
+    "/workspace/tmp-dm-v4/motion-final/pull-1.png",
+    "/workspace/tmp-dm-v4/motion-final/pull-2.png",
+    "/workspace/tmp-dm-v4/motion-final/pull-3.png",
+    "/workspace/tmp-dm-v4/motion-final/burst-1.png",
+    "/workspace/tmp-dm-v4/motion-final/burst-2.png",
+    "/workspace/tmp-dm-v4/motion-final/burst-3.png"
+  ],
+  "errors": [],
+  "pass": true
+}

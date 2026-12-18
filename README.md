@@ -29,6 +29,7 @@
   `TDM_MOCAP`（17関節の方向クリップ）へ変換するスクリプトと再生成手順
 - `tools/clip-import.cjs` — **外部モーションの受け皿**。`.bvh` / `.glb` / `.gltf` を `TDM_MOCAP` 形式へ変換（手順は `docs/motion-import.md`）
 - `tools/guide-preview.cjs` — ガイド（足跡・矢印・接触）・関節・DF リアクション・コーンの実描画プレビュー
+- `tools/v4-preview.cjs` — No.001-N 試作のプレビュー生成（代表 4 技の 1.0x / 0.25x MP4・静止画・コンタクトシート）
 - `docs/moves-technique.md` — 50技の実技（足の運び・体重移動・上体・腕）の整理と実装箇所
 - `docs/mocap-credits.md` — モーション素材の出典・ライセンス（アプリ内の設定にも表示）
 - `docs/ios-testflight.yml` — GitHub Actions の TestFlight ワークフロー。`.github/workflows/ios-testflight.yml` へコピーして使う
@@ -222,6 +223,72 @@ node tools/slowmo-capture.cjs <出力先> double,scissors,elastico,roulette,body
   既に No.001-K でキック 1 本を使用済み。
 - Mixamo（Adobe）・Move.ai・DeepMotion・Plask はアカウント／有料枠が必要で、
   ここから自動取得はできない。書き出したファイルは上記の変換口で受け取れる。
+
+## No.001-N 試作（2026-12-18・ブランチ `feat/mocap-real-prototype`）— 外部CMUモーション4技＋スタジオ表示
+
+参考動画（MESSI デモ）のような「人間らしい重心移動・腕バランス」と「白いグリッド床＋
+くっきりした影」を、代表 4 技（`scissors` / `elastico` / `double` / `roulette`）で先行試作した
+ブランチです。本番ブランチ（`feat/mocap-base`）と TestFlight（Build 108）はまだ触っていません。
+
+### 1. 外部モーション（CMU Mocap・無料／商用可）のハイブリッド適用
+
+CMU Motion Capture Database（`free for all uses`・ログイン不要）から、サッカーのドリブルに
+近い身体の使い方をする subject 78「バスケットボールのムーブメント」（cgspeed の BVH 変換版、
+GitHub ミラー `konyshevgmbh/cmu-mocap`）を取得し、`tools/bvh2tdm.py` で `TDM_MOCAP` 形式
+（17 関節の方向クリップ）へ変換して `TDM_MOCAP` に内蔵しました。
+
+| 技 | クリップ key | CMU ファイル | 内容 | 参照区間 |
+| --- | --- | --- | --- | --- |
+| シザース `scissors` | `feintL` | `78_20.bvh` FeintLeftMoveRight | 左へフェイント→右へ抜ける | 0.02–0.66 |
+| エラシコ `elastico` | `tightR` | `78_09.bvh` RunningTighterLeft | 走りながらのタイトな切り返し | 0.00–0.65 |
+| ダブルタッチ `double` | `driveLR` | `78_34.bvh` LeftDrive (right then left) | 右→左と踏み替える 2 歩ドライブ | 0.36–0.78 |
+| ルーレット `roulette` | `spinR` | `78_17.bvh` OffensiveMoveSpinRight | 360° スピンしながらのドライブ | 0.02–0.99 |
+
+- 使い方は既存 No.001-K のハイブリッドのまま：**ボール軌道ファースト＋足先接触 IK（`CH`）が
+  接地とボール接触を所有**し、その上に CMU の実データを「平均姿勢からの差分」として重ねます
+  （骨盤の揺れ・沈み、脊柱の傾き／捻り、肩の動き、腕の振り、遊脚の運び）。
+- 4 技専用の重みは `RIG` 内の `MOCAP_V4`。`RIG.setMocapV4(false)`（テスト API では
+  `__TDM_TEST.setMocapV4(false)`）で従来の内蔵クリップ（`MCFAM`）に戻して A/B 比較できます。
+  外部クリップの読み込み（`EXT`）は従来どおり優先します。
+- 外部 BVH の生データは同梱せず、変換後の方向クリップのみを埋め込んでいます（従来と同じ方針）。
+- `tools/bvh2tdm.py` に `--sway` を追加：1 回きりの外部クリップは線形デトレンド後に生じる
+  大きな横方向の残差（移動そのもの）を捨て、骨盤の「揺れ・沈み」だけを残すため、0.8 秒の
+  移動平均を引いて ±0.14 にクランプします。アプリ側でも `mocapJoints` で腰の横揺れを
+  ±0.16 に、`mocapApply` で腰の縦移動を −0.06〜+0.035 m に制限しています。
+
+### 2. 見た目：スタジオ表示（白グリッド床＋くっきり影）
+
+- スタジオのチェックボックス「スタジオ表示（白グリッド床・くっきり影）」で切り替え
+  （既定 ON：`cfg.studio`。OFF で従来の芝生の見た目に戻ります）。テスト API は
+  `__TDM_TEST.setStudio(false)`。
+- 床：明るいライトグレーの平らな床に、ワールド座標のグリッド（0.5 m 細線・2 m 主線）を
+  フラグメントシェーダでアンチエイリアス描画（`kind=5`）。遠方はフェード。
+- 影：`kind=6` のソフトエッジ楕円（アルファ合成）を WebGL 内で描画。
+  - ボールの真下：濃く・くっきり（半径 0.114 m）
+  - 両足の真下：足首の向きに合わせた楕円。足が上がるほど薄く・大きく（接地感）
+  - 体の下：薄いアンビエント（0.24）
+- 3D ガイド（足跡・矢印・接触）はスタジオでは `kind=7`（ベタ塗り）で描画。
+- カメラ：スタジオでは既定の Rear を少し低い 3/4（仰角 .36）＋やや寄りに変更し、
+  再生中はカメラ中心を指数的に追従（`camEase`）。
+
+### 3. 滑らかさの修正（既存の継ぎ目・スナップ）
+
+- 両足が同時に接地している瞬間、足の高さの浮動小数比較で「軸足」が入れ替わり、腰が最大
+  40 cm 横へ飛ぶことがありました（`CH.make` と `MECH.apply` の `plant`）。足の高さに応じた
+  連続ウェイト（接地中は低い足、両足が浮くと中間点）に変更しました。
+- `CH.stepover` の足回しアーチで、最初の弧キー `w(.14)` が直前のキーから 12 ms しか
+  離れておらず足が 1 フレームで 24 cm 飛んでいたため、`w(.28)` に広げました。
+- 効果：4 技の 120 fps 姿勢で体幹・頭の 1 フレームの飛び（>9 cm）は 0 件。残るのは
+  遊脚と腕の素早い振り（最大 15.9 cm/1/120 秒）だけです。
+
+### 4. プレビューと検証（2026-12-18）
+
+- 比較動画・静止画：`downloads/dribble-maker-v4-preview/`（`tools/v4-preview.cjs` で生成）
+  - `<move>_1.0x.mp4` / `<move>_0.25x.mp4`（30 fps・800×520・H.264）
+  - `still_<move>_1..4_*.png`（u=0.15/0.35/0.60/0.85）・`sheet_<move>.jpg`・`preview.json`
+  - `combo_1.0x.mp4`：4 技をつないだ連続再生（継ぎ目の確認用）
+- 回帰テスト：`docs/verification-mocap-v4-browser.json`（`pass: true`）
+- WebGL モーション検査：`docs/verification-mocap-v4-motion.json`（58,770 ポーズ有限・接触失敗 0）
 
 ## ブラウザ回帰テスト
 

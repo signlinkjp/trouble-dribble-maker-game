@@ -29,4 +29,16 @@ python3 "$HERE/bvh2tdm.py" "$SRC/006_06_13.bvh" "$OUT/turn.json" --key turn \
 # soccer kick: wind-up -> strike -> follow-through
 python3 "$HERE/bvh2tdm.py" "$SRC/010_10_01.bvh" "$OUT/kick.json" --key kick \
   --start 4.0 --dur 1.7
+
+# No.001-N (feat/mocap-real-prototype): CMU subject 78 basketball movement patterns,
+# one one-shot clip per showcase family. --sway keeps only the short-period hip
+# sway/bob (a one-shot clip's slow lateral travel is not pelvis sway).
+python3 "$HERE/bvh2tdm.py" "$SRC/078_78_20.bvh" "$OUT/feintL.json" --key feintL \
+  --start 0 --dur 1.92 --fps 30 --sway
+python3 "$HERE/bvh2tdm.py" "$SRC/078_78_09.bvh" "$OUT/tightR.json" --key tightR \
+  --start 0 --dur 1.27 --fps 30 --sway
+python3 "$HERE/bvh2tdm.py" "$SRC/078_78_34.bvh" "$OUT/driveLR.json" --key driveLR \
+  --start 0 --dur 2.0 --fps 30 --sway
+python3 "$HERE/bvh2tdm.py" "$SRC/078_78_17.bvh" "$OUT/spinR.json" --key spinR \
+  --start 0 --dur 1.5 --fps 30 --sway
 echo "clips written to $OUT"

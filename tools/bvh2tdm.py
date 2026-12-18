@@ -132,6 +132,7 @@ def main():
     inplace = True
     seam = None
     blend = 0
+    sway = False
     k = 0
     while k < len(args):
         a = args[k]
@@ -155,6 +156,8 @@ def main():
             seam = [float(x) for x in args[k + 1].split(',')]; k += 2
         elif a == '--blend':
             blend = int(args[k + 1]); k += 2
+        elif a == '--sway':
+            sway = True; k += 1
         else:
             raise SystemExit('bad arg ' + a)
 
@@ -263,6 +266,18 @@ def main():
                 dirs[j0, n_i * 3:n_i * 3 + 3] = v / nv if nv > 1e-9 else a0
             hp[j0] = hp[j0] * (1 - w) + hp[j1] * w
 
+    if sway:
+        # No.001-N: one-shot clips (feint, drive, spin) carry a large slow
+        # lateral excursion after the linear detrend; the studio only uses the
+        # hip channel as pelvis sway, so keep just the short-period component:
+        # subtract a centred moving average (~0.8 s) and clamp to +-0.14 hip heights.
+        kw = max(3, int(round(0.8 * fps_out)) | 1)
+        for c in (0, 2):
+            v = hp[:, c]
+            padk = kw // 2
+            vp = np.concatenate([np.repeat(v[:1], padk), v, np.repeat(v[-1:], padk)])
+            sm = np.convolve(vp, np.ones(kw) / kw, mode='valid')
+            hp[:, c] = np.clip(v - sm, -0.14, 0.14)
     if mirror:
         d2 = np.zeros_like(dirs)
         for n_i, other in MIRROR.items():

@@ -37,3 +37,20 @@ Kimodo / Move.ai / DeepMotion / Mixamo 等で書き出した `.glb` / `.bvh` は
 （サッカーはキックのみ、使用済み）、Mixamo・Move.ai・DeepMotion・Plask は
 アカウントまたは有料枠が必要です。素材を足す場合は、出典・ライセンス・再配布可否を
 ここに追記し、設定画面のクレジットも更新してください。
+
+## No.001-N 試作（2026-12-18）で追加した CMU クリップ
+
+同じ CMU Motion Capture Database（`free for all uses`、クレジット不要・商用可）の
+subject 78「Basketball movement patterns」から、身体の使い方（フェイント・切り返し・
+ドライブ・スピン）がサッカーのドリブルに近いものを 4 本選び、`TDM_MOCAP` へ変換して
+内蔵しました（BVH は cgspeed の変換版 `cgspeed.com` を GitHub ミラー
+`konyshevgmbh/cmu-mocap` から取得。生 BVH は同梱せず、変換後の方向クリップのみ）。
+
+| key | CMU ファイル | モーション名 | 使う技 |
+| --- | --- | --- | --- |
+| `feintL` | `078_78_20.bvh` | FeintLeftMoveRight | シザース（`scissors` 系） |
+| `tightR` | `078_78_09.bvh` | RunningTighterLeft | エラシコ（`elastico` 系） |
+| `driveLR` | `078_78_34.bvh` | LeftDrive (right then left) | ダブルタッチ（`double` 系） |
+| `spinR` | `078_78_17.bvh` | OffensiveMoveSpinRight | マルセイユルーレット（`roulette` 系） |
+
+変換コマンドは `tools/build-mocap-clips.sh` の末尾（No.001-N）に記載。
