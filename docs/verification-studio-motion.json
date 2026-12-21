@@ -1,0 +1,49 @@
+{
+  "page": "file:///workspace/repo-dm/TDM/Web/index.html?tdmtest",
+  "renderer": "webgl",
+  "moves": 50,
+  "feet": [
+    "R",
+    "L",
+    "A"
+  ],
+  "dirs": [
+    "forward",
+    "right",
+    "back"
+  ],
+  "poses": 58770,
+  "nonFinite": 0,
+  "worstSurfaceErrorMm": 16.4,
+  "worstMove": "roulette/R/right",
+  "problems": [],
+  "mixed": {
+    "frames": 2953,
+    "finite": true,
+    "misses": 0,
+    "attempts": 36
+  },
+  "contacts": 0,
+  "shots": [
+    "/workspace/dm-work/final-motion/scissors-1.png",
+    "/workspace/dm-work/final-motion/scissors-2.png",
+    "/workspace/dm-work/final-motion/scissors-3.png",
+    "/workspace/dm-work/final-motion/elastico-1.png",
+    "/workspace/dm-work/final-motion/elastico-2.png",
+    "/workspace/dm-work/final-motion/elastico-3.png",
+    "/workspace/dm-work/final-motion/roulette-1.png",
+    "/workspace/dm-work/final-motion/roulette-2.png",
+    "/workspace/dm-work/final-motion/roulette-3.png",
+    "/workspace/dm-work/final-motion/cruyff-1.png",
+    "/workspace/dm-work/final-motion/cruyff-2.png",
+    "/workspace/dm-work/final-motion/cruyff-3.png",
+    "/workspace/dm-work/final-motion/pull-1.png",
+    "/workspace/dm-work/final-motion/pull-2.png",
+    "/workspace/dm-work/final-motion/pull-3.png",
+    "/workspace/dm-work/final-motion/burst-1.png",
+    "/workspace/dm-work/final-motion/burst-2.png",
+    "/workspace/dm-work/final-motion/burst-3.png"
+  ],
+  "errors": [],
+  "pass": true
+}
