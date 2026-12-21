@@ -1,9 +1,10 @@
 {
   "tool": "tools/boundary-audit.cjs",
-  "sequence": "全50技を forward / foot R / pace 1 で連結（6,482 フレーム）",
+  "sequence": "全50技を forward / foot R / pace 1 で連結",
+  "frames": 6482,
   "misses": 0,
-  "maxBoundaryJumpMetresPerFrame": 0.011,
-  "boundaryNote": "境界ジャンプ最大 11mm（double 開始）。修正前は halfTurn→insideHook で 243mm、quarterTurn→soleTurn で 144mm の飛びがあった。",
-  "maxInteriorFootStepMetresPerFrame": 0.158,
+  "maxBoundaryJumpMetresPerFrame": 0.034,
+  "maxBallJumpAtBoundaryMetresPerFrame": 0.004,
+  "maxInteriorFootStepMetresPerFrame": 0.154,
   "pass": true
 }

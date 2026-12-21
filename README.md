@@ -30,8 +30,9 @@
 - `tools/clip-import.cjs` — **外部モーションの受け皿**。`.bvh` / `.glb` / `.gltf` を `TDM_MOCAP` 形式へ変換（手順は `docs/motion-import.md`）
 - `tools/guide-preview.cjs` — ガイド（足跡・矢印・接触）・関節・DF リアクション・コーンの実描画プレビュー
 - `tools/v4-preview.cjs` — No.001-N 試作のプレビュー生成（代表 4 技の 1.0x / 0.25x MP4・静止画・コンタクトシート）
-- `tools/studio-audit.cjs` — No.001-O/P 全50技の数値監査（足・腰・腕・接触・両足浮き）
-- `tools/studio-preview.cjs` — No.001-O/P スタジオUI・表示モード・視点・代表4技動画・UI操作デモの一括生成
+- `tools/studio-audit.cjs` — No.001-O/P/Q 全50技の数値監査（足・腰・腕・接触・両足浮き・全フレーム密着）
+- `tools/studio-preview.cjs` — No.001-O/P/Q スタジオUI・表示モード・視点・代表4技動画・UI操作デモの一括生成（`ONLY=canvas,videos,ui,demo` で部分実行・`preview.json` へマージ）
+- `tools/boundary-audit.cjs` — 全50技を連結再生したときの技のつなぎ目ジャンプ監査（PASS 判定つき）
 - `docs/moves-technique.md` — 50技の実技（足の運び・体重移動・上体・腕）の整理と実装箇所
 - `docs/mocap-credits.md` — モーション素材の出典・ライセンス（アプリ内の設定にも表示）
 - `docs/ios-testflight.yml` — GitHub Actions の TestFlight ワークフロー。`.github/workflows/ios-testflight.yml` へコピーして使う
@@ -291,6 +292,58 @@ GitHub ミラー `konyshevgmbh/cmu-mocap`）を取得し、`tools/bvh2tdm.py` �
   - `combo_1.0x.mp4`：4 技をつないだ連続再生（継ぎ目の確認用）
 - 回帰テスト：`docs/verification-mocap-v4-browser.json`（`pass: true`）
 - WebGL モーション検査：`docs/verification-mocap-v4-motion.json`（58,770 ポーズ有限・接触失敗 0）
+
+## No.001-Q ボール密着＆滑らかカメラ・UI（2026-12-21・同ブランチ `feat/studio-pro-quality`）
+
+トモアキさんの動画フィードバック「まだボールが離れて違和感ありますよ／見た目のUIをなめらかに、違和感ないボール捌きに」への改修。
+`main` と TestFlight は触っていません（バージョン表記は `No.001-Q`）。
+
+### 1. 違和感ゼロの「吸い付くボール捌き」（全50技・`CH` モジュール改修）
+
+- **定位置リード `LEAD = 0.29m`**：ボールの定位置を根元から 29cm（つま先のすぐ前）へ寄せ、全ジェネレータの押し出しピークも `LEAD+0.03〜0.11` に縮小。
+- **接触前の静止ホールド（`ballCurve`）**：打撃コンタクト（`drag` でない接触）の前 90ms〜後 35ms、ボールを接触位置に固定。
+  事前キーも `c-0.12` で静止させる規約にし、**足が当たる前にボールが先行移動しない**（直前 55ms の移動量 最大 18mm）。
+- **足裏系の密着**：`Tk(part)` キーを `hold()` で 20ms 延長し、ドラッグ区間は前後の `Tk` 間に現在のボール位置を再評価して靴底がボールに吸い付く。
+  ルーレット／足裏ターン（`spin()`）は**選手＋ボールを軸足まわりに剛体回転（`orbitPivot`）**する方式に全面書き換え。
+  ボールは常に足元（骨盤から最大 0.34m）にあり、2回目のソール接触まで靴底がボール頂点に乗り続ける。ターン後は `posSpin` を次ステップへ持ち越す。
+- **跨ぎ系（シザース/ダブル/トリプル/リバース）**：ボールはその場で静止し、跨ぐ足の靴がボールの真上を最小 6cm・真上クリアランス 6〜11cm で通過。
+  複数ループ間はボールの上を越えて戻る弧にし、すり抜け・貫通なし。
+- **タッチ系（ダブルタッチ・エラシコ・イン/アウト・フック・バースト・プッシュラン）**：キーの並びを「押し出しピーク → 接触前 `c-0.12` で静止 → 接触 → 押し出し」に統一。
+  `fwd` 未指定でルート移動とボール軌道がずれていた `vturn` / `cruyff` / `hook` を修正。
+- **連続再生のつなぎ**：`authoredSample` の向き引き継ぎを累積（`yawAcc`）にし、スピン後の技でもスタンスが連続（50技連結の境界ジャンプ最大 34mm）。
+  `LAB` は `drag` 接触を 1 フレームだけ保持（回転中に足を古い位置へ引っ張らない）。
+
+### 2. 滑らかなカメラ・UI
+
+- **デフォルト視点**：「斜め」を **斜め前**（`a = π×0.73`・`e = 0.30`）に。カメラを選手の前側寄りに置き、骨盤にボール側 20% を混ぜて追従、スケールを拡大（スタジオ `min(300, 640/duelW)`）。
+- **カメラ補間**：`draw()` に指数イージング（再生中 τ=0.08s／停止中 τ=0.15s、角度は最短経路）を入れ、視点切替・フェーズジャンプ・シーク・再生ループ・技切替のすべてでカメラが滑らかに移動（`tick()` は `camSettling` 中も描画）。
+- **UIトランジション**：ボタン／視点セグメント／フェーズチップの色・押し込み（`:active scale(.96)`）・アクティブ時の浮き上がりを CSS transition に。
+  シークバーは太トラック＋アクセント色の進捗グラデーション（`--p`）＋白丸サム（操作中 1.16 倍）。
+- `tools/studio-preview.cjs` の撮影カメラも斜め前（`CAM = {a: π×0.73, e: 0.30, scale: 224, lift: 0.70}`）に統一し、視点切替後の待ち時間を延長。
+
+### 3. 新しい全フレーム密着監査（`tools/studio-audit.cjs`）
+
+全 1/120 秒フレームで次を数値監査（しきい値は `TH` に定義）：
+
+| 指標 | 内容 | 最悪値 | しきい値 |
+|---|---|---|---|
+| `ballHipMax` | 全フレームのボール–骨盤最大距離 | 0.63m | ≤ 0.70 |
+| `ballFootMax` | 全フレームのボール–最寄り足首最大距離 | 0.61m | ≤ 0.70 |
+| `dragHipMax` | 足裏ドラッグ区間（`drag` 付き連続ソール接触）のボール–骨盤距離 | 0.34m | ≤ 0.35 |
+| `dragSoleGapMm` | 同区間の靴裏面–ボール表面の浮き/めり込み | 4.3mm | ≤ 25 |
+| `preStrikeMm` | 打撃コンタクト前 55ms のボール移動量 | 18.0mm | ≤ 25 |
+| `crossGapMm` | シザース系で跨ぐ靴とボールの最小隙間 | 57.4–63.9mm | 45–130 |
+| `crossAboveMm` | ボール真上通過時のクリアランス | 74–109mm | 40–130 |
+
+結果（`docs/verification-studio-audit.json`・`docs/move-audit-studio.md`）：
+1,200 組合せ・156,720 フレーム・接触 1,872/1,872 成立・最大表面誤差 1.46mm・両足浮き 0・flags 0 — **STUDIO AUDIT PASS**。
+
+### 4. 検証と確認物
+
+- 回帰テスト：`docs/verification-studio-browser.json`（pass: true・footer `T-maks / Version 0.9.0 / No.001-Q`）
+- WebGL モーション検査：`docs/verification-studio-motion.json`（50技×3足×3方向・mixed 2,953 フレーム misses 0・pass: true）
+- 境界監査：`docs/verification-studio-boundary.json`（50技連結・misses 0・境界最大 0.034m/1コマ・pass: true）
+- 静止画・動画：`downloads/dribble-maker-pro/` を斜め前カメラで再生成（`scissors` / `roulette` / `double` / `elastico` の 1.0x・0.25x・sheet、`ui_demo.mp4`、UI・視点シート）
 
 ## No.001-O/P スタジオ総合改修（2026-12-21・ブランチ `feat/studio-pro-quality`）
 

@@ -40,5 +40,15 @@ const CHROME = process.env.CHROME_PATH || '/workspace/.cache/ms-playwright/chrom
   out.bounds.forEach(b => console.log(`  t=${b.t} step${b.idx} L=${b.dL.toFixed(3)} R=${b.dR.toFixed(3)} ball=${b.dB.toFixed(3)}`));
   console.log('worst per-frame foot travel:');
   out.worst.forEach(b => console.log(`  t=${b.t} step${b.idx} L=${b.dL.toFixed(3)} R=${b.dR.toFixed(3)} ball=${b.dB.toFixed(3)}`));
+  // pass / review: a step boundary must not pop more than 5 cm in one 1/120 s frame
+  const maxBoundary = out.bounds.reduce((m, b) => Math.max(m, b.dL, b.dR), 0);
+  const maxInterior = out.worst.reduce((m, b) => Math.max(m, b.dL, b.dR), 0);
+  const maxBallBoundary = out.bounds.reduce((m, b) => Math.max(m, b.dB), 0);
+  const pass = out.misses === 0 && maxBoundary <= 0.05;
+  const summary = { tool: 'tools/boundary-audit.cjs', sequence: '全50技を forward / foot R / pace 1 で連結', frames: out.frames, misses: out.misses,
+    maxBoundaryJumpMetresPerFrame: +maxBoundary.toFixed(3), maxBallJumpAtBoundaryMetresPerFrame: +maxBallBoundary.toFixed(3), maxInteriorFootStepMetresPerFrame: +maxInterior.toFixed(3), pass };
+  console.log('max boundary jump (m/frame)', maxBoundary.toFixed(3), '/ max interior foot step', maxInterior.toFixed(3), '/ ball boundary', maxBallBoundary.toFixed(3));
+  if (process.argv[2]) { require('fs').writeFileSync(process.argv[2], JSON.stringify(summary, null, 2)); console.log('wrote', process.argv[2]); }
+  console.log(pass ? 'BOUNDARY AUDIT PASS' : 'BOUNDARY AUDIT REVIEW');
   await browser.close();
 })();

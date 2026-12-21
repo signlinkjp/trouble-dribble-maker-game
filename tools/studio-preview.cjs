@@ -26,8 +26,12 @@ const CHROME = process.env.CHROME_PATH || '/workspace/.cache/ms-playwright/chrom
 const OUT = process.argv[2] || path.join(ROOT, 'shots-studio');
 const MOVES = (process.argv[3] || 'scissors,elastico,roulette,double').split(',');
 const FPS = 30;
-const CAM = { a: 0.32, e: 0.34, scale: 168, lift: 0.76 };
+// Front three-quarter camera (matches the app's default '斜め' view): camera in
+// front of the player, off to the side, close enough that the player and the
+// ball at the feet fill the frame.
+const CAM = { a: Math.PI * 0.73, e: 0.30, scale: 224, lift: 0.70 };
 const STILLS = [0.12, 0.32, 0.55, 0.82];
+const STILLS_BY_MOVE = { roulette: [0.08, 0.30, 0.55, 0.88], soleTurn: [0.08, 0.30, 0.55, 0.88], halfTurn: [0.08, 0.34, 0.58, 0.86], quarterTurn: [0.08, 0.34, 0.58, 0.86] };
 const MIN_PNG = 40000;
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -37,8 +41,8 @@ function smoothFollow(samples, tau) {
   const out = []; let x = null, z = null;
   for (const s of samples) {
     const h = (s.heading || 0) + (s.spin || 0) * 0.35;
-    const tx = s.x + Math.sin(h) * 0.42 + (s.ballX - s.x) * 0.22;
-    const tz = s.z + Math.cos(h) * 0.42 + (s.ballZ - s.z) * 0.22;
+    const tx = s.x + (s.ballX - s.x) * 0.20;
+    const tz = s.z + (s.ballZ - s.z) * 0.20;
     if (x === null) { x = tx; z = tz; }
     else { const k = 1 - Math.exp(-(s.t - s.pt) / tau); x += (tx - x) * k; z += (tz - z) * k; }
     out.push({ t: s.t, x, z });
@@ -52,6 +56,12 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
   let browser = await chromium.launch(LAUNCH);
   const errors = [];
   const report = { page: PAGE, generatedAt: new Date().toISOString(), files: [], moves: {}, errors };
+  // ONLY=canvas,videos,ui,demo can run a subset (keeps each run inside the tool
+  // time limit); a partial run merges into the existing preview.json manifest.
+  const ONLY = (process.env.ONLY || 'canvas,videos,ui,demo').split(',').map(s => s.trim());
+  if (ONLY.length < 4) {
+    try { const prev = JSON.parse(fs.readFileSync(path.join(OUT, 'preview.json'), 'utf8')); Object.assign(report, prev, { generatedAt: new Date().toISOString(), errors }); } catch (e) {}
+  }
 
   // ------------------------------------------------------------------ canvas page
   async function openCanvas(lang = 'ja', font = 16, mode = 'kit') {
@@ -76,7 +86,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     x.setDraft({ ...o, steps: [{ move: m, dir: 'forward', foot: 'R', pace: 1 }], defense: (extra && extra.defense) || 'none' });
   }, [m, extra || null]);
 
-  {
+  if (ONLY.includes('canvas')) {
     const { ctx, page } = await openCanvas('ja', 16, 'kit');
     await setMove(page, 'scissors');
     const T = await page.evaluate(() => window.__TDM_TEST.LAB.get().frames.length / 120);
@@ -84,7 +94,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     // display modes
     for (const m of ['kit', 'mannequin', 'skeleton', 'stick']) {
       await page.evaluate(([m, t]) => { const x = window.__TDM_TEST; x.setMode(m); x.setView('diag'); x.setTime(t); }, [m, T * 0.45]);
-      await page.waitForTimeout(160);
+      await page.waitForTimeout(900);
       const f = `canvas_mode_${m}.png`;
       fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     }
@@ -92,27 +102,27 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     // one-tap views
     for (const v of ['front', 'diag', 'side', 'rear', 'top']) {
       await page.evaluate(([v]) => window.__TDM_TEST.setView(v), [v]);
-      await page.waitForTimeout(160);
+      await page.waitForTimeout(1000);
       const f = `canvas_view_${v}.png`;
       fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     }
     // floor toggle
     await page.evaluate(([t]) => { const x = window.__TDM_TEST; x.setView('diag'); x.setStudio(false); x.setTime(t); }, [T * 0.45]);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(1000);
     let f = 'canvas_floor_grass.png'; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     await page.evaluate(([t]) => { const x = window.__TDM_TEST; x.setStudio(true); x.setTime(t); }, [T * 0.45]);
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(1000);
     f = 'canvas_floor_studio.png'; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     // skeleton in front view + stick in side view
     await page.evaluate(([t]) => { const x = window.__TDM_TEST; x.setMode('skeleton'); x.setView('front'); x.setTime(t); }, [T * 0.45]);
-    await page.waitForTimeout(160);
+    await page.waitForTimeout(1000);
     f = 'canvas_skeleton_front.png'; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     await page.evaluate(([t]) => { const x = window.__TDM_TEST; x.setMode('stick'); x.setView('side'); x.setTime(t); }, [T * 0.45]);
-    await page.waitForTimeout(160);
+    await page.waitForTimeout(1000);
     f = 'canvas_stick_side.png'; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     // mannequin front
     await page.evaluate(([t]) => { const x = window.__TDM_TEST; x.setMode('mannequin'); x.setView('front'); x.setTime(t); }, [T * 0.45]);
-    await page.waitForTimeout(160);
+    await page.waitForTimeout(1000);
     f = 'canvas_mannequin_front.png'; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     // defender reaction + feet zoom + touch frame (kit, diag)
     await page.evaluate(() => window.__TDM_TEST.setMode('kit'));
@@ -120,18 +130,18 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     await setMove(page, 'body', { defense: 'react' });
     await page.waitForTimeout(300);
     await page.evaluate(() => { const x = window.__TDM_TEST; x.setView('diag'); x.setTime(0.72); });
-    await page.waitForTimeout(160);
+    await page.waitForTimeout(1000);
     f = 'canvas_defender_react.png'; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     await page.evaluate(() => window.__TDM_TEST.setDefense('none'));
     await setMove(page, 'double');
     await page.waitForTimeout(300);
     await page.evaluate(() => { const x = window.__TDM_TEST; x.setView('diag'); x.setTime(0.62 * 0.9); });
-    await page.waitForTimeout(160);
+    await page.waitForTimeout(1000);
     f = 'canvas_touch_double.png'; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     // phases contact sheet: 3 key moments of elastico (wind-up / touch / exit)
     for (let i = 0; i < 3; i++) {
       await page.evaluate(([k]) => { const x = window.__TDM_TEST; document.getElementById('phase' + (k + 1)).click(); }, [i]);
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(1000);
       f = `canvas_phase_elastico_${i + 1}.png`; fs.writeFileSync(path.join(OUT, f), await grab(page)); report.files.push(f);
     }
     await ctx.close();
@@ -152,6 +162,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     await setMove(page, move);
     return { ctx, page };
   }
+  if (ONLY.includes('videos')) {
   const framesRoot = path.join(OUT, '_frames'); fs.mkdirSync(framesRoot, { recursive: true });
   for (const move of MOVES) {
     const info = await (async () => { const { ctx, page } = await openVideoPage(move);
@@ -165,7 +176,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
       const { ctx, page } = await openVideoPage(move);
       const samples = await page.evaluate(ts => ts.map(t => { const s = window.__TDM_TEST.sample(t); return { t, x: s.x, z: s.z, heading: s.heading, spin: s.spin || 0, ballX: s.ballX, ballZ: s.ballZ }; }), ts);
       let prevT = ts[0]; samples.forEach(s => { s.pt = prevT; prevT = s.t; });
-      const follow = smoothFollow(samples, 0.18);
+      const follow = smoothFollow(samples, 0.15);
       const dir = path.join(framesRoot, `${move}_${label}`); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
       // SwiftShader can drop the WebGL context after ~200 canvas captures (black frames),
       // so a fresh page is opened whenever a capture comes back suspiciously small.
@@ -190,10 +201,11 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     }
     // key stills + contact sheet for this move
     const { ctx, page } = await openVideoPage(move);
-    for (let n = 0; n < STILLS.length; n++) {
-      const u = STILLS[n];
+    const stills = STILLS_BY_MOVE[move] || STILLS;
+    for (let n = 0; n < stills.length; n++) {
+      const u = stills[n];
       const sample = await page.evaluate(t => { const s = window.__TDM_TEST.sample(t); return { t, x: s.x, z: s.z, heading: s.heading, spin: s.spin || 0, ballX: s.ballX, ballZ: s.ballZ }; }, T * u);
-      const fr = smoothFollow([{ ...sample, pt: sample.t }], 0.18)[0];
+      const fr = smoothFollow([{ ...sample, pt: sample.t }], 0.15)[0];
       await page.evaluate(([t, cam]) => { const x = window.__TDM_TEST; x.cam(cam); x.setTime(t); }, [T * u, { x: fr.x, z: fr.z, ...CAM }]);
       const fname = `still_${move}_${n + 1}.png`;
       fs.writeFileSync(path.join(OUT, fname), await grab(page));
@@ -204,6 +216,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     report.moves[move].files.push({ file: path.basename(sheet), kind: 'sheet' });
   }
   fs.rmSync(framesRoot, { recursive: true, force: true });
+  }
 
   // ------------------------------------------------------------------ phone / desktop UI screenshots
   async function uiPage({ w, h, dsf, lang = 'ja', font = 16, mobile = false }) {
@@ -216,14 +229,14 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     await page.waitForTimeout(500);
     return { ctx, page };
   }
-  {
+  if (ONLY.includes('ui')) {
     const { ctx, page } = await uiPage({ w: 390, h: 844, dsf: 2, font: 16, mobile: true });
     await page.screenshot({ path: path.join(OUT, 'ui_phone_splash.png') });
     await page.locator('#start').click(); await page.waitForTimeout(300);
     await page.screenshot({ path: path.join(OUT, 'ui_phone_home.png') });
     await page.locator('[data-go=editor]').first().click(); await page.waitForTimeout(400);
     await page.evaluate(() => { const x = window.__TDM_TEST, o = x.getDraft(); x.setDraft({ ...o, steps: [{ move: 'scissors', dir: 'forward', foot: 'R', pace: 1 }], defense: 'none' }); x.setTime(0.5); });
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(1100);
     await page.screenshot({ path: path.join(OUT, 'ui_phone_editor.png') });
     await page.screenshot({ path: path.join(OUT, 'ui_phone_editor_full.png'), fullPage: true });
     await ctx.close();
@@ -231,7 +244,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     await big.page.locator('#start').click(); await big.page.waitForTimeout(250);
     await big.page.locator('[data-go=editor]').first().click(); await big.page.waitForTimeout(400);
     await big.page.evaluate(() => { const x = window.__TDM_TEST, o = x.getDraft(); x.setDraft({ ...o, steps: [{ move: 'scissors', dir: 'forward', foot: 'R', pace: 1 }], defense: 'none' }); x.setTime(0.5); });
-    await big.page.waitForTimeout(500);
+    await big.page.waitForTimeout(1100);
     await big.page.screenshot({ path: path.join(OUT, 'ui_phone_editor_font22.png') });
     await big.page.screenshot({ path: path.join(OUT, 'ui_phone_editor_font22_full.png'), fullPage: true });
     await big.ctx.close();
@@ -239,7 +252,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     await desk.page.locator('#start').click(); await desk.page.waitForTimeout(250);
     await desk.page.locator('[data-go=editor]').first().click(); await desk.page.waitForTimeout(400);
     await desk.page.evaluate(() => { const x = window.__TDM_TEST, o = x.getDraft(); x.setDraft({ ...o, steps: [{ move: 'scissors', dir: 'forward', foot: 'R', pace: 1 }], defense: 'none' }); x.setTime(0.5); });
-    await desk.page.waitForTimeout(500);
+    await desk.page.waitForTimeout(1100);
     await desk.page.screenshot({ path: path.join(OUT, 'ui_desktop_editor.png') });
     await desk.ctx.close();
     ['ui_phone_splash.png', 'ui_phone_home.png', 'ui_phone_editor.png', 'ui_phone_editor_full.png', 'ui_phone_editor_font22.png', 'ui_phone_editor_font22_full.png', 'ui_desktop_editor.png'].forEach(x => report.files.push(x));
@@ -248,7 +261,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
   // ------------------------------------------------------------------ UI operation demo video (phone frames -> MP4)
   // Runs in a fresh browser process (software WebGL can drop its context in a long
   // capture session); every act is its own page and gets an explicit draw() after setup.
-  {
+  if (ONLY.includes('demo')) {
     await browser.close();
     browser = await chromium.launch(LAUNCH);
     const frDir = path.join(OUT, '_demo'); fs.rmSync(frDir, { recursive: true, force: true }); fs.mkdirSync(frDir, { recursive: true });
@@ -311,6 +324,7 @@ const ff = args => execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...args])
     fs.rmSync(frDir, { recursive: true, force: true });
   }
 
+  report.files = [...new Set(report.files)];
   fs.writeFileSync(path.join(OUT, 'preview.json'), JSON.stringify(report, null, 2));
   console.log('errors', JSON.stringify(errors));
   console.log('written', OUT, 'files', report.files.length);
