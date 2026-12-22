@@ -33,6 +33,8 @@
 - `tools/studio-audit.cjs` — No.001-O/P/Q 全50技の数値監査（足・腰・腕・接触・両足浮き・全フレーム密着）
 - `tools/studio-preview.cjs` — No.001-O/P/Q スタジオUI・表示モード・視点・代表4技動画・UI操作デモの一括生成（`ONLY=canvas,videos,ui,demo` で部分実行・`preview.json` へマージ）
 - `tools/boundary-audit.cjs` — 全50技を連結再生したときの技のつなぎ目ジャンプ監査（PASS 判定つき）
+- `tools/boundary-continuity.cjs` — 全50技の「技終了 → 急加速開始」の連続指標（骨盤高Δ・体幹前傾角Δ・膝屈曲Δ・ボール方向一致）を測る No.001-T の境界連続性監査
+- `docs/gnm-body-credits.md` — マネキン素体 GNM Body（Apache License 2.0）の出典・ライセンス・加工内容（全文は `docs/licenses/GNM-Apache-2.0.txt`）
 - `docs/moves-technique.md` — 50技の実技（足の運び・体重移動・上体・腕）の整理と実装箇所
 - `docs/mocap-credits.md` — モーション素材の出典・ライセンス（アプリ内の設定にも表示）
 - `docs/ios-testflight.yml` — GitHub Actions の TestFlight ワークフロー。`.github/workflows/ios-testflight.yml` へコピーして使う
@@ -292,6 +294,56 @@ GitHub ミラー `konyshevgmbh/cmu-mocap`）を取得し、`tools/bvh2tdm.py` �
   - `combo_1.0x.mp4`：4 技をつないだ連続再生（継ぎ目の確認用）
 - 回帰テスト：`docs/verification-mocap-v4-browser.json`（`pass: true`）
 - WebGL モーション検査：`docs/verification-mocap-v4-motion.json`（58,770 ポーズ有限・接触失敗 0）
+
+## No.001-T GNM Body マネキン＋「技 → 急加速」連動（2026-12-22・ブランチ `feat/gnm-body-and-accel-blend`）
+
+トモアキさんの実機録画フィードバック「差し替えてください。技名から急加速に繋がる動きが連動してないように見えます。動きの違和感を無くし、再現性のリアル度を増す作業を効率良く進めたいです。」を受けた改修。
+基点は `feat/studio-pro-quality`（`d5779dc` = No.001-R）。`main`・`feat/studio-pro-quality` は触っていません（TestFlight 未発火・バージョン表記 `No.001-T`）。
+
+### 1. マネキン素体を Google GNM Body（Apache License 2.0）へ差し替え
+- 出典・ライセンス・加工内容は `docs/gnm-body-credits.md`（ライセンス全文 `docs/licenses/GNM-Apache-2.0.txt`）。設定画面のクレジットにも「マネキン素体: Google GNM Body v4.0（Apache License 2.0）」を表示。
+- 公式重み `google/gnm-v4` の `v4_0/gnm_body.npz`（78.7MB, sha256 `262c7a3f…`）から、肌＋眼球だけを抜き出し **13,000 三角形 / 6,519 頂点** に軽量化、88 ジョイントをゲームの 17 関節 RIG へ畳み込み、レスト骨格へ bind ワープして `.glb`（**395,724 bytes**）に焼き直し、HTML へ埋込（`GNM_BODY_GLB`）。
+- 体型は slim athletic に微調整、色は clay＋濃紺トランクス。**ウェア／骨格／スティック** の既存 3 モードはそのまま。
+
+### 2. 「技（1/2）→ 急加速（2/2）」が一本の重心移動になるよう根本修正
+原因は 5 つ重なっていた：
+1. **急加速の前傾ゼロ＆骨盤のガクッ**：`burst` の進行 `F=u²(2−u)(.55+.45u)` に対し植脚キーが前方過大（`half`=1.0m 先）で、`reachFit` が骨盤を **−0.09m** 沈め（u≈.32 で hipY .912→.809）、根が追い付くと .90 へ戻る＝「急しゃがみ→直立戻り」。全 50 技共通で `技終了フレーム→急加速開始` の骨盤高ドロップは **0.103m**、戻り **0.091m**。
+2. **技終了で直立へ戻る**：共有 `CH.make` の終端が `rise` で骨盤を上げ、胸郭ピッチも 9–10° へ戻していた。
+3. **境界の残差ブレンドに胸郭ピッチ・骨盤傾き・頭 pitch が入っていない**：技終了→急加速開始で前傾が符号反転（例: シザース終了 lean +5.7° → burst −3.2°）。
+4. **足首ロッカーが 1 コマで点火**：急加速の始まりで足が上がると次サンプルで即つま先ボレー（24°）→ 膝屈曲が 1 コマで 27→45° 跳ねていた。
+5. **CMU ハイブリッドの貼り付き**：`mocapApply` の骨盤・背骨・脚デルタが `sel.fade` を使わず、技の終端で CMU クリップの最終姿勢がそのまま残り、次の技の先頭で消える（ショーケース 4 技＋MCLIP 全技）。境界の膝屈曲段差の主因。
+- 対策：
+  - 全技の終端に **出口タメ姿勢 `EXIT`**：`drop .027 / pitch .42rad（胸郭 ≈25°）/ lean .05 / 後ろ足へ 2.2cm 荷重`。技の最後 20–30% でタメを作り直立へ戻さない。
+  - `burst()` を新設計：進行 `F=u^1.5`（v 0→2.5 m/s の単調加速）、植脚を進行に合わせて再配置（全接地で `reachFit` 沈みゼロ）、開始姿勢は出口タメ姿勢と同一（骨盤 .8875m・胸郭 26.4°・体幹線 12.9°）。胸郭ピッチは 26→32°、体幹前傾角（骨盤→頸部）は **12.8–17.7°** で推移、前半で 18° まで前傾し後半でたたむ。腕は対側カウンタースイング（触る足と逆側の腕が各タッチで前に出て、ストライド間で入れ替わる）。ボールは境界の位置から 4cm 転がして保持→タッチ（u=.18 / .66）で押し出し。
+  - 境界残差ブレンド `_applyRes` に `hips.pitch/roll・chest.pitch/roll・head.pitch` を追加し、ブレンド窓を 7–12% → **11–16%** に延長。
+  - `CH.rockers` に立ち上がりランプを追加（技の最初の 4.5% でロッカーを 0→1 に。境界 1 コマでのつま先ボレーを解消）。
+  - `mocapApply` の骨盤・背骨・脚デルタにも `sel.fade` を適用（両端で 0 へ）。`MOCAP_V4.burst` を低ゲインで追加し、急加速は自作リグ主導に。
+  - ステップオーバー系（シザース 4 技）の出口：最終フレームに二重キーがあり 3cm 足首が跳ねていたのを修正＋出口の右足は床を滑らず **1 歩踏む** 動きに（`K(.72)→K(.84)→Rk(.95)`）。
+  - ボールの持ち越しオフセット BOFF：小さい残差（2–4cm）は最初の押し出しで吸収し、タッチ前にボールが後ろへ転がる動きを解消（大きい残差は従来どおり 0.20u で吸収）。
+
+### 3. 数値（Before → After、50 技 → 急加速）
+| 指標 | 改修前 | 改修後 |
+| --- | --- | --- |
+| 境界の骨盤高 Δ | ≈0 | **≤ 0.5 mm**（平均 0.0） |
+| 境界の体幹前傾角 Δ（骨盤→頸部） | 最大 2.9° | **≤ 0.33°** |
+| 境界の胸郭ピッチ Δ | 最大 4.3° | **≤ 0.13°** |
+| 境界の支持脚 膝屈曲 Δ | 平均 22.6° / 最大 27.4° | **平均 0.4° / 最大 3.8°** |
+| 境界直後の再しゃがみ maxDrop | 0.103 m | **0.017 m**（タッチ時の自然な沈み 1.7cm） |
+| その後の直立戻り reRise | 0.091 m | **0.013 m**（加速に沿った自然な伸び上がり） |
+| 急加速中の体幹前傾角 | 3–5°（ほぼ直立） | **12.8–17.7°**（胸郭 26.4–31.6°） |
+| 連続技の継ぎ目（49 組） 膝屈曲 Δ | 平均 19.6° / 最大 27.3° | **平均 0.8° / 最大 4.1°** |
+| 連続技の継ぎ目 体幹 Δ | 最大 10.3° | **最大 0.8°** |
+| ボール押し出し方向と進行方向のズレ | — | **最大 6.8°** |
+
+### 4. 監査・検証（すべて PASS）
+- 新規 `tools/boundary-continuity.cjs` → `docs/verification-boundary-continuity.json`：全 50 技 × 次の足 2 通り（逆足・同じ足）＝ **100 組合せ PASS・flags 0**（骨盤高 Δ・体幹前傾角 Δ・胸郭ピッチ Δ・膝屈曲 Δ・再しゃがみ・直立戻り・体幹前傾 12–22°・ボール方向一致・タッチ前の後退なし・ボール速度連続性）。しきい値は JSON 内 `thresholds`。
+- `tools/studio-audit.cjs`（全方向 1,200 組合せ・156,720 フレーム）：**PASS**・接触 1,872/1,872・miss 0・flags 0・両足浮き 0・最大表面誤差 1.462mm
+  - ballHipMax 0.62 / ballFootMax 0.61 / dragHipMax 0.33 / dragSoleGap 4.33mm / preStrike 11.95mm / crossGap 57.4mm / crossAbove 109.41mm（密着監査を維持）
+- `tools/boundary-audit.cjs`：**PASS**（境界最大 0.039m/コマ、ボール境界 0.007m、内部最大 0.154m）
+- `tools/kinematics-audit.cjs` → `docs/verification-kinematics.json`：hipY 平均 0.883–0.895（旧 0.881–0.902）／kneeFlex 平均 28.2–50.3°／push-off 24.1°・heel 11.5°／armCounterCorr 平均 0.65（burst 0.72）／腰椎配分 0.359・肩甲帯 0.509
+- `tools/motion-check.cjs`：**PASS**（50 技×3 足×3 方向・misses 0）
+- `tools/regression.cjs`：**PASS**（footer `T-maks / Version 0.9.0 / No.001-T`）
+- 特大文字（22px）で `3D ドリブルスタジオ`・`＋ ドリブルを作る`・`有名ドリブル 5選` が単語の途中で折れていたのを CSS で修正（`.stage-head h2{white-space:nowrap}`・`.menu` を `auto-fit minmax(10em,1fr)` に）。
 
 ## No.001-R 理学療法士式・人体運動学リアル化（2026-12-22・同ブランチ `feat/studio-pro-quality`）
 

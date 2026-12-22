@@ -3,7 +3,7 @@
   "sequence": "全50技を forward / foot R / pace 1 で連結",
   "frames": 6482,
   "misses": 0,
-  "maxBoundaryJumpMetresPerFrame": 0.041,
+  "maxBoundaryJumpMetresPerFrame": 0.039,
   "maxBallJumpAtBoundaryMetresPerFrame": 0.007,
   "maxInteriorFootStepMetresPerFrame": 0.154,
   "pass": true
