@@ -295,6 +295,32 @@ GitHub ミラー `konyshevgmbh/cmu-mocap`）を取得し、`tools/bvh2tdm.py` �
 - 回帰テスト：`docs/verification-mocap-v4-browser.json`（`pass: true`）
 - WebGL モーション検査：`docs/verification-mocap-v4-motion.json`（58,770 ポーズ有限・接触失敗 0）
 
+## No.001-U リアル表示・練習強調・0.1×超スロー・3段階練習強化（2026-12-24・同ブランチ `feat/gnm-body-and-accel-blend`）
+
+トモアキさんが添付したチャッピーの `index-modified.html`（`CHANGES.md` 付き）のうち、追加機能 4 点だけを No.001-T（`a61fef5`）へ移植した。チャッピー版のベースは No.001-T に独自の U〜X 変更を重ねた別系統で、そのまま上書きすると No.001-T の改善が巻き戻るおそれがあったため、丸ごと差し替えず機能単位で移植している（チャッピー版にあったボール転がり物理 `advanceRoll`・腕の遅れ・クラブ/顔のテクスチャ層 `cloth`/`expression`・選手視点 `player`・疑似影などは取り込んでいない）。TestFlight 未発火（バージョン表記 `No.001-U`）。
+
+### 移植した内容
+1. **リアル表示モード**: 表示モードに「リアル / Realistic」を追加（ウェアの隣）。選手のスキン部分（`Skin_5`・`Face_A`）だけに、SSS 風シェーダー（ラップライティング＋背面散乱＋デュアルスペキュラ）を `realSkin` ユニフォームで有効化する（リアルモード選択時のみ）。スティック表示の肌色も `#d4a574` に変更。ウェア／マネキン／骨格／スティックの既存 4 モードと No.001-T の GNM Body はそのまま。
+2. **0.1× 超スロー**: 速度ボタンの先頭に `0.1×` を追加。hidden `<select id="speed">` にも `<option value=".1">` を足して実際に選択・再生できるようにした（チャッピー版はボタンだけで option が無く、0.1× を選ぶと再生が進まない状態だった）。フェーズヒントを「0.1〜0.25倍で確認」に更新。
+3. **練習強調モード（Practice focus）**: ガイド横にチェックボックスを追加（`cfg.practiceEmphasis` を保存）。ON で足跡プリントを約 1.2 倍（`.122→.145` / `.050→.062`、最小画素も 12→14 / 5→6.5）、接触マーカーの表示時間 `.55→1.8` 秒・半径 `.075→.11`（最小画素 6→9）・分割 16→18 に拡大する。
+   - チャッピー実装の `emph?14:12*px` は `14` が px 倍されず足跡が 14m に広がって画面を覆う不具合だったため、`(emph?14:12)*px` に修正した。
+4. **3段階の実践練習を強化**: `setPractice` を ①観察 → 0.1×＋練習強調オン／②自主練習 → 0.25×／③相手あり → 0.5× に変更し、練習ガイド文も 0.1×・0.25×・0.5× に合わせて更新。設定は保存される。
+5. ヘルプ文（日英）にリアル表示と 0.1× を追記し、フッターを `No.001-U` に更新。
+
+### 検証（最終コミットで実行・すべて PASS）
+- `tools/regression.cjs`: PASS（50/50 finite・接触失敗 0・21 クリップ・共有/振動ブリッジ・JS 例外 0）→ `docs/verification-browser-no001u.json`
+- `tools/motion-check.cjs`: PASS（50 技×3 足×3 方向・misses 0）
+- `tools/studio-audit.cjs ... quick`: PASS（450 組合せ・58,770 フレーム・接触 702/702・miss 0・flags 0・最大表面誤差 1.462mm）
+- `tools/boundary-continuity.cjs`: PASS（100 組合せ・flags 0）
+- `tools/boundary-audit.cjs` / `tools/kinematics-audit.cjs`: PASS・エラー 0
+- 機能検証（Playwright 390×844・ja-JP）: `docs/verification-features-no001u.json`
+  - リアルモードでキット表示との描画差分 **48,591 px**（キャンバス領域 284,272 px 中）
+  - 0.1× 再生は 1.0× 比 **約 1/10**（1.4 秒あたり 0.04 s vs 0.40 s、実測 0.09〜0.11 倍）
+  - 練習強調 ON でガイド描画差分 **67,691 px**、再読み込み後も保持
+  - 3段階練習: ① 0.1×＋強調オン／② 0.25×・守備なし／③ 0.5×・守備あり
+  - 特大文字 22px: 横溢れ 0・新規ボタンの単語途中折れ 0
+  - スクリーンショット: `downloads/dribble-maker-realistic-practice/`（`01-realistic-mode.png`・`02-practice-focus-0.1x.png`・`03-extra-large-text.png`・`04-kit-vs-realistic-compare.png`）
+
 ## No.001-T GNM Body マネキン＋「技 → 急加速」連動（2026-12-22・ブランチ `feat/gnm-body-and-accel-blend`）
 
 トモアキさんの実機録画フィードバック「差し替えてください。技名から急加速に繋がる動きが連動してないように見えます。動きの違和感を無くし、再現性のリアル度を増す作業を効率良く進めたいです。」を受けた改修。

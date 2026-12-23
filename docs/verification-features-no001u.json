@@ -1,0 +1,115 @@
+{
+  "page": "file:///workspace/repo-dm-gnm/TDM/Web/index.html?tdmtest",
+  "checks": {
+    "controls": {
+      "modes": [
+        {
+          "mode": "kit",
+          "ja": "ウェア",
+          "en": "Kit"
+        },
+        {
+          "mode": "realistic",
+          "ja": "リアル",
+          "en": "Realistic"
+        },
+        {
+          "mode": "mannequin",
+          "ja": "マネキン",
+          "en": "Mannequin"
+        },
+        {
+          "mode": "skeleton",
+          "ja": "骨格",
+          "en": "Skeleton"
+        },
+        {
+          "mode": "stick",
+          "ja": "スティック",
+          "en": "Stick"
+        }
+      ],
+      "speedButtons": [
+        ".1",
+        ".25",
+        ".5",
+        "1",
+        "1.5"
+      ],
+      "speedOptions": [
+        ".1",
+        ".25",
+        ".5",
+        "1",
+        "1.5"
+      ],
+      "emphasisExists": true,
+      "emphasisLabel": "練習強調",
+      "phaseHint": "要所へジャンプ（0.1〜0.25倍で確認）",
+      "footer": "T-maks / Version 0.9.0 / No.001-U"
+    },
+    "realisticActive": true,
+    "realisticModeName": "realistic",
+    "realisticCanvasChangedPx": 48591,
+    "realisticCanvasBoxPx": 284272,
+    "speed01": {
+      "value": ".1",
+      "active": [
+        ".1"
+      ]
+    },
+    "playback": {
+      "t_0.1x_after_1.4s": 0.04,
+      "t_1.0x_after_1.4s": 0.4,
+      "ratio": 0.1
+    },
+    "emphasis": {
+      "checked": true,
+      "stored": true
+    },
+    "emphasisGuideChangedPx": 66162,
+    "practiceStages": {
+      "practiceObserve": {
+        "speed": ".1",
+        "active": [
+          ".1"
+        ],
+        "emphasis": true,
+        "defense": "none",
+        "guide": "0.1倍＋練習強調で足・腰・軸足を観察。現実ではボールなしでゆっくり動きを確認。"
+      },
+      "practiceSolo": {
+        "speed": ".25",
+        "active": [
+          ".25"
+        ],
+        "emphasis": false,
+        "defense": "none",
+        "guide": "守備なしで0.25倍の見本を確認。広い場所でボールを近くに置き、左右3回ずつ。"
+      },
+      "practiceReact": {
+        "speed": ".5",
+        "active": [
+          ".5"
+        ],
+        "emphasis": false,
+        "defense": "react",
+        "guide": "0.5倍で守備の反応を見る。現実では協力者にゆっくり動いてもらい、無理な切り返しは避ける。"
+      }
+    },
+    "font22Layout": {
+      "font": "22px",
+      "vw": 390,
+      "docScrollW": 390,
+      "issues": [],
+      "wrappedButtons": []
+    },
+    "persistedAfterReload": {
+      "emphasis": true,
+      "font": "22px",
+      "mode": "kit"
+    }
+  },
+  "errors": [],
+  "pass": true
+}
